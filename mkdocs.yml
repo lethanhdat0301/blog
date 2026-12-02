@@ -111,8 +111,55 @@ nav:
           - "Bài 20 · Chứng chỉ & sự nghiệp": pentest/bao-cao/su-nghiep.md
       - "Tài nguyên":
           - "Cheat sheet lệnh": pentest/tai-nguyen/cheatsheet.md
-          - "Hack The Box — Lý thuyết & lộ trình Academy": pentest/tai-nguyen/hackthebox.md
-          - "PortSwigger Academy — Lý thuyết, ví dụ & lab": pentest/tai-nguyen/portswigger.md
+          - "Hack The Box — Lý thuyết & lộ trình Academy":
+              - pentest/tai-nguyen/hackthebox/index.md
+              - "Penetration Testing Process": pentest/tai-nguyen/hackthebox/penetration-testing-process.md
+              - "Getting Started": pentest/tai-nguyen/hackthebox/getting-started.md
+              - "Network Enumeration with Nmap": pentest/tai-nguyen/hackthebox/network-enumeration-nmap.md
+              - "Footprinting": pentest/tai-nguyen/hackthebox/footprinting.md
+              - "Information Gathering – Web Edition": pentest/tai-nguyen/hackthebox/information-gathering-web.md
+              - "Vulnerability Assessment": pentest/tai-nguyen/hackthebox/vulnerability-assessment.md
+              - "File Transfers": pentest/tai-nguyen/hackthebox/file-transfers.md
+              - "Shells & Payloads": pentest/tai-nguyen/hackthebox/shells-payloads.md
+              - "Using the Metasploit Framework": pentest/tai-nguyen/hackthebox/metasploit-framework.md
+              - "Password Attacks": pentest/tai-nguyen/hackthebox/password-attacks.md
+              - "Attacking Common Services": pentest/tai-nguyen/hackthebox/attacking-common-services.md
+              - "Pivoting, Tunneling, and Port Forwarding": pentest/tai-nguyen/hackthebox/pivoting-tunneling-port-forwarding.md
+              - "Documentation & Reporting": pentest/tai-nguyen/hackthebox/documentation-reporting.md
+          - "PortSwigger Academy — Lý thuyết, ví dụ & lab":
+              - pentest/tai-nguyen/portswigger/index.md
+              - "SQL injection": pentest/tai-nguyen/portswigger/sql-injection.md
+              - "Cross-site scripting": pentest/tai-nguyen/portswigger/cross-site-scripting.md
+              - "CSRF": pentest/tai-nguyen/portswigger/csrf.md
+              - "Clickjacking": pentest/tai-nguyen/portswigger/clickjacking.md
+              - "DOM-based vulnerabilities": pentest/tai-nguyen/portswigger/dom-based.md
+              - "CORS": pentest/tai-nguyen/portswigger/cors.md
+              - "XXE injection": pentest/tai-nguyen/portswigger/xxe.md
+              - "SSRF": pentest/tai-nguyen/portswigger/ssrf.md
+              - "HTTP request smuggling": pentest/tai-nguyen/portswigger/request-smuggling.md
+              - "OS command injection": pentest/tai-nguyen/portswigger/os-command-injection.md
+              - "Server-side template injection": pentest/tai-nguyen/portswigger/server-side-template-injection.md
+              - "Path traversal": pentest/tai-nguyen/portswigger/file-path-traversal.md
+              - "Access control": pentest/tai-nguyen/portswigger/access-control.md
+              - "Authentication": pentest/tai-nguyen/portswigger/authentication.md
+              - "WebSockets": pentest/tai-nguyen/portswigger/websockets.md
+              - "Web cache poisoning": pentest/tai-nguyen/portswigger/web-cache-poisoning.md
+              - "Insecure deserialization": pentest/tai-nguyen/portswigger/deserialization.md
+              - "Information disclosure": pentest/tai-nguyen/portswigger/information-disclosure.md
+              - "Business logic vulnerabilities": pentest/tai-nguyen/portswigger/logic-flaws.md
+              - "HTTP Host header attacks": pentest/tai-nguyen/portswigger/host-header.md
+              - "OAuth authentication": pentest/tai-nguyen/portswigger/oauth.md
+              - "File upload vulnerabilities": pentest/tai-nguyen/portswigger/file-upload.md
+              - "JWT": pentest/tai-nguyen/portswigger/jwt.md
+              - "Essential skills": pentest/tai-nguyen/portswigger/essential-skills.md
+              - "Prototype pollution": pentest/tai-nguyen/portswigger/prototype-pollution.md
+              - "GraphQL API vulnerabilities": pentest/tai-nguyen/portswigger/graphql.md
+              - "Race conditions": pentest/tai-nguyen/portswigger/race-conditions.md
+              - "NoSQL injection": pentest/tai-nguyen/portswigger/nosql-injection.md
+              - "API testing": pentest/tai-nguyen/portswigger/api-testing.md
+              - "Web LLM attacks": pentest/tai-nguyen/portswigger/llm-attacks.md
+              - "Web cache deception": pentest/tai-nguyen/portswigger/web-cache-deception.md
+              - "MCP server vulnerabilities": pentest/tai-nguyen/portswigger/mcp.md
           - "Video & khóa học": pentest/tai-nguyen/video-khoa-hoc.md
           - "Thuật ngữ": pentest/tai-nguyen/thuat-ngu.md
   - Bài viết: blog/index.md
