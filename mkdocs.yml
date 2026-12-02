@@ -111,6 +111,8 @@ nav:
           - "Bài 20 · Chứng chỉ & sự nghiệp": pentest/bao-cao/su-nghiep.md
       - "Tài nguyên":
           - "Cheat sheet lệnh": pentest/tai-nguyen/cheatsheet.md
+          - "Hack The Box — Lý thuyết & lộ trình Academy": pentest/tai-nguyen/hackthebox.md
+          - "PortSwigger Academy — Lý thuyết, ví dụ & lab": pentest/tai-nguyen/portswigger.md
           - "Video & khóa học": pentest/tai-nguyen/video-khoa-hoc.md
           - "Thuật ngữ": pentest/tai-nguyen/thuat-ngu.md
   - Bài viết: blog/index.md
