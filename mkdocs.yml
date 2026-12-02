@@ -160,6 +160,30 @@ nav:
               - "Web LLM attacks": pentest/tai-nguyen/portswigger/llm-attacks.md
               - "Web cache deception": pentest/tai-nguyen/portswigger/web-cache-deception.md
               - "MCP server vulnerabilities": pentest/tai-nguyen/portswigger/mcp.md
+          - "OWASP Top 10:2021":
+              - pentest/tai-nguyen/owasp-2021/index.md
+              - "A01 Broken Access Control": pentest/tai-nguyen/owasp-2021/a01-broken-access-control.md
+              - "A02 Cryptographic Failures": pentest/tai-nguyen/owasp-2021/a02-cryptographic-failures.md
+              - "A03 Injection": pentest/tai-nguyen/owasp-2021/a03-injection.md
+              - "A04 Insecure Design": pentest/tai-nguyen/owasp-2021/a04-insecure-design.md
+              - "A05 Security Misconfiguration": pentest/tai-nguyen/owasp-2021/a05-security-misconfiguration.md
+              - "A06 Vulnerable and Outdated Components": pentest/tai-nguyen/owasp-2021/a06-vulnerable-outdated-components.md
+              - "A07 Identification and Authentication Failures": pentest/tai-nguyen/owasp-2021/a07-identification-authentication-failures.md
+              - "A08 Software and Data Integrity Failures": pentest/tai-nguyen/owasp-2021/a08-software-data-integrity-failures.md
+              - "A09 Security Logging and Monitoring Failures": pentest/tai-nguyen/owasp-2021/a09-security-logging-monitoring-failures.md
+              - "A10 Server-Side Request Forgery (SSRF)": pentest/tai-nguyen/owasp-2021/a10-ssrf.md
+          - "OWASP Top 10:2025":
+              - pentest/tai-nguyen/owasp-2025/index.md
+              - "A01 Broken Access Control": pentest/tai-nguyen/owasp-2025/a01-broken-access-control.md
+              - "A02 Security Misconfiguration": pentest/tai-nguyen/owasp-2025/a02-security-misconfiguration.md
+              - "A03 Software Supply Chain Failures": pentest/tai-nguyen/owasp-2025/a03-software-supply-chain-failures.md
+              - "A04 Cryptographic Failures": pentest/tai-nguyen/owasp-2025/a04-cryptographic-failures.md
+              - "A05 Injection": pentest/tai-nguyen/owasp-2025/a05-injection.md
+              - "A06 Insecure Design": pentest/tai-nguyen/owasp-2025/a06-insecure-design.md
+              - "A07 Authentication Failures": pentest/tai-nguyen/owasp-2025/a07-authentication-failures.md
+              - "A08 Software or Data Integrity Failures": pentest/tai-nguyen/owasp-2025/a08-software-data-integrity-failures.md
+              - "A09 Security Logging and Alerting Failures": pentest/tai-nguyen/owasp-2025/a09-security-logging-alerting-failures.md
+              - "A10 Mishandling of Exceptional Conditions": pentest/tai-nguyen/owasp-2025/a10-mishandling-exceptional-conditions.md
           - "Video & khóa học": pentest/tai-nguyen/video-khoa-hoc.md
           - "Thuật ngữ": pentest/tai-nguyen/thuat-ngu.md
   - Bài viết: blog/index.md
