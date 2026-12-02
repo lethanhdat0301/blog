@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "mkdocs",
+      "runtimeExecutable": "mkdocs",
+      "runtimeArgs": ["serve", "-a", "127.0.0.1:8765", "--livereload"],
+      "port": 8765,
+      "autoPort": false
+    }
+  ]
+}

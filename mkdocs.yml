@@ -34,10 +34,17 @@ theme:
     - search.highlight
     - search.share
     - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+    - content.tooltips
+    - navigation.footer
+    - navigation.indexes
 extra_css:
   - stylesheets/extra.css
+  - stylesheets/pentest.css
 extra_javascript:
   - javascripts/extra.js
+  - javascripts/pentest.js
 plugins:
   - search
   - blog:
@@ -53,7 +60,57 @@ markdown_extensions:
   - pymdownx.highlight:
       anchor_linenums: true
   - pymdownx.inlinehilite
-  - pymdownx.superfences
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.mark
+  - pymdownx.keys
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.snippets:
+      auto_append:
+        - includes/abbreviations.md
+  - abbr
+  - def_list
+  - footnotes
 nav:
   - Trang chủ: index.md
+  - Lộ trình Pentest:
+      - pentest/index.md
+      - "Giai đoạn 1 · Nền tảng":
+          - "Bài 1 · Pentest là gì? Pháp lý & phương pháp": pentest/nen-tang/pentest-la-gi.md
+          - "Bài 2 · Mạng máy tính cho pentester": pentest/nen-tang/mang-may-tinh.md
+          - "Bài 3 · Linux & dòng lệnh": pentest/nen-tang/linux.md
+          - "Bài 4 · Scripting Python & Bash": pentest/nen-tang/scripting.md
+          - "Bài 5 · Dựng phòng lab": pentest/nen-tang/dung-lab.md
+      - "Giai đoạn 2 · Trinh sát":
+          - "Bài 6 · Thu thập thông tin (OSINT)": pentest/trinh-sat/osint.md
+          - "Bài 7 · Quét cổng & liệt kê dịch vụ": pentest/trinh-sat/quet-va-liet-ke.md
+      - "Giai đoạn 3 · Ứng dụng Web":
+          - "Bài 8 · HTTP & Burp Suite": pentest/web/http-burp.md
+          - "Bài 9 · SQL Injection & Command Injection": pentest/web/sql-injection.md
+          - "Bài 10 · XSS & CSRF": pentest/web/xss-csrf.md
+          - "Bài 11 · Xác thực & phân quyền": pentest/web/xac-thuc-phan-quyen.md
+          - "Bài 12 · SSRF, File Upload, LFI & XXE": pentest/web/ssrf-upload-lfi.md
+      - "Giai đoạn 4 · Hệ thống & mạng":
+          - "Bài 13 · Khai thác & Metasploit": pentest/he-thong/khai-thac-metasploit.md
+          - "Bài 14 · Tấn công mật khẩu": pentest/he-thong/mat-khau.md
+          - "Bài 15 · Leo thang đặc quyền Linux": pentest/he-thong/leo-thang-linux.md
+          - "Bài 16 · Leo thang đặc quyền Windows": pentest/he-thong/leo-thang-windows.md
+          - "Bài 17 · Active Directory": pentest/he-thong/active-directory.md
+          - "Bài 18 · Hậu khai thác & Pivoting": pentest/he-thong/hau-khai-thac.md
+      - "Giai đoạn 5 · Báo cáo & sự nghiệp":
+          - "Bài 19 · Viết báo cáo pentest": pentest/bao-cao/viet-bao-cao.md
+          - "Bài 20 · Chứng chỉ & sự nghiệp": pentest/bao-cao/su-nghiep.md
+      - "Tài nguyên":
+          - "Cheat sheet lệnh": pentest/tai-nguyen/cheatsheet.md
+          - "Video & khóa học": pentest/tai-nguyen/video-khoa-hoc.md
+          - "Thuật ngữ": pentest/tai-nguyen/thuat-ngu.md
   - Bài viết: blog/index.md
