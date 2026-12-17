@@ -222,7 +222,7 @@ Chọn một tình huống dưới cảnh để xem gợi ý.
 - **Agent tự tối ưu** (Darwin Gödel Machine, Meta-Harness, autoresearch): rất mạnh, nên thước đo phải được canh chặt.
 - **Chọn chiến lược**: chỉ có API, cần chạy lại nhanh, môi trường đắt thì sửa prompt. Mô hình nhỏ, có thầy giỏi, prompt quá dài thì sửa trọng số. Hoặc xen kẽ cả hai như BetterTogether.
 
-**Tiếp theo:** Chương 6 · Dữ liệu (Bài 10) sẽ có ngay sau. Bài giảng 10 là buổi khách mời về Terminal-Bench nên không có mô phỏng. Xem [bản đồ khóa học](index.md).
+**Tiếp theo:** [Bài 10 · Agent cần dữ liệu gì?](du-lieu-cho-agent.md). Bài giảng 10 là buổi khách mời về Terminal-Bench nên không có mô phỏng.
 
 </section>
 

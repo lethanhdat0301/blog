@@ -208,4 +208,6 @@ nav:
               - "Bài 8 · Hệ đa agent": mo-phong/cs329z/he-da-agent.md
           - "Chương 5 · Tối ưu":
               - "Bài 9 · Tối ưu prompt & trọng số": mo-phong/cs329z/toi-uu.md
+          - "Chương 6 · Dữ liệu":
+              - "Bài 10 · Agent cần dữ liệu gì?": mo-phong/cs329z/du-lieu-cho-agent.md
   - Bài viết: blog/index.md

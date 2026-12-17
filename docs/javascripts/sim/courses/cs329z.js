@@ -43,7 +43,7 @@ Sim.course("cs329z", {
     {
       title: "Chương 6 · Dữ liệu",
       lessons: [
-        { slug: "cs329z/du-lieu-cho-agent", title: "Agent cần dữ liệu gì?", short: "Vết chạy, minh họa, phản hồi; dữ liệu cho tối ưu vs đánh giá; vòng quay dữ liệu và dữ liệu tổng hợp.", icon: "🧪", steps: 0, ready: false, video: "HbgZFwWj4vY", slides: "https://web.stanford.edu/class/cs329z/slides/lecture11.pdf" },
+        { slug: "cs329z/du-lieu-cho-agent", title: "Agent cần dữ liệu gì?", short: "Lượt chạy và môi trường, mặt nạ loss, nguồn phần thưởng; năm nguồn dữ liệu; lách phần thưởng và dính harness.", icon: "🧪", steps: 12, ready: true, video: "HbgZFwWj4vY", slides: "https://web.stanford.edu/class/cs329z/slides/lecture11.pdf" },
         { slug: "cs329z/chon-loc-du-lieu", title: "Chọn lọc & chất lượng dữ liệu", short: "Tìm dữ liệu nhiều thông tin nhất, lọc và chọn mẫu, benchmark nhỏ mà trúng đích, gán nhãn.", icon: "🧹", steps: 0, ready: false, video: "y2cwbmOy12U", slides: "https://web.stanford.edu/class/cs329z/slides/lecture12.pdf" },
       ],
     },

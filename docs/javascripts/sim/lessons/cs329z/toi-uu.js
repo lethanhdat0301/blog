@@ -258,7 +258,7 @@
     { id: "s3", shape: "box", at: RS(-60, 0), hidden: true, props: { w: 1.3, d: 1.3, h: 0.6, tone: "amber", top: "3", label: "Tối ưu trọng số" } },
     { id: "s4", shape: "box", at: RS(65, 0), hidden: true, props: { w: 1.3, d: 1.3, h: 0.6, tone: "indigo", top: "4", label: "Agent tự tối ưu" } },
     { id: "s5", shape: "box", at: RS(190, 0), hidden: true, props: { w: 1.3, d: 1.3, h: 0.6, tone: "green", top: "5", label: "Chọn chiến lược" } },
-    { id: "s6", shape: "slab", at: RS(330, 0), hidden: true, props: { w: 1.8, d: 1.8, h: 0.3, tone: "paper", label: "Chương 6 · sắp có →" } },
+    { id: "s6", shape: "slab", at: RS(330, 0), hidden: true, props: { w: 1.8, d: 1.8, h: 0.3, tone: "paper", label: "Bài 10 · Dữ liệu →" } },
   ];
   MI_I.forEach(function (id, i) {
     ents.push({ id: id, shape: "box", at: RD(110 + i * 90, 40), hidden: true, props: { w: 0.6, d: 0.6, h: 0.4, tone: "paper", label: "I" + (i + 1) } });
