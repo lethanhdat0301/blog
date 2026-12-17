@@ -1,0 +1,140 @@
+// Test phần lõi thuần (không DOM) của engine Mô phỏng — chạy: node --test tests/sim/
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const path = require("node:path");
+
+const core = require(path.join(__dirname, "../../docs/javascripts/sim/core.js"));
+
+const r3 = (n) => Math.round(n * 1000) / 1000;
+
+test("iso projects grid units to screen with S = 40", () => {
+  assert.equal(core.S, 40);
+  const a = core.iso(1, 0, 0);
+  assert.deepEqual({ x: r3(a.x), y: r3(a.y) }, { x: 34.641, y: 20 });
+  const b = core.iso(0, 0, 1);
+  assert.deepEqual({ x: r3(b.x), y: r3(b.y) }, { x: 0, y: -40 });
+  const c = core.iso(1, 1, 0, 10);
+  assert.deepEqual({ x: r3(c.x), y: r3(c.y) }, { x: 0, y: 10 });
+});
+
+test("boundsOf returns the min/max box of points", () => {
+  assert.deepEqual(core.boundsOf([{ x: 3, y: -1 }, { x: -2, y: 5 }]), { minX: -2, minY: -1, maxX: 3, maxY: 5 });
+});
+
+test("fitViewBox matches the aspect ratio and keeps the centre", () => {
+  const v = core.fitViewBox({ minX: 0, minY: 0, maxX: 100, maxY: 50 }, 1, 0);
+  assert.equal(v.w, 100);
+  assert.equal(v.h, 100);
+  assert.equal(v.x, 0);
+  assert.equal(v.y, -25);
+});
+
+test("fitViewBox pads by pad * max(w, h) before fitting", () => {
+  const v = core.fitViewBox({ minX: 0, minY: 0, maxX: 100, maxY: 100 }, 1, 0.1);
+  assert.equal(r3(v.w), 120);
+  assert.equal(r3(v.x), -10);
+});
+
+test("lerpBox and easeInOutCubic interpolate", () => {
+  const m = core.lerpBox({ x: 0, y: 0, w: 10, h: 10 }, { x: 10, y: 20, w: 30, h: 40 }, 0.5);
+  assert.deepEqual(m, { x: 5, y: 10, w: 20, h: 25 });
+  assert.equal(core.easeInOutCubic(0), 0);
+  assert.equal(core.easeInOutCubic(1), 1);
+  assert.equal(core.easeInOutCubic(0.5), 0.5);
+});
+
+test("timelineAt returns started actions with clamped progress", () => {
+  const acts = [{ at: 0, dur: 100 }, { at: 200, dur: 100 }];
+  const a = core.timelineAt(acts, 50);
+  assert.equal(a.length, 1);
+  assert.equal(a[0].p, 0.5);
+  const b = core.timelineAt(acts, 250);
+  assert.deepEqual(b.map((e) => e.p), [1, 0.5]);
+});
+
+test("timelineAt wraps time when looping", () => {
+  const acts = [{ at: 0, dur: 100 }, { at: 200, dur: 100 }];
+  const a = core.timelineAt(acts, 450, true, 100);
+  assert.equal(a.length, 1);
+  assert.equal(a[0].p, 0.5);
+});
+
+test("timelineAt treats zero-duration actions as done once started", () => {
+  const a = core.timelineAt([{ at: 10, dur: 0 }], 10);
+  assert.equal(a.length, 1);
+  assert.equal(a[0].p, 1);
+});
+
+test("parseStepHash clamps and tolerates garbage", () => {
+  assert.equal(core.parseStepHash("#buoc-3", 10), 2);
+  assert.equal(core.parseStepHash("#buoc-0", 10), 0);
+  assert.equal(core.parseStepHash("#buoc-99", 10), 9);
+  assert.equal(core.parseStepHash("#abc", 10), 0);
+  assert.equal(core.parseStepHash("", 10), 0);
+  assert.equal(core.parseStepHash(undefined, 10), 0);
+});
+
+test("stepHash is 1-based", () => {
+  assert.equal(core.stepHash(2), "#buoc-3");
+});
+
+test("foldSteps accumulates show/hide/set up to the index", () => {
+  const steps = [{ hide: ["a"] }, { show: ["a"], set: { a: { n: 1 } } }, {}];
+  const s = core.foldSteps(steps, 2);
+  assert.equal(s.visible.a, true);
+  assert.equal(s.props.a.n, 1);
+  const s0 = core.foldSteps(steps, 0);
+  assert.equal(s0.visible.a, false);
+  assert.equal(s0.props.a, undefined);
+});
+
+function fakeStorage(initial) {
+  const m = new Map(initial ? Object.entries(initial) : []);
+  return {
+    getItem: (k) => (m.has(k) ? m.get(k) : null),
+    setItem: (k, v) => m.set(k, String(v)),
+    _m: m,
+  };
+}
+
+test("progress store records seen steps once, done and last", () => {
+  const st = fakeStorage();
+  const p = core.createProgressStore(st);
+  p.markSeen("k/a", 0);
+  p.markSeen("k/a", 0);
+  p.markSeen("k/a", 2);
+  assert.deepEqual(p.lesson("k/a").seen, [0, 2]);
+  assert.equal(p.lesson("k/a").done, false);
+  p.markDone("k/a");
+  assert.equal(p.lesson("k/a").done, true);
+  p.setLast("k/a");
+  assert.equal(p.read().last, "k/a");
+  assert.ok(st._m.has("sim-progress-v1"));
+});
+
+test("progress store treats corrupt JSON as empty", () => {
+  const p = core.createProgressStore(fakeStorage({ "sim-progress-v1": "{bad json" }));
+  assert.deepEqual(p.read(), { last: null, lessons: {} });
+  assert.deepEqual(p.lesson("x/y"), { seen: [], done: false });
+});
+
+test("progress store survives a throwing storage", () => {
+  const st = {
+    getItem: () => {
+      throw new Error("blocked");
+    },
+    setItem: () => {
+      throw new Error("quota");
+    },
+  };
+  const p = core.createProgressStore(st);
+  assert.doesNotThrow(() => p.markSeen("k/a", 1));
+  assert.doesNotThrow(() => p.markDone("k/a"));
+  assert.deepEqual(p.read(), { last: null, lessons: {} });
+});
+
+test("progress store works with no storage at all", () => {
+  const p = core.createProgressStore(null);
+  assert.doesNotThrow(() => p.markSeen("k/a", 1));
+  assert.deepEqual(p.lesson("k/a"), { seen: [], done: false });
+});
