@@ -60,14 +60,14 @@ Sinh viên **tự xây các khối cốt lõi từ đầu** (RAG, tool use, vòn
 
     Liên quan: Chương 7 · Đánh giá (sắp có).
 
-Sau mỗi bài tập có một **quiz 10 phút** — sinh viên phải giải thích quyết định thiết kế và đánh đổi của chính mình.
+Sau mỗi bài tập có một **buổi vấn đáp 15 phút** về bài đã nộp — sinh viên phải giải thích quyết định thiết kế và đánh đổi của chính mình.
 
 ??? abstract "Cách tính điểm của khóa gốc"
     | Hạng mục | Tỉ trọng |
     |---|---|
     | Đồ án (đề xuất 5%, báo cáo giữa kỳ 5%, demo giữa kỳ 5%, bài nộp cuối 15%, demo cuối 10%) | 40% |
     | Bài tập (HW1 7,5% · HW2 7,5%) | 15% |
-    | Quiz sau bài tập (2 × 7,5%) | 15% |
+    | Vấn đáp sau bài tập (2 × 7,5%) | 15% |
     | Video trình bày một bài báo về agent (10–15 phút) | 10% |
     | Chấm chéo (video, demo giữa kỳ, đánh giá HW2, demo cuối) | 20% |
 

@@ -32,7 +32,8 @@ const lessons = manifest ? manifest.chapters.flatMap((c) => c.lessons) : [];
 function steps(md) {
   return [...md.matchAll(/<section class="sim-step"([^>]*)>/g)].map((m) => {
     const tag = /data-tag="([^"]*)"/.exec(m[1]);
-    return { tag: tag ? tag[1] : null };
+    const goal = /data-goal="(\d+)"/.exec(m[1]);
+    return { tag: tag ? tag[1] : null, goal: goal ? parseInt(goal[1], 10) : null };
   });
 }
 
@@ -105,6 +106,12 @@ for (const l of lessons.filter((x) => x.ready)) {
         const correct = parseInt(/data-correct="(\d+)"/.exec(it)[1], 10);
         const opts = (body.match(/class="mcq-opt"/g) || []).length;
         assert.ok(opts >= 3 && correct < opts, "quiz item " + (i + 1) + ": data-correct " + correct + " of " + opts);
+      });
+      // Bảng "Bạn sẽ học" đánh dấu mục tiêu theo data-goal của bước hiện tại: giá trị giảm thì mục đã tích bị bỏ tích
+      st.forEach((s, i) => {
+        if (i > 0 && s.goal !== null && st[i - 1].goal !== null) {
+          assert.ok(s.goal >= st[i - 1].goal, "step " + (i + 1) + " data-goal " + s.goal + " goes back from " + st[i - 1].goal);
+        }
       });
       assert.ok(md.includes("## Tài liệu gốc") && md.includes("## Tự kiểm tra"), "Tài liệu gốc + Tự kiểm tra sections");
       assert.ok(md.includes("i.ytimg.com/vi/" + l.video + "/"), "lecture video card");

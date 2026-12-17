@@ -211,8 +211,45 @@
     };
   }
 
+  // Bài mà nút trên bản đồ khóa học nên mở: bài đang học dở (last) nếu chưa xong,
+  // nếu không thì bài đã phát hành đầu tiên chưa xong; tất cả đã xong → null (không hiện nút).
+  // slugs: các bài đã phát hành theo thứ tự; state: { last, lessons } đọc từ localStorage.
+  function continueTarget(slugs, state) {
+    var lessons = (state && state.lessons) || {};
+    function entry(slug) {
+      var e = lessons[slug];
+      return e && typeof e === "object" ? e : {};
+    }
+    function isDone(slug) {
+      return entry(slug).done === true;
+    }
+    function started(slug) {
+      var seen = entry(slug).seen;
+      return Array.isArray(seen) && seen.length > 0;
+    }
+    var i = state ? slugs.indexOf(state.last) : -1;
+    if (i >= 0 && !isDone(slugs[i])) return { index: i, kind: "continue" };
+    for (var k = 0; k < slugs.length; k++) {
+      if (!isDone(slugs[k])) return { index: k, kind: started(slugs[k]) ? "continue" : "start" };
+    }
+    return null;
+  }
+
+  // Chiều cao khung bài học trên desktop (px). Ưu tiên vừa trọn màn hình bên dưới tiêu đề trang
+  // (viewH − top − margin); nếu chỗ đó thấp hơn opts.min thì cao bằng một màn hình dưới header dính
+  // (người đọc cuộn qua tiêu đề một lần là thấy trọn). Luôn ≤ opts.max. Dữ liệu vô nghĩa → null.
+  function appHeight(viewH, top, headerH, opts) {
+    if (!(viewH > 0) || !(top >= 0) || !(headerH >= 0)) return null;
+    var margin = opts.margin || 0;
+    var fit = viewH - top - margin;
+    var h = fit >= opts.min ? fit : viewH - headerH - margin;
+    return Math.round(Math.min(opts.max, h));
+  }
+
   return {
     S: S,
+    appHeight: appHeight,
+    continueTarget: continueTarget,
     iso: iso,
     boundsOf: boundsOf,
     fitViewBox: fitViewBox,

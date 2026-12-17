@@ -171,3 +171,45 @@ test("controlValue resets a value left by another step's control with the same k
   assert.equal(core.controlValue({ type: "toggle", key: "g" }, "detail"), false);
   assert.equal(core.controlValue({ type: "choice", key: "e", options: [0, 1, 2] }, undefined), 0);
 });
+
+test("continueTarget resumes the last lesson while it is unfinished", () => {
+  const st = { last: "k/b", lessons: { "k/a": { seen: [1, 2], done: true }, "k/b": { seen: [1], done: false } } };
+  assert.deepEqual(core.continueTarget(["k/a", "k/b", "k/c"], st), { index: 1, kind: "continue" });
+});
+
+test("continueTarget skips a finished last lesson for the first unfinished one", () => {
+  const st = { last: "k/a", lessons: { "k/a": { seen: [1, 2], done: true } } };
+  assert.deepEqual(core.continueTarget(["k/a", "k/b", "k/c"], st), { index: 1, kind: "start" });
+  const st2 = { last: "k/c", lessons: { "k/a": { seen: [1], done: true }, "k/b": { seen: [3], done: false }, "k/c": { seen: [1], done: true } } };
+  assert.deepEqual(core.continueTarget(["k/a", "k/b", "k/c"], st2), { index: 1, kind: "continue" });
+});
+
+test("continueTarget offers no button once every released lesson is done", () => {
+  const st = { last: "k/b", lessons: { "k/a": { seen: [1], done: true }, "k/b": { seen: [1], done: true } } };
+  assert.equal(core.continueTarget(["k/a", "k/b"], st), null);
+});
+
+test("continueTarget starts at the first lesson with no or malformed progress", () => {
+  assert.deepEqual(core.continueTarget(["k/a", "k/b"], { last: null, lessons: {} }), { index: 0, kind: "start" });
+  assert.deepEqual(core.continueTarget(["k/a", "k/b"], { last: "k/zz", lessons: { "k/a": { done: "x", seen: null } } }), { index: 0, kind: "start" });
+  assert.equal(core.continueTarget([], { last: null, lessons: {} }), null);
+});
+
+test("appHeight fits the lesson below its title when the screen is tall enough", () => {
+  // 1440×900: app starts 250px down; 900 − 250 − 16 = 634
+  assert.equal(core.appHeight(900, 250, 48, { min: 360, max: 1080, margin: 16 }), 634);
+  // 1366×657 laptop: 657 − 245 − 16 = 396 ≥ 360 → whole lesson visible without scrolling
+  assert.equal(core.appHeight(657, 245, 48, { min: 360, max: 1080, margin: 16 }), 396);
+  // a very tall screen is capped
+  assert.equal(core.appHeight(2000, 250, 48, { min: 360, max: 1080, margin: 16 }), 1080);
+});
+
+test("appHeight fills the screen under the sticky header when the title leaves too little room", () => {
+  // 1280×590: 590 − 245 − 16 = 329 < 360 → one screen under the 48px header: 590 − 48 − 16 = 526
+  assert.equal(core.appHeight(590, 245, 48, { min: 360, max: 1080, margin: 16 }), 526);
+});
+
+test("appHeight ignores nonsense input and falls back to null", () => {
+  assert.equal(core.appHeight(0, 250, 48, { min: 440, max: 1080, margin: 16 }), null);
+  assert.equal(core.appHeight(NaN, 250, 48, { min: 440, max: 1080, margin: 16 }), null);
+});

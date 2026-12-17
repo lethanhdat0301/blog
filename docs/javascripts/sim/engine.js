@@ -301,7 +301,14 @@
         w.classList.toggle("is-hidden", !v);
         w.classList.toggle("no-fade", !!instant);
         w.style.opacity = "";
+        // phần đang ẩn không được nhận Tab hay đọc bởi trình đọc màn hình
+        if (v) w.removeAttribute("aria-hidden");
+        else w.setAttribute("aria-hidden", "true");
       });
+      if (ent.def.info) {
+        ent.wrap.scene.setAttribute("tabindex", v ? "0" : "-1");
+        if (!v && document.activeElement === ent.wrap.scene) ent.wrap.scene.blur();
+      }
     }
 
     function setOpacity(ent, o) {
@@ -337,7 +344,6 @@
           [ent.wrap.scene, ent.wrap.labels].forEach(function (w) {
             w.classList.add("is-info");
           });
-          ent.wrap.scene.setAttribute("tabindex", "0");
           ent.wrap.scene.setAttribute("role", "button");
         }
         render(ent);
@@ -1008,7 +1014,7 @@
     });
     svg.addEventListener("focusin", function (e) {
       var ent = entFromEvent(e);
-      if (!ent) return;
+      if (!ent || !ent.visible) return;
       var r = e.target.getBoundingClientRect();
       showTip(ent, r.left + r.width / 2, r.top + r.height / 2, false);
     });
@@ -1018,7 +1024,7 @@
     svg.addEventListener("keydown", function (e) {
       if (e.key !== "Enter" && e.key !== " ") return;
       var ent = entFromEvent(e);
-      if (!ent) return;
+      if (!ent || !ent.visible) return;
       e.preventDefault();
       e.stopPropagation();
       var r = e.target.getBoundingClientRect();
@@ -1081,12 +1087,44 @@
     }
     inst.onVisibility = updateRunState;
 
+    // ---------- Chiều cao khung (desktop) ----------
+    // CSS chỉ biết chiều cao màn hình, không biết tiêu đề trang cao bao nhiêu → đo rồi đặt --sim-h.
+    function sizeApp() {
+      var px = parseFloat(window.getComputedStyle(document.documentElement).fontSize) || 16;
+      var header = document.querySelector(".md-header");
+      var hpx = C.appHeight(window.innerHeight, app.getBoundingClientRect().top + window.pageYOffset, header ? header.offsetHeight : 0, {
+        min: 18 * px,
+        max: 54 * px,
+        margin: 0.8 * px,
+      });
+      if (hpx) root.style.setProperty("--sim-h", hpx + "px");
+      else root.style.removeProperty("--sim-h");
+    }
+    sizeApp();
+    window.addEventListener("resize", sizeApp);
+    // Đưa khung bài học vào tầm nhìn: desktop thì cả khung (đỉnh trang nếu vừa), mobile thì đỉnh khung dưới header
+    function revealApp() {
+      var px = parseFloat(window.getComputedStyle(document.documentElement).fontSize) || 16;
+      var header = document.querySelector(".md-header");
+      var b = app.getBoundingClientRect();
+      var top = b.top + window.pageYOffset - (header ? header.offsetHeight : 0) - 0.4 * px;
+      var bottomFit = b.bottom + window.pageYOffset + 0.8 * px - window.innerHeight;
+      window.scrollTo(0, Math.max(0, Math.min(top, bottomFit)));
+    }
+    // phông chữ tải xong có thể đổi chiều cao tiêu đề → đo lại
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        if (!inst.dead) sizeApp();
+      });
+    }
+
     inst.destroy = function () {
       inst.dead = true;
       if (inst.rafId) cancelAnimationFrame(inst.rafId);
       inst.rafId = 0;
       if (ro) ro.disconnect();
       if (io) io.disconnect();
+      window.removeEventListener("resize", sizeApp);
       hideTip();
     };
 
@@ -1096,6 +1134,27 @@
     var i0 = indexForHash(h0);
     // hash không phải của bước (vd. #tu-kiem-tra ở phần dưới trang) thì giữ nguyên URL
     go(i0 < 0 ? 0 : i0, { replace: true, force: true, keepHash: !!h0 && !/^#buoc-\d+$/.test(h0) });
+    // Liên kết tới một tiêu đề (vd. kết quả tìm kiếm): trình duyệt/Material đã cuộn tới vị trí của nó
+    // trong bố cục dài, trước khi các bước được gom vào thẻ → cuộn lại theo bố cục mới.
+    var hashEl = null;
+    try {
+      hashEl = h0.length > 1 ? document.getElementById(decodeURIComponent(h0.slice(1))) : null;
+    } catch (err) {
+      hashEl = null;
+    }
+    // #buoc-N hay neo không có phần tử: Material giữ vị trí cuộn của trang trước → cũng đưa khung vào tầm nhìn
+    if (h0.length > 1) {
+      var fixScroll = function () {
+        if (inst.dead) return;
+        if (hashEl && !root.contains(hashEl)) hashEl.scrollIntoView();
+        else revealApp();
+      };
+      fixScroll();
+      // lần cuộn tới neo của chính trình duyệt khi tải trang có thể đến sau → làm lại một lần
+      window.requestAnimationFrame(function () {
+        window.requestAnimationFrame(fixScroll);
+      });
+    }
     updateRunState();
 
     getScene(slug)
@@ -1161,15 +1220,16 @@
           h("span", "sim-bar-track", null, [h("i", null, { style: "width:" + (ready.length ? Math.round((doneCount / ready.length) * 100) : 0) + "%" })]),
         ])
       );
-      var last = null;
-      ready.forEach(function (f) {
-        if (f.lesson.slug === st.last) last = f;
-      });
-      if (!last && ready.length) last = ready[0];
-      if (last) {
-        var started = st.last === last.lesson.slug;
+      var target = C.continueTarget(
+        ready.map(function (f) {
+          return f.lesson.slug;
+        }),
+        st
+      );
+      if (target) {
+        var next = ready[target.index];
         head.appendChild(
-          h("a", "sim-btn primary sim-continue", { href: baiOf(last.lesson.slug) + "/" }, [(started ? "▶ Tiếp tục: " : "▶ Bắt đầu: ") + "Bài " + last.number + " · " + last.lesson.title])
+          h("a", "sim-btn primary sim-continue", { href: baiOf(next.lesson.slug) + "/" }, [(target.kind === "continue" ? "▶ Tiếp tục: " : "▶ Bắt đầu: ") + "Bài " + next.number + " · " + next.lesson.title])
         );
       }
       root.appendChild(head);

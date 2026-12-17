@@ -15,9 +15,9 @@ hide:
 <div class="sim-goals" markdown>
 
 - Hiểu vì sao LLM cần công cụ và "công cụ" nghĩa là gì
-- Biết cách mô hình học gọi công cụ: Toolformer, ToolkenGPT, Gorilla, ToolLLM
+- Biết cách mô hình tự học gọi công cụ: Toolformer, ToolkenGPT
 - Nắm một vòng function calling và cách mô hình chọn công cụ
-- Hiểu giao diện chuẩn: REST → function calling → MCP
+- Mở rộng tới hàng nghìn API (Gorilla, ToolLLM) và giao diện chuẩn REST → function calling → MCP
 - Biết cách đánh giá tool use và các lỗi thường gặp
 
 </div>
@@ -100,7 +100,7 @@ Ví dụ minh họa: danh sách công cụ và lời gọi trong cảnh do mình
 
 </section>
 
-<section class="sim-step" data-tag="So sánh" data-goal="1" data-short="Hàng nghìn API" markdown>
+<section class="sim-step" data-tag="So sánh" data-goal="3" data-short="Hàng nghìn API" markdown>
 
 ## Mở rộng tới hàng nghìn API
 
