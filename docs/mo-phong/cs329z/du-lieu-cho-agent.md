@@ -222,7 +222,7 @@ Huấn luyện cũng có thể **quá đà**:
 - **Bộ giả lập** cho luyện tập vô hạn, nhưng lỗi của nó cũng được học.
 - **Dữ liệu dạy nhầm:** lách phần thưởng, học thuộc, dính harness, SFT quá khớp và RL vượt đỉnh.
 
-**Tiếp theo:** Bài 11 · Chọn lọc & chất lượng dữ liệu sẽ có ngay sau. Xem [bản đồ khóa học](index.md).
+**Tiếp theo:** [Bài 11 · Chọn lọc & chất lượng dữ liệu](chon-loc-du-lieu.md).
 
 </section>
 

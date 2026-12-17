@@ -231,7 +231,7 @@
     { id: "s3", shape: "box", at: RS(-40, 0), hidden: true, props: { w: 1.3, d: 1.3, h: 0.6, tone: "amber", top: "3", label: "Năm nguồn" } },
     { id: "s4", shape: "box", at: RS(95, 0), hidden: true, props: { w: 1.3, d: 1.3, h: 0.6, tone: "indigo", top: "4", label: "Tác vụ & giả lập" } },
     { id: "s5", shape: "box", at: RS(230, 0), hidden: true, props: { w: 1.3, d: 1.3, h: 0.6, tone: "green", top: "5", label: "Dữ liệu dạy nhầm" } },
-    { id: "s6", shape: "slab", at: RS(385, 0), hidden: true, props: { w: 1.8, d: 1.8, h: 0.3, tone: "paper", label: "Bài 11 · sắp có →" } },
+    { id: "s6", shape: "slab", at: RS(385, 0), hidden: true, props: { w: 1.8, d: 1.8, h: 0.3, tone: "paper", label: "Bài 11 · Chọn lọc →" } },
   ];
 
   TRACE.forEach(function (t, i) {
