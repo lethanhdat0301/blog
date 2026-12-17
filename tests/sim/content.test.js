@@ -1,0 +1,114 @@
+// Kiểm tra nội dung module Mô phỏng: danh mục khóa ↔ trang bài ↔ tệp cảnh ↔ nav ↔ quiz.
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+
+const ROOT = path.join(__dirname, "../..");
+const DOCS = path.join(ROOT, "docs");
+const SIMJS = path.join(DOCS, "javascripts/sim");
+const TAGS = ["Khái niệm", "Cách hoạt động", "Thử tay", "So sánh", "Lỗi thường gặp", "Tóm tắt"];
+
+function loadInSim(file) {
+  const got = { courses: {}, scenes: {} };
+  const ctx = {
+    Sim: {
+      course: (id, m) => (got.courses[id] = m),
+      register: (slug, def) => (got.scenes[slug] = def),
+    },
+    Math,
+    console,
+  };
+  ctx.window = ctx;
+  vm.runInNewContext(fs.readFileSync(file, "utf8"), ctx, { filename: file });
+  return got;
+}
+
+const manifest = loadInSim(path.join(SIMJS, "courses/cs329z.js")).courses.cs329z;
+const mkdocs = fs.readFileSync(path.join(ROOT, "mkdocs.yml"), "utf8");
+const lessons = manifest ? manifest.chapters.flatMap((c) => c.lessons) : [];
+
+function steps(md) {
+  return [...md.matchAll(/<section class="sim-step"([^>]*)>/g)].map((m) => {
+    const tag = /data-tag="([^"]*)"/.exec(m[1]);
+    return { tag: tag ? tag[1] : null };
+  });
+}
+
+test("CS329Z manifest has 9 chapters and 16 lessons with unique slugs", () => {
+  assert.ok(manifest, "courses/cs329z.js must call Sim.course('cs329z', …)");
+  assert.equal(manifest.chapters.length, 9);
+  assert.equal(lessons.length, 16);
+  const slugs = lessons.map((l) => l.slug);
+  assert.equal(new Set(slugs).size, 16);
+  slugs.forEach((s) => assert.match(s, /^cs329z\/[a-z0-9-]+$/));
+});
+
+test("every lesson links its lecture video and slides", () => {
+  lessons.forEach((l) => {
+    assert.match(l.video || "", /^[A-Za-z0-9_-]{11}$/, l.slug + " video id");
+    assert.match(l.slides || "", /^https:\/\/web\.stanford\.edu\/class\/cs329z\/slides\/lecture\d\d\.pdf$/, l.slug + " slides");
+  });
+});
+
+test("only ready lessons are in the mkdocs nav", () => {
+  lessons.forEach((l) => {
+    const inNav = mkdocs.includes("mo-phong/" + l.slug + ".md");
+    assert.equal(inNav, !!l.ready, l.slug + (l.ready ? " missing from nav" : " must not be in nav yet"));
+  });
+  assert.ok(mkdocs.includes("mo-phong/index.md"));
+  assert.ok(mkdocs.includes("mo-phong/cs329z/index.md"));
+});
+
+test("module and course map pages exist", () => {
+  assert.ok(fs.existsSync(path.join(DOCS, "mo-phong/index.md")));
+  const map = fs.readFileSync(path.join(DOCS, "mo-phong/cs329z/index.md"), "utf8");
+  assert.ok(map.includes('class="sim-course-map" data-course="cs329z"'));
+});
+
+for (const l of lessons.filter((x) => x.ready)) {
+  test(l.slug + ": page, scene and manifest agree", () => {
+    const mdFile = path.join(DOCS, "mo-phong", l.slug + ".md");
+    assert.ok(fs.existsSync(mdFile), "missing " + mdFile);
+    const md = fs.readFileSync(mdFile, "utf8");
+    assert.ok(md.includes('data-sim="' + l.slug + '"'), "data-sim attribute");
+    const st = steps(md);
+    st.forEach((s, i) => assert.ok(TAGS.includes(s.tag), "step " + (i + 1) + " tag " + s.tag));
+    const sceneFile = path.join(SIMJS, "lessons", l.slug + ".js");
+    assert.ok(fs.existsSync(sceneFile), "missing " + sceneFile);
+    const scene = loadInSim(sceneFile).scenes[l.slug];
+    assert.ok(scene, "scene must register " + l.slug);
+    assert.equal(scene.steps.length, st.length, "scene steps vs page steps");
+    assert.equal(l.steps, st.length, "manifest steps vs page steps");
+    const ids = new Set(scene.entities.map((e) => e.id));
+    assert.equal(ids.size, scene.entities.length, "entity ids unique");
+    scene.steps.forEach((s, i) => {
+      const refs = [].concat(s.show || [], s.hide || [], s.highlight || [], Object.keys(s.set || {}), (s.camera && s.camera.focus) || []);
+      refs.forEach((r) => assert.ok(ids.has(r), "step " + (i + 1) + " references unknown entity " + r));
+    });
+  });
+
+  if (!l.placeholder) {
+    test(l.slug + ": meets the lesson quality bar", () => {
+      const md = fs.readFileSync(path.join(DOCS, "mo-phong", l.slug + ".md"), "utf8");
+      const st = steps(md);
+      assert.ok(st.length >= 8 && st.length <= 12, "8–12 steps, got " + st.length);
+      const scene = loadInSim(path.join(SIMJS, "lessons", l.slug + ".js")).scenes[l.slug];
+      const tryIt = st.filter((s, i) => s.tag === "Thử tay" && scene.steps[i].controls && scene.steps[i].controls.length);
+      assert.ok(tryIt.length >= 2, "at least 2 'Thử tay' steps with controls, got " + tryIt.length);
+      assert.equal((md.match(/class="mcq-quiz"/g) || []).length, 1, "exactly one quiz");
+      const items = md.split('<div class="mcq-item"').slice(1);
+      assert.ok(items.length >= 6 && items.length <= 8, "6–8 quiz items, got " + items.length);
+      items.forEach((it, i) => {
+        const body = it.split("</div>")[0];
+        const correct = parseInt(/data-correct="(\d+)"/.exec(it)[1], 10);
+        const opts = (body.match(/class="mcq-opt"/g) || []).length;
+        assert.ok(opts >= 3 && correct < opts, "quiz item " + (i + 1) + ": data-correct " + correct + " of " + opts);
+      });
+      assert.ok(md.includes("## Tài liệu gốc") && md.includes("## Tự kiểm tra"), "Tài liệu gốc + Tự kiểm tra sections");
+      assert.ok(md.includes("i.ytimg.com/vi/" + l.video + "/"), "lecture video card");
+      assert.ok(md.includes(l.slides), "slide link");
+    });
+  }
+}

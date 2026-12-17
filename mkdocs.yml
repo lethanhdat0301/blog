@@ -190,4 +190,14 @@ nav:
               - "A10 Mishandling of Exceptional Conditions": pentest/tai-nguyen/owasp-2025/a10-mishandling-exceptional-conditions.md
           - "Video & khóa học": pentest/tai-nguyen/video-khoa-hoc.md
           - "Thuật ngữ": pentest/tai-nguyen/thuat-ngu.md
+  - Mô phỏng:
+      - mo-phong/index.md
+      - "CS329Z · Kỹ nghệ AI Agent":
+          - mo-phong/cs329z/index.md
+          - "Chương 1 · Nền tảng":
+              - "Bài 1 · Agentic system là gì?": mo-phong/cs329z/agent-la-gi.md
+              - "Bài 2 · LLM cho người xây agent": mo-phong/cs329z/llm-cho-nguoi-xay-agent.md
+          - "Chương 2 · Khối xây dựng":
+              - "Bài 3 · RAG": mo-phong/cs329z/rag.md
+              - "Bài 4 · Tool use, Function calling & MCP": mo-phong/cs329z/tool-use-mcp.md
   - Bài viết: blog/index.md
