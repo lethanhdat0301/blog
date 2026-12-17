@@ -740,12 +740,7 @@
       var list = st.controls || [];
       ctrlBox.hidden = !list.length;
       list.forEach(function (c) {
-        if (!(c.key in ctrl)) {
-          if (c.value !== undefined) ctrl[c.key] = c.value;
-          else if (c.type === "toggle") ctrl[c.key] = false;
-          else if (c.type === "range") ctrl[c.key] = c.min || 0;
-          else ctrl[c.key] = optValue((c.options || [])[0]);
-        }
+        ctrl[c.key] = C.controlValue(c, ctrl[c.key]);
         var fmt = typeof c.format === "function" ? c.format : function (v) {
           return String(v);
         };

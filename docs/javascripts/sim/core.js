@@ -49,6 +49,27 @@
     return { x: cx - w / 2, y: cy - h / 2 - (full - h), w: w, h: full };
   }
 
+  // Giá trị hợp lệ của một điều khiển: giữ giá trị hiện tại nếu hợp lệ, nếu không thì về mặc định.
+  // (Trạng thái điều khiển dùng chung cả bài, nên hai bước có thể trùng key.)
+  function controlValue(c, cur) {
+    function optVal(o) {
+      return o && typeof o === "object" ? o.value : o;
+    }
+    var opts = (c.options || []).map(optVal);
+    var valid;
+    if (c.type === "toggle") valid = typeof cur === "boolean";
+    else if (c.type === "range") {
+      var lo = c.min || 0,
+        hi = c.max === undefined ? 1 : c.max;
+      valid = typeof cur === "number" && isFinite(cur) && cur >= lo && cur <= hi;
+    } else valid = opts.indexOf(cur) >= 0;
+    if (valid) return cur;
+    if (c.value !== undefined) return c.value;
+    if (c.type === "toggle") return false;
+    if (c.type === "range") return c.min || 0;
+    return opts[0];
+  }
+
   function lerp(a, b, t) {
     return a + (b - a) * t;
   }
@@ -195,6 +216,7 @@
     iso: iso,
     boundsOf: boundsOf,
     fitViewBox: fitViewBox,
+    controlValue: controlValue,
     lerpBox: lerpBox,
     easeInOutCubic: easeInOutCubic,
     timelineAt: timelineAt,

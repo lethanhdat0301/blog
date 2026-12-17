@@ -154,3 +154,20 @@ test("progress store works with no storage at all", () => {
   assert.doesNotThrow(() => p.markSeen("k/a", 1));
   assert.deepEqual(p.lesson("k/a"), { seen: [], done: false });
 });
+
+test("controlValue keeps a valid current value", () => {
+  const choice = { type: "choice", key: "q", options: [{ value: "q1", label: "A" }, { value: "q2", label: "B" }] };
+  assert.equal(core.controlValue(choice, "q2"), "q2");
+  assert.equal(core.controlValue({ type: "range", key: "n", min: 1, max: 20 }, 7), 7);
+  assert.equal(core.controlValue({ type: "toggle", key: "g" }, true), true);
+});
+
+test("controlValue resets a value left by another step's control with the same key", () => {
+  const choice = { type: "choice", key: "q", options: [{ value: "q1", label: "A" }, { value: "q2", label: "B" }] };
+  assert.equal(core.controlValue(choice, "detail"), "q1");
+  assert.equal(core.controlValue(Object.assign({ value: "q2" }, choice), "detail"), "q2");
+  assert.equal(core.controlValue({ type: "range", key: "n", min: 1, max: 20, value: 8 }, 99), 8);
+  assert.equal(core.controlValue({ type: "range", key: "n", min: 1, max: 20 }, "detail"), 1);
+  assert.equal(core.controlValue({ type: "toggle", key: "g" }, "detail"), false);
+  assert.equal(core.controlValue({ type: "choice", key: "e", options: [0, 1, 2] }, undefined), 0);
+});
