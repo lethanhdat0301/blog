@@ -44,3 +44,14 @@
 *[GPO]: Group Policy Object — chính sách nhóm trong Active Directory
 *[ACL]: Access Control List — danh sách kiểm soát truy cập
 *[C2]: Command and Control — hạ tầng điều khiển máy đã bị xâm nhập
+*[LLM]: Large Language Model — mô hình ngôn ngữ lớn, sinh văn bản bằng cách dự đoán token tiếp theo
+*[RAG]: Retrieval-Augmented Generation — truy xuất tài liệu liên quan rồi đưa vào ngữ cảnh để LLM trả lời
+*[MCP]: Model Context Protocol — giao thức mở để ứng dụng AI kết nối với công cụ và nguồn dữ liệu bên ngoài
+*[BM25]: Thuật toán xếp hạng tìm kiếm theo từ khóa (tần suất từ, độ hiếm của từ, độ dài văn bản)
+*[HNSW]: Hierarchical Navigable Small World — chỉ mục đồ thị nhiều tầng để tìm láng giềng gần nhất xấp xỉ
+*[DPR]: Dense Passage Retrieval — truy xuất bằng vector dày từ hai bộ mã hóa (câu hỏi, đoạn văn)
+*[API]: Application Programming Interface — giao diện để chương trình gọi chức năng của chương trình khác
+*[SFT]: Supervised Fine-Tuning — tinh chỉnh có giám sát trên cặp đầu vào/đầu ra mẫu
+*[RL]: Reinforcement Learning — học tăng cường, tối ưu theo tín hiệu thưởng
+*[ReAct]: Reason + Act — mẫu agent xen kẽ suy nghĩ, hành động (gọi công cụ) và quan sát kết quả
+*[A2A]: Agent2Agent — giao thức để các agent khác nhau trao đổi, giao việc cho nhau
