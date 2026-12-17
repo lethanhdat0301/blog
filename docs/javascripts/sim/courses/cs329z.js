@@ -31,7 +31,7 @@ Sim.course("cs329z", {
       title: "Chương 4 · Bộ nhớ & đa agent",
       lessons: [
         { slug: "cs329z/bo-nho-agent", title: "Kiến trúc bộ nhớ", short: "Bốn loại bộ nhớ, thư viện kỹ năng, MemGPT, hợp nhất phản tư và bảo trì bộ nhớ.", icon: "🗂️", steps: 0, ready: false, video: "qh5tP6PBZ6U", slides: "https://web.stanford.edu/class/cs329z/slides/lecture07.pdf" },
-        { slug: "cs329z/he-da-agent", title: "Hệ đa agent", short: "Một hay nhiều agent, orchestrator/swarm, giao thức A2A, hạ tầng phối hợp và vì sao hệ đa agent hỏng.", icon: "👥", steps: 0, ready: false, video: "TlX_ft_PQIM", slides: "https://web.stanford.edu/class/cs329z/slides/lecture08.pdf" },
+        { slug: "cs329z/he-da-agent", title: "Hệ đa agent", short: "Một hay nhiều agent, orchestrator/swarm, giao thức A2A, hạ tầng phối hợp và vì sao hệ đa agent hỏng.", icon: "👥", steps: 11, ready: true, video: "TlX_ft_PQIM", slides: "https://web.stanford.edu/class/cs329z/slides/lecture08.pdf" },
       ],
     },
     {
