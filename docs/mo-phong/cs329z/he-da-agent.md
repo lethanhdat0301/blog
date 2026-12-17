@@ -213,7 +213,7 @@ Chọn một góc nhìn dưới cảnh:
 - Phối hợp: **sổ nhiệm vụ** (Magentic-One), **bộ nhớ chung** (G-Memory), **worktree riêng**; agent tự chia vai, chia tài nguyên, thương lượng.
 - Hỏng vì thiết kế, vì lệch nhau, vì không kiểm chứng (MAST); hai agent thường thua một (CooperBench); và vì hành vi: thiếu đa dạng, xung đột.
 
-**Tiếp theo:** Chương 5 · Tối ưu (Bài 9) sẽ có trong đợt sau. Xem [bản đồ khóa học](index.md).
+**Tiếp theo:** [Bài 9 · Tối ưu prompt & trọng số](toi-uu.md)
 
 </section>
 

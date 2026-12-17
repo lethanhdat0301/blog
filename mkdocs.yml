@@ -206,4 +206,6 @@ nav:
           - "Chương 4 · Bộ nhớ & đa agent":
               - "Bài 7 · Kiến trúc bộ nhớ": mo-phong/cs329z/bo-nho-agent.md
               - "Bài 8 · Hệ đa agent": mo-phong/cs329z/he-da-agent.md
+          - "Chương 5 · Tối ưu":
+              - "Bài 9 · Tối ưu prompt & trọng số": mo-phong/cs329z/toi-uu.md
   - Bài viết: blog/index.md

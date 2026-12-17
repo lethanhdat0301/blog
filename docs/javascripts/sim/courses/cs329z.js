@@ -37,7 +37,7 @@ Sim.course("cs329z", {
     {
       title: "Chương 5 · Tối ưu",
       lessons: [
-        { slug: "cs329z/toi-uu", title: "Tối ưu prompt & trọng số", short: "MIPROv2, GEPA, SFT trên lượt chạy agent, PPO/GRPO và khi nào nên tối ưu prompt hay trọng số.", icon: "⚙️", steps: 0, ready: false, video: "e_m99aR7_3Q", slides: "https://web.stanford.edu/class/cs329z/slides/lecture09.pdf" },
+        { slug: "cs329z/toi-uu", title: "Tối ưu prompt & trọng số", short: "Bootstrap ví dụ, OPRO, MIPROv2, GEPA; SFT, PPO/GRPO, chưng cất on-policy; agent tự tối ưu; chọn prompt hay trọng số.", icon: "⚙️", steps: 11, ready: true, video: "e_m99aR7_3Q", slides: "https://web.stanford.edu/class/cs329z/slides/lecture09.pdf" },
       ],
     },
     {

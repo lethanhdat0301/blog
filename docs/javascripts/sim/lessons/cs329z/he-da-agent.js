@@ -177,7 +177,7 @@
       { id: "s3", shape: "box", at: [-0.2, -28, 0], hidden: true, props: { w: 1.5, d: 1.5, h: 0.6, tone: "violet", top: "3", label: "Giao tiếp" } },
       { id: "s4", shape: "box", at: [2.2, -28, 0], hidden: true, props: { w: 1.5, d: 1.5, h: 0.6, tone: "green", top: "4", label: "Phối hợp" } },
       { id: "s5", shape: "box", at: [4.6, -28, 0], hidden: true, props: { w: 1.5, d: 1.5, h: 0.6, tone: "red", top: "5", label: "Vì sao hỏng" } },
-      { id: "s6", shape: "slab", at: [7.6, -28, 0], hidden: true, props: { w: 2, d: 2, h: 0.3, tone: "paper", label: "Chương 5 · sắp có →" } },
+      { id: "s6", shape: "slab", at: [7.6, -28, 0], hidden: true, props: { w: 2, d: 2, h: 0.3, tone: "paper", label: "Bài 9 · Tối ưu →" } },
     ],
 
     steps: [
