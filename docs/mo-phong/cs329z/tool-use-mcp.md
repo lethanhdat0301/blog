@@ -211,7 +211,7 @@ Chọn một kiểu lỗi ở thanh điều khiển để xem lời gọi và ph
 - **Function calling**: schema → mô hình sinh JSON → harness chạy → kết quả quay về. **MCP** chuẩn hóa việc khám phá (`tools/list`) và gọi (`tools/call`) cho mọi host.
 - Đánh giá bằng **BFCL, ToolBench, τ-bench**; đo độ ổn định bằng **pass^k**; lỗi xảy ra ở cả ba tầng: một lời gọi, chuỗi nhiều bước, hội thoại.
 
-**Tiếp theo:** Chương 3 · Framework & thiết kế sẽ có trong đợt sau. Xem [bản đồ khóa học](index.md).
+**Tiếp theo:** [Bài 5 · Framework & điều phối](framework-dieu-phoi.md), mở đầu Chương 3 · Framework & thiết kế.
 
 </section>
 

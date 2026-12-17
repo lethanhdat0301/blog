@@ -200,6 +200,8 @@ nav:
           - "Chương 2 · Khối xây dựng":
               - "Bài 3 · RAG": mo-phong/cs329z/rag.md
               - "Bài 4 · Tool use, Function calling & MCP": mo-phong/cs329z/tool-use-mcp.md
+          - "Chương 3 · Framework & thiết kế":
+              - "Bài 5 · Framework & điều phối": mo-phong/cs329z/framework-dieu-phoi.md
           - "Chương 4 · Bộ nhớ & đa agent":
               - "Bài 8 · Hệ đa agent": mo-phong/cs329z/he-da-agent.md
   - Bài viết: blog/index.md

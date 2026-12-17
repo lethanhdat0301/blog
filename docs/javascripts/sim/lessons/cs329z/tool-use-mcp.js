@@ -128,7 +128,7 @@
       { id: "s3", shape: "box", at: [-0.2, 0, 0], hidden: true, props: { w: 1.5, d: 1.5, h: 0.6, tone: "violet", top: "3", label: "Hàng nghìn API" } },
       { id: "s4", shape: "box", at: [2.2, 0, 0], hidden: true, props: { w: 1.5, d: 1.5, h: 0.6, tone: "green", top: "4", label: "REST → MCP" } },
       { id: "s5", shape: "box", at: [4.6, 0, 0], hidden: true, props: { w: 1.5, d: 1.5, h: 0.6, tone: "red", top: "5", label: "Đánh giá & lỗi" } },
-      { id: "s6", shape: "slab", at: [7.6, 0, 0], hidden: true, props: { w: 2, d: 2, h: 0.3, tone: "paper", label: "Chương 3 · sắp có →" } },
+      { id: "s6", shape: "slab", at: [7.6, 0, 0], hidden: true, props: { w: 2, d: 2, h: 0.3, tone: "paper", label: "Bài 5 · Framework →" } },
     ],
 
     steps: [
