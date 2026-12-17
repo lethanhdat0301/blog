@@ -1,0 +1,109 @@
+/* ===== Module Mô phỏng — bảng màu & hình khối isometric ===== */
+
+/* Màu nền sân khấu, nét vẽ, chữ */
+:root {
+  --sim-bg: #f6f6fd;
+  --sim-bg-2: #ffffff;
+  --sim-grid: rgba(99, 102, 241, 0.1);
+  --sim-ink: rgba(49, 46, 129, 0.5);
+  --sim-text: #1e1b4b;
+  --sim-shadow: rgba(49, 46, 129, 0.16);
+  --sim-tag-bg: rgba(255, 255, 255, 0.94);
+  --sim-hl: #ec4899;
+  --sim-flow: #7c3aed;
+}
+
+[data-md-color-scheme="slate"] {
+  --sim-bg: #151729;
+  --sim-bg-2: #1b1e34;
+  --sim-grid: rgba(168, 85, 247, 0.1);
+  --sim-ink: rgba(199, 210, 254, 0.35);
+  --sim-text: #e0e7ff;
+  --sim-shadow: rgba(0, 0, 0, 0.45);
+  --sim-tag-bg: rgba(30, 33, 56, 0.94);
+  --sim-hl: #f472b6;
+  --sim-flow: #c084fc;
+}
+
+/* Mỗi tone có 3 sắc độ cho mặt trên (t), trái (l), phải (r) */
+.tone-paper { --t: #ffffff; --l: #eceefa; --r: #dde1f3; }
+.tone-indigo { --t: #c7d2fe; --l: #a5b4fc; --r: #818cf8; }
+.tone-violet { --t: #e9d5ff; --l: #d8b4fe; --r: #c084fc; }
+.tone-pink { --t: #fbcfe8; --l: #f9a8d4; --r: #f472b6; }
+.tone-green { --t: #bbf7d0; --l: #86efac; --r: #4ade80; }
+.tone-red { --t: #fecaca; --l: #fca5a5; --r: #f87171; }
+.tone-amber { --t: #fde68a; --l: #fcd34d; --r: #fbbf24; }
+.tone-slate { --t: #e2e8f0; --l: #cbd5e1; --r: #94a3b8; }
+.tone-ink { --t: #4b4b6e; --l: #36365a; --r: #2a2a48; }
+
+[data-md-color-scheme="slate"] .tone-paper { --t: #30345a; --l: #272a4a; --r: #20223d; }
+[data-md-color-scheme="slate"] .tone-indigo { --t: #6366f1; --l: #4f46e5; --r: #4338ca; }
+[data-md-color-scheme="slate"] .tone-violet { --t: #a855f7; --l: #9333ea; --r: #7e22ce; }
+[data-md-color-scheme="slate"] .tone-pink { --t: #ec4899; --l: #db2777; --r: #be185d; }
+[data-md-color-scheme="slate"] .tone-green { --t: #10b981; --l: #059669; --r: #047857; }
+[data-md-color-scheme="slate"] .tone-red { --t: #ef4444; --l: #dc2626; --r: #b91c1c; }
+[data-md-color-scheme="slate"] .tone-amber { --t: #f59e0b; --l: #d97706; --r: #b45309; }
+[data-md-color-scheme="slate"] .tone-slate { --t: #64748b; --l: #475569; --r: #334155; }
+[data-md-color-scheme="slate"] .tone-ink { --t: #3a3d63; --l: #2b2d4d; --r: #20223b; }
+
+/* Mặt khối */
+.sim-svg .sh-top { fill: var(--t); }
+.sim-svg .sh-left { fill: var(--l); }
+.sim-svg .sh-right { fill: var(--r); }
+.sim-svg .sh-top,
+.sim-svg .sh-left,
+.sim-svg .sh-right {
+  stroke: var(--sim-ink);
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+}
+.sim-svg .sh-shadow { fill: var(--sim-shadow); filter: url(#sim-blur); }
+.sim-svg .sh-text { fill: var(--sim-text); font-family: var(--md-text-font-family, sans-serif); letter-spacing: 0.02em; }
+.sim-svg .tone-ink .sh-text,
+.sim-svg .sh-chip > .tone-indigo .sh-text { fill: #1e1b4b; }
+.sim-svg .sh-mono { font-family: var(--md-code-font-family, monospace); }
+
+/* Nhãn chữ thẳng */
+.sim-svg .sh-tag rect { fill: var(--sim-tag-bg); stroke: var(--r, var(--sim-ink)); stroke-width: 1.2; }
+.sim-svg .sh-tag text { fill: var(--sim-text); font-weight: 650; font-family: var(--md-text-font-family, sans-serif); }
+.sim-svg .sh-tag-soft rect { stroke-dasharray: none; opacity: 0.92; }
+.sim-svg .sh-bubble rect { stroke-width: 1.4; }
+.sim-svg .sh-bubble-tail { fill: var(--sim-tag-bg); stroke: var(--r, var(--sim-ink)); stroke-width: 1.2; }
+
+/* Đường nối */
+.sim-svg .sh-link-base { fill: none; stroke: var(--r); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; opacity: 0.55; }
+.sim-svg .sh-link-core { fill: none; stroke: var(--t); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.sim-svg .sh-link.is-dashed .sh-link-base { stroke-dasharray: 2 12; opacity: 0.8; }
+.sim-svg .sh-link.is-dashed .sh-link-core { display: none; }
+.sim-svg .sh-link.is-flow .sh-link-core { stroke: var(--sim-flow); stroke-dasharray: 6 10; animation: sim-flow 0.9s linear infinite; }
+.sim-svg .sh-arrow { fill: var(--r); }
+@keyframes sim-flow { to { stroke-dashoffset: -16; } }
+
+/* Chi tiết riêng từng hình */
+.sim-svg .sh-pin { fill: #9aa3c7; stroke: var(--sim-ink); stroke-width: 0.6; }
+.sim-svg .sh-doc-line { stroke: var(--sim-ink); stroke-width: 2; stroke-linecap: round; opacity: 0.7; }
+.sim-svg .sh-band { fill: none; stroke: var(--sim-ink); stroke-width: 1.1; }
+.sim-svg .sh-led { fill: #10b981; }
+.sim-svg .sh-led.is-alert { fill: #ef4444; }
+.sim-svg .sh-slot { stroke: var(--sim-ink); stroke-width: 2; stroke-linecap: round; }
+.sim-svg .sh-head { fill: var(--t); stroke: var(--sim-ink); stroke-width: 1.1; }
+.sim-svg .sh-handle { fill: none; stroke: var(--r); stroke-width: 4; stroke-linecap: round; }
+.sim-svg .sh-plate .sh-top { fill-opacity: 0.55; }
+.sim-svg .sh-plate .sh-left,
+.sim-svg .sh-plate .sh-right { fill-opacity: 0.7; }
+.sim-svg .sh-edge { stroke: var(--r); stroke-width: 1.4; opacity: 0.75; }
+.sim-svg .sh-edge.is-path { stroke: var(--sim-hl); stroke-width: 3; opacity: 1; }
+.sim-svg .sh-node { fill: var(--sim-bg-2); stroke: var(--r); stroke-width: 1.6; }
+.sim-svg .sh-node.is-path { fill: var(--sim-hl); stroke: var(--sim-hl); }
+.sim-svg .sh-node.is-entry { fill: #f59e0b; stroke: #b45309; }
+.sim-svg .sh-node.is-target { fill: #10b981; stroke: #047857; }
+.sim-svg .sh-dot { fill: var(--r); stroke: var(--sim-bg-2); stroke-width: 1; }
+.sim-svg .sh-dot.is-hl { fill: var(--sim-hl); }
+.sim-svg .sh-dot.is-query { fill: #f59e0b; stroke: #b45309; stroke-width: 1.5; }
+.sim-svg .sh-radius { fill: none; stroke: #f59e0b; stroke-width: 1.5; stroke-dasharray: 5 4; }
+.sim-svg .sh-token-text { fill: var(--sim-text); font-family: var(--md-code-font-family, monospace); font-weight: 600; }
+.sim-svg .sh-token-text.is-masked { opacity: 0.35; text-decoration: line-through; }
+.sim-svg .is-masked .sh-top,
+.sim-svg .is-masked .sh-left,
+.sim-svg .is-masked .sh-right { opacity: 0.45; }
+.sim-svg .sh-bars-label { font-weight: 600; }
