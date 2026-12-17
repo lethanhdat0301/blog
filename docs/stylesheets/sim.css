@@ -192,10 +192,10 @@
   padding: 0.55rem 0.8rem; border-top: 1px solid var(--card-border); background: var(--card-bg);
   font-size: 0.66rem;
 }
-.sim-ctl { display: inline-flex; align-items: center; gap: 0.45rem; }
-.sim-ctl-label { font-weight: 650; color: var(--text-muted); }
+.sim-ctl { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.45rem; }
+.sim-ctl-label { font-weight: 650; color: var(--text-muted); white-space: nowrap; }
 .sim-ctl-choice button {
-  font: inherit; cursor: pointer; padding: 0.22rem 0.6rem; border-radius: 1rem;
+  font: inherit; cursor: pointer; padding: 0.22rem 0.6rem; border-radius: 1rem; white-space: nowrap;
   border: 1px solid var(--card-border); background: var(--card-bg-hover); color: var(--md-default-fg-color);
 }
 .sim-ctl-choice button[aria-pressed="true"] { background: var(--g1); border-color: var(--g1); color: #fff; }
