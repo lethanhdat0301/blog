@@ -55,6 +55,63 @@ function sceneRefs(scene) {
   return out;
 }
 
+// Mọi trạng thái điều khiển của một bước: tích Descartes của các lựa chọn, hai trạng thái toggle, range đi từ min tới max.
+function controlStates(controls) {
+  const optVal = (o) => (o && typeof o === "object" ? o.value : o);
+  return (controls || []).reduce(
+    (list, c) => {
+      let vals;
+      if (c.type === "toggle") vals = [false, true];
+      else if (c.type === "range") {
+        const lo = c.min || 0,
+          hi = c.max === undefined ? 1 : c.max,
+          st = typeof c.step === "number" && c.step > 0 ? c.step : (hi - lo) / 4;
+        vals = [];
+        for (let v = lo; v <= hi + 1e-9; v += st) vals.push(Math.round(v * 1e6) / 1e6);
+      } else vals = (c.options || []).map(optVal);
+      return list.flatMap((s) => vals.map((v) => Object.assign({}, s, { [c.key]: v })));
+    },
+    [{}]
+  );
+}
+
+// Chạy onChange của từng bước với mọi trạng thái điều khiển, qua một api ghi lại lời gọi.
+// Bắt được cả id tính lúc chạy (ternary, bảng dữ liệu) mà sceneRefs đọc mã không thấy.
+function onChangeProblems(scene) {
+  const ids = new Set((scene.entities || []).map((e) => e.id));
+  const out = [];
+  (scene.steps || []).forEach((st, i) => {
+    if (typeof st.onChange !== "function") return;
+    controlStates(st.controls).forEach((state) => {
+      const where = "step " + (i + 1) + " " + JSON.stringify(state) + ": ";
+      const bad = (msg) => out.push(where + msg);
+      const known = (what, id) => (typeof id === "string" && ids.has(id)) || bad(what + " unknown id " + (typeof id === "string" ? id : JSON.stringify(id)));
+      const api = {
+        setProps: (id) => known("setProps", id),
+        setVisible: (id, v) => {
+          known("setVisible", id);
+          if (typeof v !== "boolean") bad("setVisible " + id + " non-boolean " + v);
+        },
+        highlight: (list) => (Array.isArray(list) ? list.forEach((id) => known("highlight", id)) : bad("highlight not an array")),
+        play: (actions) =>
+          (actions || []).forEach((a) => {
+            ["from", "move", "pulse", "set", "fade"].forEach((k) => typeof a[k] === "string" && known("play", a[k]));
+            if (typeof a.to === "string") known("play", a.to);
+            (a.via || []).forEach((v) => typeof v === "string" && known("play", v));
+          }),
+        caption: (t) => t == null || typeof t === "string" || bad("caption non-string"),
+        state,
+      };
+      try {
+        st.onChange(Object.assign({}, state), api);
+      } catch (e) {
+        bad("throws " + e.message);
+      }
+    });
+  });
+  return out;
+}
+
 test("sceneRefs finds entity ids in steps, timelines and onChange code", () => {
   const scene = {
     steps: [
@@ -72,6 +129,38 @@ test("sceneRefs finds entity ids in steps, timelines and onChange code", () => {
   };
   const ids = sceneRefs(scene).map((r) => r.step + ":" + r.id);
   assert.deepEqual(ids, ["1:a", "1:b", "1:c", "1:d", "1:e", "2:f", "2:h", "2:g", "2:i", "2:j", "2:k", "2:l", "3:m", "3:n", "3:o", "3:p", "3:q", "3:r"]);
+});
+
+test("onChangeProblems runs onChange over every control combination and reports bad calls", () => {
+  const scene = {
+    entities: [{ id: "a" }, { id: "b" }],
+    steps: [
+      { show: ["a"] },
+      {
+        controls: [
+          { type: "choice", key: "k", options: [{ value: "a", label: "A" }, "c"] },
+          { type: "toggle", key: "t" },
+          { type: "range", key: "r", min: 0, max: 2, step: 1 },
+        ],
+        onChange: function (s, api) {
+          api.setProps(s.k, {});
+          api.setVisible("b", s.t ? 1 : false);
+          api.highlight(s.r === 2 ? "a" : ["a"]);
+          api.play([{ at: 0, from: "a", to: s.k === "c" && s.r === 1 ? "zz" : "b" }]);
+          if (s.k === "a" && s.t && s.r === 0) throw new Error("boom");
+        },
+      },
+    ],
+  };
+  const got = onChangeProblems(scene);
+  const has = (re) => assert.ok(got.some((p) => re.test(p)), "expected a problem matching " + re + " in:\n" + got.join("\n"));
+  has(/^step 2 .*"k":"c".*: setProps unknown id c$/);
+  has(/^step 2 .*"t":true.*: setVisible b non-boolean 1$/);
+  has(/^step 2 .*"r":2.*: highlight not an array$/);
+  has(/^step 2 .*"k":"c".*"r":1.*: play unknown id zz$/);
+  has(/^step 2 .*"k":"a","t":true,"r":0.*: throws boom$/);
+  assert.ok(!got.some((p) => /setProps unknown id a/.test(p)), "valid ids are not reported");
+  assert.equal(got.filter((p) => /^step 1 /.test(p)).length, 0, "steps without onChange are skipped");
 });
 
 const manifest = loadInSim(path.join(SIMJS, "courses/cs329z.js")).courses.cs329z;
@@ -134,6 +223,7 @@ for (const l of lessons.filter((x) => x.ready)) {
     const ids = new Set(scene.entities.map((e) => e.id));
     assert.equal(ids.size, scene.entities.length, "entity ids unique");
     sceneRefs(scene).forEach((r) => assert.ok(ids.has(r.id), "step " + r.step + " references unknown entity " + r.id));
+    assert.deepEqual(onChangeProblems(scene), [], "onChange calls over every control state");
   });
 
   if (!l.placeholder) {

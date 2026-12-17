@@ -134,6 +134,8 @@ Lập kế hoạch trước biến việc thực thi của agent trở lại th�
 - **ReWOO** (Reasoning WithOut Observation; Xu và cộng sự, 2023): **Planner** viết cả kế hoạch một lần với các biến bằng chứng (`#E1`, `#E2`…), **Worker** điền từng biến, **Solver** đọc kế hoạch và bằng chứng rồi trả lời. Trong biểu đồ của bài báo, ReWOO vừa tốn ít token hơn vừa chính xác hơn ReAct trên cả hai bộ đánh giá.
 - **LLMCompiler** (Kim và cộng sự, 2023): Planner sinh một **đồ thị việc** (DAG); việc nào không phụ thuộc nhau thì **chạy song song**, và có thể **lập lại kế hoạch** giữa chừng. Ví dụ trên nhanh hơn ReAct 1,8 lần.
 
+Ví dụ minh họa: slide so ReAct với LLMCompiler trên câu hỏi này, còn ví dụ ReWOO của slide dùng một câu hỏi khác; kế hoạch `#E1`, `#E2` cho câu Derrickson trong cảnh là do bài này dựng.
+
 Ngày nay, "biên dịch" workflow chủ yếu được làm bằng **gọi công cụ song song**; nhưng lập kế hoạch vẫn quan trọng, và workflow đôi khi vẫn được dùng để điều phối agent con.
 
 </section>
