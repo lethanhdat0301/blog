@@ -61,7 +61,7 @@
   // ---- Bước 7: giám sát lượt chạy (trung bình 3 bản SWE-bench) ----
   var MON = {
     khong: { v: [37.76, 28.57, 40.22], title: "Không giám sát", lines: ["Tỉ lệ đạt vẫn tăng, nhưng nhiều lượt đạt nhờ đi tắt", "Thử lách 37,76% · lách được 28,57% · đạt sạch 40,22%"], cap: "Không giám sát: điểm đạt cao, nhưng nhiều điểm là lách." },
-    co: { v: [1.31, 0.56, 60.53], title: "Có giám sát lượt chạy", lines: ["Bộ giám sát bắt 7 kiểu đi tắt và tính là trượt", "Thử lách 1,31% · lách được 0,56% · đạt sạch 60,53%"], cap: "Có giám sát: gần như hết lách, điểm sạch tăng." },
+    co: { v: [1.31, 0.56, 60.53], title: "Có giám sát lượt chạy", lines: ["Bộ giám sát bắt các kiểu đi tắt, tính là trượt", "Thử lách 1,31% · lách được 0,56% · đạt sạch 60,53%"], cap: "Có giám sát: gần như hết lách, điểm sạch tăng." },
   };
 
   // ---- Bước 9: Orchard, SWE-bench Verified chỉ SFT (%) ----
@@ -141,7 +141,7 @@
     { id: "eFail", shape: "doc", at: RE(140, -55), hidden: true, name: "Tác vụ trượt", props: { tone: "red", label: "Tác vụ trượt" } },
     { id: "eNew", shape: "doc", at: RE(300, -55), hidden: true, name: "Tác vụ mới", props: { tone: "amber", label: "Tác vụ mới" }, info: "Sinh ra từ tác vụ agent vừa làm trượt." },
     { id: "eBuf", shape: "box", at: RE(140, 60), hidden: true, name: "Kho kinh nghiệm", props: { w: 1, d: 1, h: 0.5, tone: "green", top: "📦", topSize: 14, label: "Kho kinh nghiệm" } },
-    { id: "eN", shape: "note", at: RE(-10, 200), hidden: true, props: { size: 12, tone: "paper", title: "WebRL trên WebArena-Lite", lines: ["Llama-3.1-8B: 4,8% → 42,4% (bản 70B: 47,3%)", "Kho cũ đi: nhóm đúng hết hoặc sai hết tăng 44,7% → 51,4%"] } },
+    { id: "eN", shape: "note", at: RE(-10, 200), hidden: true, props: { size: 12, tone: "paper", title: "Chọn lại khi mô hình tiến bộ", lines: ["WebRL, Llama-3.1-8B: 4,8% → 42,4% (bản 70B: 47,3%)", "OpenHands SDK: nhóm không phân hóa 44,7% → 51,4%"] } },
 
     // --- F: lượt chạy nào đáng bắt chước ---
     { id: "fG", shape: "box", at: RF(-310, -20), hidden: true, name: "Gian lận", props: { w: 0.9, d: 0.9, h: 0.5, tone: "red", top: "⚠", topSize: 14, label: "Gian lận" } },
@@ -156,7 +156,7 @@
 
     // --- G: giám sát lượt chạy ---
     { id: "gAg", shape: "chip", at: RG(-330, -10), hidden: true, name: "Agent", props: { w: 1.1, tone: "violet", label: "Agent" } },
-    { id: "gM", shape: "box", at: RG(-180, -10), hidden: true, name: "Bộ giám sát", props: { w: 0.9, d: 0.9, h: 0.5, tone: "indigo", top: "👁", topSize: 14, label: "Bộ giám sát" }, info: "Đọc cả lượt chạy, tìm 7 kiểu đi tắt; lượt đi tắt bị tính là trượt." },
+    { id: "gM", shape: "box", at: RG(-180, -10), hidden: true, name: "Bộ giám sát", props: { w: 0.9, d: 0.9, h: 0.5, tone: "indigo", top: "👁", topSize: 14, label: "Bộ giám sát" }, info: "Đọc cả lượt chạy, tìm các kiểu đi tắt; lượt đi tắt bị tính là trượt." },
     { id: "gV", shape: "box", at: RG(-30, -10), hidden: true, name: "Bộ chấm", props: { w: 0.9, d: 0.9, h: 0.5, tone: "amber", top: "🧪", topSize: 14, label: "Bộ chấm" } },
     { id: "gB", shape: "bars", at: RG(180, 0), hidden: true, name: "Trung bình 3 bản SWE-bench (%)", props: { values: [37.76, 28.57, 40.22], labels: ["Thử lách", "Lách được", "Đạt sạch"], max: 65, maxH: 2.0, gap: 1.8, bw: 0.55, showValues: true, highlight: 2, hlTone: "green", format: function (v) { return vn(v, 2); } }, info: "Bảng 3 của The Verification Horizon, trung bình trên SWE-bench Verified, Multilingual và Pro." },
     { id: "gN", shape: "note", at: RG(-110, 165), hidden: true, props: { size: 12, tone: "paper", title: "", lines: ["", ""] } },

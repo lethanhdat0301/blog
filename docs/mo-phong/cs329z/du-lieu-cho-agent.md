@@ -274,7 +274,7 @@ Huấn luyện cũng có thể **quá đà**:
 <label class="mcq-opt"><input type="radio"><span>Sở thích con người → LLM chấm → rubric → test code</span></label>
 <label class="mcq-opt"><input type="radio"><span>LLM chấm → test code → sở thích con người → rubric</span></label>
 <label class="mcq-opt"><input type="radio"><span>Rubric → sở thích con người → test code → LLM chấm</span></label>
-<p class="mcq-explain">Test code cho kết quả xác định nhưng chỉ chấm được việc có test. Người chọn chấm được mọi thứ nhưng mờ và đắt.</p>
+<p class="mcq-explain">Test code cho kết quả xác định nhưng chỉ chấm được việc có test. Người chọn chấm được mọi thứ nhưng mờ nhất.</p>
 </div>
 
 <div class="mcq-item" data-correct="3">

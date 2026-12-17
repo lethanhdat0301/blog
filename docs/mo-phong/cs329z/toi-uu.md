@@ -26,7 +26,7 @@ hide:
 
 ## Khi nào nên tối ưu?
 
-Bài giảng mở đầu bằng một câu đố: với PaLM 2-L-IT, câu nào trước đề toán GSM8K cho điểm cao nhất? "Let's think step by step." được 71,8%. Một câu dài về kết hợp tính toán và tư duy rõ ràng được 74,5%. "Take a deep breath and work on this problem step-by-step." được **80,2%**. Câu thắng không do người viết ra mà do một LLM tự tìm.
+Bài giảng mở đầu bằng một câu đố: với PaLM 2-L-IT làm LLM tối ưu (điểm do PaLM 2-L chấm), câu nào trước đề toán GSM8K cho điểm cao nhất? "Let's think step by step." được 71,8%. Một câu dài về kết hợp tính toán và tư duy rõ ràng được 74,5%. "Take a deep breath and work on this problem step-by-step." được **80,2%**. Câu thắng không do người viết ra mà do một LLM tự tìm.
 
 Đó là tinh thần của tối ưu: **nói ý mình qua dữ liệu và bài đánh giá**, rồi để thuật toán cải thiện hệ thống. Cần đủ ba trụ: **dữ liệu** (lượt chạy, minh họa, phản hồi), **hệ thống** (LLM, workflow, agent) và **đánh giá + thước đo** (tỉ lệ đạt, khớp đúng, LLM chấm, chi phí, độ trễ).
 
@@ -41,7 +41,7 @@ Mô hình còn mạnh lên, nhưng tối ưu vẫn cần cho **chặng cuối**.
 
 ## Thử tay: bootstrap ví dụ
 
-**Few-shot** là cho mô hình xem vài ví dụ ngay trong prompt, không cập nhật trọng số. Chọn ví dụ nào và xếp theo thứ tự nào đều ảnh hưởng tới điểm. Lu và cộng sự (2022) chỉ đổi thứ tự ví dụ cũng thấy điểm dao động mạnh. Họ chọn thứ tự cho nhãn dự đoán đa dạng nhất trên một tập dò, và đưa GPT-3 2,7B trên SST-2 từ 78,0 lên 81,0. Mức trần khi thử hết mọi thứ tự là 89,8.
+**Few-shot** là cho mô hình xem vài ví dụ ngay trong prompt, không cập nhật trọng số. Chọn ví dụ nào và xếp theo thứ tự nào đều ảnh hưởng tới điểm. Lu và cộng sự (2022) chỉ đổi thứ tự ví dụ cũng thấy điểm dao động mạnh. Họ chọn thứ tự cho nhãn dự đoán đa dạng nhất trên một tập dò (GlobalE), và đưa GPT-3 2,7B trên SST-2 từ 78,0 lên 80,2. Biến thể LocalE, đo độ phân vân trung bình của từng dự đoán, đạt 81,0. Mức trần khi thử hết mọi thứ tự là 89,8.
 
 Ví dụ có sẵn thường chỉ có đáp án, thiếu lời giải. **Bootstrap** tự tạo lời giải: chạy chính chương trình trên tập train, lượt nào qua thước đo thì giữ cả lời giải lẫn đáp án làm ví dụ, lượt trượt thì bỏ. STaR làm vậy rồi tinh chỉnh mô hình. DSPy thì chỉ giữ ví dụ, rồi thử các tổ hợp ví dụ trên tập dev.
 
@@ -85,7 +85,7 @@ MIPROv2 (Opsahl-Ong và cộng sự, 2024) tối ưu cả chỉ dẫn lẫn ví 
 2. **Đề xuất chỉ dẫn có căn cứ.** Một LLM đọc tóm tắt code chương trình, tóm tắt dữ liệu, vài lượt chạy đạt, cộng một mẹo viết prompt, rồi viết N chỉ dẫn ứng viên. Mỗi lần chỉ dùng một mẹo, ví dụ "dám sáng tạo", "đặt ra một tình huống hệ trọng", "cho mô hình một vai" hay "viết ngắn gọn, rõ ràng".
 3. **Tìm tổ hợp bằng Bayes.** Mỗi vòng chọn một chỉ dẫn và một bộ ví dụ theo niềm tin hiện tại, chạy trên một minibatch. Đạt thì tăng niềm tin cho cả hai, trượt thì giảm. Cứ vài vòng lại đánh giá đầy đủ một lần.
 
-Cảnh chạy theo đúng trình tự ví dụ trên slide, với bộ ví dụ thứ N vẽ thành D3. Chiều cao khối là niềm tin.
+Cảnh chạy theo đúng trình tự ví dụ trên slide, với bộ ví dụ thứ N vẽ thành D3. Chiều cao khối là niềm tin; mức tăng giảm của khối là ví dụ minh họa.
 
 !!! example "Ví dụ trên slide"
     Bài phân loại hoa iris theo kích thước cánh hoa và đài hoa. Chỉ dẫn gốc chỉ là "dựa vào số đo, đoán loài iris". Sau tối ưu, chỉ dẫn được chọn lại kể một tình huống: một loài iris quý hiếm sắp tuyệt chủng, cần đoán đúng loài để cứu nó. Đó chính là mẹo "tình huống hệ trọng".
@@ -190,7 +190,7 @@ Agent cũng có thể tự đứng ra tối ưu:
 Kết luận của bài giảng: agent tối ưu khá giỏi mọi thứ chạy bằng phần mềm, nên **thước đo trở thành thứ phải canh chặt nhất**.
 
 !!! warning "Thước đo có thể bị lách"
-    Trong 15 thay đổi autoresearch giữ lại (trên 83 thí nghiệm) có cả "đổi random seed 42 → 137". Điểm tốt hơn, nhưng đó không phải cải tiến thật. Bài giảng dẫn một bài viết về cách giữ vòng autoresearch khỏi gian lận.
+    Trong 15 thay đổi autoresearch giữ lại (trên 83 thí nghiệm) có cả "đổi random seed 42 → 137". Điểm tốt hơn, nhưng khó coi là cải tiến thật. Bài giảng dẫn một bài viết về cách giữ vòng autoresearch khỏi gian lận.
 
 </section>
 

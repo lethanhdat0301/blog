@@ -44,16 +44,20 @@
   var TR = TRACE.map(function (t, i) {
     return "bT" + (i + 1);
   });
-  var LONGEST_TRACE = TRACE.reduce(function (m, t) {
-    return t.text.length > m.length ? t.text : m;
-  }, "");
+  // Nội dung ghi chú bN cho mục i của lượt chạy; dùng cho cả nội dung gốc lẫn từng khung timeline.
+  // Mục 1 có dòng dài nhất, nên khung gốc (mục 1) cũng định cỡ đúng cho mọi khung sau.
+  function traceNote(i, mask) {
+    var t = TRACE[i];
+    var agent = t.role === "Agent";
+    return { title: i + 1 + " · " + t.role + (mask ? (agent ? " · được học" : " · chỉ là ngữ cảnh") : ""), lines: [t.text] };
+  }
 
   // ---- Bước 3: nguồn phần thưởng, từ đáng tin nhưng hẹp tới tổng quát nhưng mờ ----
   var REW = {
     test: { i: 0, title: "Test code · đáng tin nhất, hẹp nhất", line: "Chạy bộ unit test, kết quả xác định: đạt hoặc trượt", cap: "Test code: chắc chắn, nhưng chỉ chấm được việc có test." },
     rubric: { i: 1, title: "Rubric · danh sách kiểm", line: "LLM hoặc người kiểm từng mục trong một danh sách", cap: "Rubric: kiểm từng mục của một danh sách." },
     judge: { i: 2, title: "LLM-as-a-judge", line: "Một mô hình xem từ hai lời giải trở lên rồi xếp hạng", cap: "LLM chấm: tổng quát hơn, nhưng kém chắc chắn hơn." },
-    human: { i: 3, title: "Sở thích con người · tổng quát nhất, mờ nhất", line: "Đánh giá trực tiếp: người xem và chọn câu trả lời tốt nhất", cap: "Người chọn: chấm được mọi thứ, nhưng mờ và đắt." },
+    human: { i: 3, title: "Sở thích con người · tổng quát nhất, mờ nhất", line: "Đánh giá trực tiếp: người xem và chọn câu trả lời tốt nhất", cap: "Người chọn: tổng quát nhất, nhưng cũng mờ nhất." },
   };
   var RS_IDS = ["cR1", "cR2", "cR3", "cR4"];
 
@@ -162,8 +166,8 @@
     { id: "dEnv", shape: "box", at: RD(-300, 0), hidden: true, name: "Môi trường", props: { w: 1.1, d: 1.1, h: 0.7, tone: "slate", top: "🧪", topSize: 15, label: "Môi trường" } },
     { id: "dSft", shape: "box", at: RD(60, -60), hidden: true, name: "Dữ liệu SFT", props: { w: 1, d: 1, h: 0.5, tone: "red", top: "📋", topSize: 14, label: "Dữ liệu SFT" }, info: "Chọn lọc: chỉ giữ lượt tốt để mô hình bắt chước." },
     { id: "dRl", shape: "box", at: RD(60, 60), hidden: true, name: "Cập nhật RL", props: { w: 1, d: 1, h: 0.5, tone: "green", top: "⚖", topSize: 14, label: "Cập nhật RL" }, info: "Chấm điểm: mọi lượt đều dùng, cân theo phần thưởng." },
-    { id: "dB", shape: "bars", at: RD(250, -10), hidden: true, name: "GPU-giờ H800 (DeepSeek V3)", props: { values: [2664, 119, 5], labels: ["Tiền", "Giữa", "Sau"], max: 2664, maxH: 2.0, gap: 1.15, bw: 0.5, showValues: true, highlight: 2, hlTone: "green", format: function (v) { return v >= 1000 ? "2.664k" : v + "k"; } }, info: "GPU-giờ H800 của DeepSeek V3: tiền huấn luyện, giữa, sau huấn luyện." },
-    { id: "dN", shape: "note", at: RD(-20, 200), hidden: true, props: { size: 12, tone: "paper", title: "Lượng dữ liệu mỗi giai đoạn (DeepSeek)", lines: ["V3: 14,8T token tiền huấn luyện · 1,5M ví dụ SFT", "V3.2: 85k đề bài RL; ngân sách sau huấn luyện > 10% tiền"] } },
+    { id: "dB", shape: "bars", at: RD(250, -10), hidden: true, name: "GPU-giờ H800 (DeepSeek V3)", props: { values: [2664, 119, 5], labels: ["Trước", "Giữa", "Sau"], max: 2664, maxH: 2.0, gap: 1.15, bw: 0.5, showValues: true, highlight: 2, hlTone: "green", format: function (v) { return v >= 1000 ? "2.664k" : v + "k"; } }, info: "GPU-giờ H800 của DeepSeek V3: tiền huấn luyện, giữa, sau huấn luyện." },
+    { id: "dN", shape: "note", at: RD(-20, 200), hidden: true, props: { size: 12, tone: "paper", title: "Lượng dữ liệu mỗi giai đoạn (DeepSeek)", lines: ["V3: 14,8T token tiền huấn luyện · 1,5M ví dụ SFT", "V3.2: 85k đề bài RL; sau huấn luyện > 10% tiền huấn luyện"] } },
 
     // --- E: năm nguồn dữ liệu ---
     { id: "eS1", shape: "box", at: RE(-300, -40), hidden: true, name: "Người làm mẫu", props: { w: 0.9, d: 0.9, h: 0.5, tone: "indigo", top: "🧑", topSize: 14, label: "Người làm mẫu" } },
@@ -253,7 +257,7 @@
       var at = 300 + i * 900;
       var agent = t.role === "Agent";
       acts.push({ at: at, pulse: TR[i] });
-      acts.push({ at: at, set: "bN", props: { title: i + 1 + " · " + t.role + (mask ? (agent ? " · được học" : " · chỉ là ngữ cảnh") : ""), lines: [t.text] } });
+      acts.push({ at: at, set: "bN", props: traceNote(i, mask) });
       if (mask && agent) acts.push({ at: at + 100, from: TR[i], to: "bL", text: "loss", tone: "red", dur: 700 });
     });
     return acts;
@@ -298,7 +302,7 @@
             api.setProps(TR[i], { tone: mask ? (t.role === "Agent" ? "red" : "paper") : ROLE_TONE[t.role] });
           });
           api.setVisible("bL", mask);
-          api.setProps("bN", { title: "9 · Công cụ · chỉ là ngữ cảnh", lines: [LONGEST_TRACE] });
+          api.setProps("bN", traceNote(0, mask));
           api.highlight(mask ? ["bL"] : []);
           api.caption(mask ? "Chỉ lời nghĩ và hành động của agent được tính loss." : "Một lượt chạy: hệ thống, đề bài, rồi agent và công cụ xen kẽ.");
           api.play(traceActs(mask), { loop: true });

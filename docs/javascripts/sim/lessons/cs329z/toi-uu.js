@@ -242,7 +242,7 @@
     { id: "iKeep", shape: "slab", at: RI(180, -55), hidden: true, props: { w: 1, d: 1, h: 0.2, tone: "green", label: "Giữ commit" } },
     { id: "iRst", shape: "slab", at: RI(180, 55), hidden: true, props: { w: 1, d: 1, h: 0.2, tone: "slate", label: "git reset" } },
     { id: "iLog", shape: "doc", at: RI(300, 0), hidden: true, props: { tone: "paper", label: "results.tsv" } },
-    { id: "iN", shape: "note", at: RI(-120, 180), hidden: true, props: { size: 12, tone: "paper", title: "autoresearch: 83 thí nghiệm, giữ 15", lines: ["Trong thay đổi được giữ có cả “đổi random seed 42 → 137”", "→ agent tối ưu giỏi, nên thước đo phải được canh chặt", "DGM, Meta-Harness: agent sửa chính code hay harness của mình"] } },
+    { id: "iN", shape: "note", at: RI(-120, 180), hidden: true, props: { size: 12, tone: "paper", title: "autoresearch: 83 thí nghiệm, giữ 15", lines: ["Trong thay đổi được giữ có cả “đổi random seed 42 → 137”", "→ agent tối ưu giỏi, nên thước đo phải được canh chặt", "DGM tự sửa code; Meta-Harness: meta-agent viết harness"] } },
 
     // --- J: prompt hay trọng số ---
     { id: "jYou", shape: "person", at: RJ(-360, 0), hidden: true, props: { tone: "indigo", label: "Bạn" } },
@@ -429,7 +429,7 @@
             acts.push({ at: t + 600, set: ii, props: { h: Math.round(h[ii] * 100) / 100, tone: r[2] ? "green" : "red" } });
             acts.push({ at: t + 600, set: dd, props: { h: Math.round(h[dd] * 100) / 100, tone: r[2] ? "green" : "red" } });
           });
-          acts.push({ at: 13000, set: "dN", props: { title: "Kết quả", lines: ["Chọn chỉ dẫn và bộ ví dụ có niềm tin cao nhất", "Vài vòng lại đánh giá đầy đủ trên cả tập một lần", "Ví dụ trên slide: I1 và D2 dẫn đầu"] } });
+          acts.push({ at: 13000, set: "dN", props: { title: "Kết quả", lines: ["Chọn chỉ dẫn và bộ ví dụ có niềm tin cao nhất", "Vài vòng lại đánh giá đầy đủ trên cả tập một lần", "Trong cảnh này: I1 và D2 dẫn đầu"] } });
           acts.push({ at: 13000, pulse: "dS3" });
           acts.push({ at: 15500, pulse: "dD2" });
           return acts;

@@ -79,7 +79,7 @@ Nhắc lại từ bài 9: với RL kiểu GRPO, **lợi thế = (thưởng − t
 
 **DAPO** chữa bằng *lấy mẫu động*: bỏ các nhóm đúng hết hoặc sai hết, lấy mẫu tiếp cho tới khi lô đầy đề có thưởng lẫn lộn. Mỗi bước tốn mẫu hơn nhưng cần ít bước hơn để đạt cùng độ chính xác.
 
-**LEGO-RL** sàng trước khi huấn luyện: chỉ giữ tác vụ mô hình giải được **1–3 lần trên 4 lần thử**. Kiểm tra hợp lệ cắt 36.884 tác vụ ứng viên còn 21.681 (sàng theo luật còn 22.806, rồi build và kiểm bộ chấm). Sàng độ khó để lại 2.699 tác vụ. Trong kho chưa sàng, 72,7% tác vụ không bao giờ giải được và 13,4% lần nào cũng giải được. Bỏ bước sàng thì huấn luyện không cải thiện được cả hai thước đo.
+**LEGO-RL** sàng trước khi huấn luyện: chỉ giữ tác vụ mô hình giải được **1–3 lần trên 4 lần thử**. Kiểm tra hợp lệ cắt 36.884 tác vụ ứng viên còn 21.681 (sàng theo luật còn 22.806, rồi build và kiểm bộ chấm). Sàng độ khó để lại 2.699 tác vụ. Trong kho chưa sàng, 72,7% tác vụ không bao giờ giải được và 13,4% lần nào cũng giải được. Bỏ bước sàng thì cả hai thước đo đều không cải thiện.
 
 Chọn một nhóm 8 lượt chạy dưới cảnh.
 
@@ -346,7 +346,7 @@ Tạo dữ liệu agent thì rẻ; việc thật sự là quyết định giữ 
 - Qi và cộng sự — [WebRL: Training LLM Web Agents via Self-Evolving Online Curriculum Reinforcement Learning](https://arxiv.org/abs/2411.02337) (ICLR 2025)
 - Wang và cộng sự (nhóm Qwen) — [The Verification Horizon: No Silver Bullet for Coding Agent Rewards](https://arxiv.org/abs/2606.26300) (2026)
 - Zheng và cộng sự — [SWE-Prime: Fewer Trajectories, Better Performance](https://arxiv.org/abs/2608.27449) (2026)
-- Wang và cộng sự — [Learning From Failure: Integrating Negative Examples when Fine-tuning Large Language Models as Agents](https://arxiv.org/abs/2402.11651) (NAT, 2024)
+- Wang và cộng sự — [Learning From Failure: Integrating Negative Examples when Fine-tuning Large Language Models as Agents](https://arxiv.org/abs/2402.11651) (NAT, NAACL 2025)
 - Lan và cộng sự — [Exploring Expert Failures Improves LLM Agent Tuning](https://arxiv.org/abs/2504.13145) (EEF, 2025)
 - Xiao và cộng sự — [LIMI: Less is More for Agency](https://arxiv.org/abs/2509.17567) (2025)
 - Peng và cộng sự — [Orchard: An Open-Source Agentic Modeling Framework](https://arxiv.org/abs/2605.15040) (2026)
