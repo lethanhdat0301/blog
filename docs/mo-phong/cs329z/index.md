@@ -27,7 +27,7 @@ Sinh viên **tự xây các khối cốt lõi từ đầu** (RAG, tool use, vòn
 |---|---|
 | **Giảng viên** | Diyi Yang, Michael Ryan, John Yang |
 | **Trợ giảng** | Owen Queen, Anusheh Chaudry, Shreyas Sharma, Houjun Liu |
-| **Yêu cầu nền** | Một trong CS224N, CS224U, CS224V, CS336 — hoặc nền tảng NLP tương đương |
+| **Yêu cầu nền** | Rất nên học trước CS224N, CS224V hoặc CS336 — hoặc có nền tảng LLM tương đương |
 | **Hình thức** | 2 bài tập lớn, 1 đồ án cả quý, video trình bày bài báo, chấm chéo |
 | **Trang gốc** | [cs329z.stanford.edu](https://cs329z.stanford.edu/) — lịch học, slide, video, bài đọc |
 
@@ -66,8 +66,8 @@ Sau mỗi bài tập có một **buổi vấn đáp 15 phút** về bài đã n�
     | Hạng mục | Tỉ trọng |
     |---|---|
     | Đồ án (đề xuất 5%, báo cáo giữa kỳ 5%, demo giữa kỳ 5%, bài nộp cuối 15%, demo cuối 10%) | 40% |
-    | Bài tập (HW1 7,5% · HW2 7,5%) | 15% |
-    | Vấn đáp sau bài tập (2 × 7,5%) | 15% |
+    | Bài tập (HW1, HW2) | 15% |
+    | Vấn đáp sau bài tập | 15% |
     | Video trình bày một bài báo về agent (10–15 phút) | 10% |
     | Chấm chéo (video, demo giữa kỳ, đánh giá HW2, demo cuối) | 20% |
 
