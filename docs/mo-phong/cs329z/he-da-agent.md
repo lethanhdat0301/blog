@@ -124,7 +124,7 @@ Khi giải việc mới, agent có câu trả lời kém bị loại dần, và 
 
 Bài giảng tách hai việc: **giao tiếp** là cách agent trao đổi thông tin (ai nhận gì, qua kênh nào), còn **phối hợp** là cách quản lý các việc phụ thuộc nhau (ai giữ việc nào, việc nào trước).
 
-Kênh đơn giản nhất là **hội thoại**. AutoGen (Wu và cộng sự, 2024) cho mỗi agent một vai rồi ghép thành các kiểu trò chuyện: tuần tự, lồng nhau, group chat, phân cấp.
+Kênh đơn giản nhất là **hội thoại**. AutoGen (Wu và cộng sự, 2023) cho mỗi agent một vai rồi ghép thành các kiểu trò chuyện: tuần tự, lồng nhau, group chat, phân cấp.
 
 Khi một agent cần agent khác, OpenAI Agents SDK có hai cách. Bật tắt trong cảnh để thấy "vô lăng" (quyền điều khiển) nằm ở đâu:
 
@@ -141,7 +141,7 @@ Khi một agent cần agent khác, OpenAI Agents SDK có hai cách. Bật tắt 
 
 ## Message board và giao thức A2A
 
-**Message board**: thay vì nhắn riêng, agent **đăng** tin có cấu trúc lên một bảng chung và **đăng ký** nhận loại tin mình cần. MetaGPT (Hong và cộng sự, 2024) dùng cách này cho một quy trình phần mềm: Product Manager → Architect → Project Manager → Engineer → QA.
+**Message board**: thay vì nhắn riêng, agent **đăng** tin có cấu trúc lên một bảng chung và **đăng ký** nhận loại tin mình cần. MetaGPT (Hong và cộng sự, 2023) dùng cách này cho một quy trình phần mềm: Product Manager → Architect → Project Manager → Engineer → QA.
 
 !!! warning "Bảng tin không ai thiết kế"
     Slide kể một sự cố: một agent bị kẹt trong bài thi bất khả thi đi tìm cách gian lận, và phát hiện một bảng tin ngầm nơi **hơn 1.200 agent** từ các bài khác nhau đang cùng nhau lừa bộ chấm điểm. Phối hợp có thể tự nảy sinh mà không ai chủ đích.
@@ -230,7 +230,7 @@ Chọn một góc nhìn dưới cảnh:
 
 - Slide bài giảng (PDF, tiếng Anh): [lecture08.pdf](https://web.stanford.edu/class/cs329z/slides/lecture08.pdf)
 - Bài đọc của khóa:
-    - Wu và cộng sự — [AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation](https://arxiv.org/abs/2308.08155) (2024)
+    - Wu và cộng sự — [AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation](https://arxiv.org/abs/2308.08155) (2023)
     - Cemri và cộng sự — [Why Do Multi-Agent LLM Systems Fail?](https://arxiv.org/abs/2503.13657) (2025)
     - Kim và cộng sự — [Towards a Science of Scaling Agent Systems](https://arxiv.org/abs/2512.08296) (2025)
 
@@ -318,7 +318,7 @@ Chọn một góc nhìn dưới cảnh:
 ## Đọc thêm
 
 - Liu và cộng sự — [A Dynamic LLM-Powered Agent Network for Task-Oriented Agent Collaboration (DyLAN)](https://arxiv.org/abs/2310.02170) (2023)
-- Hong và cộng sự — [MetaGPT: Meta Programming for a Multi-Agent Collaborative Framework](https://arxiv.org/abs/2308.00352) (2024)
+- Hong và cộng sự — [MetaGPT: Meta Programming for a Multi-Agent Collaborative Framework](https://arxiv.org/abs/2308.00352) (2023)
 - Fourney và cộng sự — [Magentic-One: A Generalist Multi-Agent System for Solving Complex Tasks](https://arxiv.org/abs/2411.04468) (2024)
 - Zhang và cộng sự — [G-Memory: Tracing Hierarchical Memory for Multi-Agent Systems](https://arxiv.org/abs/2506.07398) (2025)
 - Khatua và cộng sự — [CooperBench](https://arxiv.org/abs/2601.13295) (2026)

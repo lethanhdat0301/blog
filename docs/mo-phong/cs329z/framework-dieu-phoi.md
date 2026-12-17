@@ -312,7 +312,7 @@ Kỹ nghệ agent là một vòng lặp: **xây → chạy → đánh giá → c
 ## Đọc thêm
 
 - Agrawal và cộng sự — [GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning](https://arxiv.org/abs/2507.19457) (2025)
-- Yao và cộng sự — [ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629) (2023)
+- Yao và cộng sự — [ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629) (2022)
 - [Meta-Harness](https://arxiv.org/abs/2603.28052) — để agent tự tìm harness (2026)
 - [Shepherd](https://arxiv.org/abs/2605.10913) — meta-agent theo dõi, quay lui và rẽ nhánh agent (2026)
 - METR — [Thời lượng tác vụ mà mô hình hoàn thành được](https://metr.org/time-horizons/)
