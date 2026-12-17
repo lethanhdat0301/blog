@@ -103,107 +103,107 @@
 
   var ents = [
     // --- A: vì sao cần nhớ (ví dụ PersonaMem) ---
-    { id: "uS2", shape: "slab", at: RA(-460, 0), hidden: true, props: { w: 1.2, d: 1.2, h: 0.2, tone: "paper", label: "Phiên 2 · 2/2020" } },
-    { id: "uS12", shape: "slab", at: RA(-260, 0), hidden: true, props: { w: 1.2, d: 1.2, h: 0.2, tone: "paper", label: "Phiên 12 · 4/2023" } },
-    { id: "uS20", shape: "slab", at: RA(-60, 0), hidden: true, props: { w: 1.2, d: 1.2, h: 0.2, tone: "paper", label: "Phiên 20 · 11/2024" } },
-    { id: "uTl", shape: "link", at: [0, 0, 0], hidden: true, props: { from: RA(-460, 0, 0.05), to: RA(-60, 0, 0.05), route: "direct", tone: "slate", arrow: true } },
-    { id: "uB2", shape: "bubble", at: RA(-460, 0), hidden: true, props: { text: "Thích đồ Ý, nhất là pizza", tone: "paper", z: 1.6 } },
-    { id: "uB12", shape: "bubble", at: RA(-260, 0), hidden: true, props: { text: "Dị ứng gluten → đồ Địa Trung Hải", tone: "amber", z: 2.4 } },
-    { id: "uB20", shape: "bubble", at: RA(-60, 0), hidden: true, props: { text: "Tối nay nấu gì?", tone: "indigo", z: 1.6 } },
-    { id: "uAg", shape: "chip", at: RA(150, 0), hidden: true, name: "Agent", props: { w: 1.2, tone: "violet", label: "Agent" } },
-    { id: "uGood", shape: "bubble", at: RA(400, 0), hidden: true, props: { text: "✓ Hải sản Địa Trung Hải, không gluten", tone: "green", z: 2.3 } },
-    { id: "uBad", shape: "bubble", at: RA(400, 0), hidden: true, props: { text: "✗ “Bạn thích đồ Ý mà” → gợi ý mì Ý", tone: "red", z: 0.9 } },
+    { id: "uS2", shape: "slab", at: RA(-260, -80), hidden: true, props: { w: 1.2, d: 1.2, h: 0.2, tone: "paper", label: "Phiên 2 · 2/2020" } },
+    { id: "uS12", shape: "slab", at: RA(-60, -80), hidden: true, props: { w: 1.2, d: 1.2, h: 0.2, tone: "paper", label: "Phiên 12 · 4/2023" } },
+    { id: "uS20", shape: "slab", at: RA(140, -80), hidden: true, props: { w: 1.2, d: 1.2, h: 0.2, tone: "paper", label: "Phiên 20 · 11/2024" } },
+    { id: "uTl", shape: "link", at: [0, 0, 0], hidden: true, props: { from: RA(-260, -80, 0.05), to: RA(140, -80, 0.05), route: "direct", tone: "slate", arrow: true } },
+    { id: "uB2", shape: "bubble", at: RA(-260, -80), hidden: true, props: { text: "Thích đồ Ý, nhất là pizza", tone: "paper", z: 1.6 } },
+    { id: "uB12", shape: "bubble", at: RA(-60, -80), hidden: true, props: { text: "Dị ứng gluten → đồ Địa Trung Hải", tone: "amber", z: 2.4 } },
+    { id: "uB20", shape: "bubble", at: RA(140, -80), hidden: true, props: { text: "Tối nay nấu gì?", tone: "indigo", z: 1.6 } },
+    { id: "uAg", shape: "chip", at: RA(-100, 110), hidden: true, name: "Agent", props: { w: 1.2, tone: "violet", label: "Agent" } },
+    { id: "uGood", shape: "bubble", at: RA(150, 110), hidden: true, props: { text: "✓ Hải sản Địa Trung Hải, không gluten", tone: "green", z: 2.3 } },
+    { id: "uBad", shape: "bubble", at: RA(150, 110), hidden: true, props: { text: "✗ “Bạn thích đồ Ý mà” → gợi ý mì Ý", tone: "red", z: 0.9 } },
 
     // --- B: giữ trạng thái ---
-    { id: "vOld", shape: "doc", at: RB(-480, 0), hidden: true, props: { tone: "paper", label: "Phiên trước" } },
-    { id: "vRet", shape: "cylinder", at: RB(-300, 0), hidden: true, name: "Bộ truy xuất", props: { r: 0.55, h: 0.7, tone: "amber", label: "Bộ truy xuất" } },
-    { id: "vAg", shape: "chip", at: RB(-90, 0), hidden: true, props: { w: 1.2, tone: "violet", label: "Agent" } },
-    { id: "vUs", shape: "person", at: RB(130, 0), hidden: true, props: { tone: "indigo", label: "Người dùng" } },
-    { id: "vCt", shape: "bubble", at: RB(-90, 0), hidden: true, props: { text: "Lượt: 0", tone: "paper", z: 2.3 } },
-    { id: "vN", shape: "note", at: RB(410, 70), hidden: true, props: { size: 12, tone: "paper", title: "Vé máy bay", lines: [""] } },
+    { id: "vOld", shape: "doc", at: RB(-380, 0), hidden: true, props: { tone: "paper", label: "Phiên trước" } },
+    { id: "vRet", shape: "cylinder", at: RB(-230, 0), hidden: true, name: "Bộ truy xuất", props: { r: 0.55, h: 0.7, tone: "amber", label: "Bộ truy xuất" } },
+    { id: "vAg", shape: "chip", at: RB(-60, 0), hidden: true, props: { w: 1.2, tone: "violet", label: "Agent" } },
+    { id: "vUs", shape: "person", at: RB(100, 0), hidden: true, props: { tone: "indigo", label: "Người dùng" } },
+    { id: "vCt", shape: "bubble", at: RB(-60, 0), hidden: true, props: { text: "Lượt: 0", tone: "paper", z: 2.3 } },
+    { id: "vN", shape: "note", at: RB(230, 60), hidden: true, props: { size: 12, tone: "paper", title: "Vé máy bay", lines: [""] } },
 
     // --- C: bốn loại bộ nhớ ---
-    { id: "mP", shape: "box", at: RC(-270, -45), hidden: true, name: "Procedural", props: { w: 1.1, d: 1.1, h: 0.6, tone: "green", top: "📜", topSize: 15, label: "Procedural" } },
+    { id: "mP", shape: "box", at: RC(-240, -45), hidden: true, name: "Procedural", props: { w: 1.1, d: 1.1, h: 0.6, tone: "green", top: "📜", topSize: 15, label: "Procedural" } },
     { id: "mS", shape: "cylinder", at: RC(0, -55), hidden: true, name: "Semantic", props: { r: 0.6, h: 0.8, tone: "indigo", label: "Semantic" } },
-    { id: "mE", shape: "doc", at: RC(270, -45), hidden: true, name: "Episodic", props: { tone: "paper", label: "Episodic" } },
+    { id: "mE", shape: "doc", at: RC(240, -45), hidden: true, name: "Episodic", props: { tone: "paper", label: "Episodic" } },
     { id: "mW", shape: "chip", at: RC(0, 55), hidden: true, name: "Bộ nhớ làm việc", props: { w: 1.4, tone: "violet", label: "Bộ nhớ làm việc" } },
     { id: "mBW", shape: "bubble", at: RC(0, 55), hidden: true, props: { text: "mục tiêu · quan sát · suy nghĩ", tone: "violet", z: 1.4 } },
-    { id: "mBE", shape: "bubble", at: RC(270, -45), hidden: true, props: { text: "13/2: Isabella đang viết nhật ký", tone: "paper", z: 1.6 } },
+    { id: "mBE", shape: "bubble", at: RC(240, -45), hidden: true, props: { text: "13/2: Isabella đang viết nhật ký", tone: "paper", z: 1.6 } },
     { id: "mBS", shape: "bubble", at: RC(0, -55), hidden: true, props: { text: "có con gái 2 tuổi tên Lina", tone: "indigo", z: 2 } },
-    { id: "mBP", shape: "bubble", at: RC(-270, -45), hidden: true, props: { text: "SKILL.md: màu và font thương hiệu", tone: "green", z: 1.8 } },
-    { id: "mN", shape: "note", at: RC(520, 70), hidden: true, props: { size: 12, tone: "paper", title: "", lines: [""] } },
+    { id: "mBP", shape: "bubble", at: RC(-240, -45), hidden: true, props: { text: "SKILL.md: màu và font thương hiệu", tone: "green", z: 1.8 } },
+    { id: "mN", shape: "note", at: RC(260, 145), hidden: true, props: { size: 12, tone: "paper", title: "", lines: [""] } },
 
     // --- D: lưu ở đâu (dữ kiện là ví dụ minh họa) ---
-    { id: "dAg", shape: "chip", at: RD(-430, 0), hidden: true, props: { w: 1.2, tone: "violet", label: "Agent" } },
-    { id: "dQ", shape: "bubble", at: RD(-430, 0), hidden: true, props: { text: "Alice giờ làm ở đâu?", tone: "indigo", z: 2.3 } },
-    { id: "dFs", shape: "doc", at: RD(-170, 0), hidden: true, name: "Hệ thống file", props: { tone: "paper", label: "Hệ thống file" } },
-    { id: "dDb", shape: "cylinder", at: RD(50, 0), hidden: true, name: "Database", props: { r: 0.6, h: 0.8, tone: "indigo", label: "Database" } },
-    { id: "dK1", shape: "box", at: RD(260, 0), hidden: true, props: { w: 0.6, d: 0.6, h: 0.3, tone: "violet", label: "Alice" } },
-    { id: "dK2", shape: "box", at: RD(420, 0), hidden: true, props: { w: 0.6, d: 0.6, h: 0.3, tone: "green", label: "Công ty X" } },
-    { id: "dKe", shape: "link", at: [0, 0, 0], hidden: true, props: { from: RD(260, 0, 0.15), to: RD(420, 0, 0.15), route: "direct", tone: "slate", arrow: true } },
-    { id: "dKt", shape: "bubble", at: RD(340, 0), hidden: true, props: { text: "làm ở · đến 3/2026", tone: "paper", z: 1.35, size: 11 } },
-    { id: "dKg", shape: "bubble", at: RD(340, 0), hidden: true, props: { text: "Knowledge graph", tone: "paper", z: 2.5 } },
-    { id: "dN", shape: "note", at: RD(-60, 165), hidden: true, props: { size: 12, tone: "paper", title: "", lines: [""] } },
+    { id: "dAg", shape: "chip", at: RD(-360, 0), hidden: true, props: { w: 1.2, tone: "violet", label: "Agent" } },
+    { id: "dQ", shape: "bubble", at: RD(-360, 0), hidden: true, props: { text: "Alice giờ làm ở đâu?", tone: "indigo", z: 2.3 } },
+    { id: "dFs", shape: "doc", at: RD(-150, 0), hidden: true, name: "Hệ thống file", props: { tone: "paper", label: "Hệ thống file" } },
+    { id: "dDb", shape: "cylinder", at: RD(40, 0), hidden: true, name: "Database", props: { r: 0.6, h: 0.8, tone: "indigo", label: "Database" } },
+    { id: "dK1", shape: "box", at: RD(220, 0), hidden: true, props: { w: 0.6, d: 0.6, h: 0.3, tone: "violet", label: "Alice" } },
+    { id: "dK2", shape: "box", at: RD(360, 0), hidden: true, props: { w: 0.6, d: 0.6, h: 0.3, tone: "green", label: "Công ty X" } },
+    { id: "dKe", shape: "link", at: [0, 0, 0], hidden: true, props: { from: RD(220, 0, 0.15), to: RD(360, 0, 0.15), route: "direct", tone: "slate", arrow: true } },
+    { id: "dKt", shape: "bubble", at: RD(290, 0), hidden: true, props: { text: "làm ở · đến 3/2026", tone: "paper", z: 1.35, size: 11 } },
+    { id: "dKg", shape: "bubble", at: RD(290, 0), hidden: true, props: { text: "Knowledge graph", tone: "paper", z: 2.5 } },
+    { id: "dN", shape: "note", at: RD(-60, 150), hidden: true, props: { size: 12, tone: "paper", title: "", lines: [""] } },
 
     // --- E: Voyager ---
-    { id: "vAgt", shape: "chip", at: RE(-470, 0), hidden: true, props: { w: 1.2, tone: "violet", label: "Voyager" } },
-    { id: "vLib", shape: "cylinder", at: RE(-470, 105), hidden: true, name: "Thư viện kỹ năng", props: { r: 0.55, h: 0.6, tone: "amber", label: "Thư viện kỹ năng" }, info: "Mỗi kỹ năng: khóa = embedding đoạn mô tả, giá trị = code." },
-    { id: "vN2", shape: "note", at: RE(540, 70), hidden: true, props: { size: 12, tone: "paper", title: "", lines: [""] } },
+    { id: "vAgt", shape: "chip", at: RE(-430, 0), hidden: true, props: { w: 1.2, tone: "violet", label: "Voyager" } },
+    { id: "vLib", shape: "cylinder", at: RE(-430, 105), hidden: true, name: "Thư viện kỹ năng", props: { r: 0.55, h: 0.6, tone: "amber", label: "Thư viện kỹ năng" }, info: "Mỗi kỹ năng: khóa = embedding đoạn mô tả, giá trị = code." },
+    { id: "vN2", shape: "note", at: RE(60, 150), hidden: true, props: { size: 12, tone: "paper", title: "", lines: [""] } },
 
     // --- F: MemGPT ---
-    { id: "gUs", shape: "person", at: RF(-500, 0), hidden: true, props: { tone: "indigo", label: "Người dùng" } },
-    { id: "gSys", shape: "box", at: RF(-330, 0), hidden: true, name: "System", props: { w: 0.9, d: 0.9, h: 0.4, tone: "ink", label: "System · chỉ đọc" } },
-    { id: "gWc", shape: "box", at: RF(-190, 0), hidden: true, name: "Working context", props: { w: 0.9, d: 0.9, h: 0.4, tone: "violet", label: "Working context" }, info: "Đọc-ghi qua hàm: append, replace." },
-    { id: "gFifo", shape: "box", at: RF(-50, 0), hidden: true, name: "Hàng đợi FIFO", props: { w: 0.9, d: 0.9, h: 0.4, tone: "indigo", label: "Hàng đợi FIFO" }, info: "Tin nhắn vào trước ra trước; tin cũ bị đẩy sang recall storage." },
-    { id: "gWin", shape: "bubble", at: RF(-190, 0), hidden: true, props: { text: "Cửa sổ ngữ cảnh", tone: "paper", z: 2.5, size: 11 } },
+    { id: "gUs", shape: "person", at: RF(-410, 0), hidden: true, props: { tone: "indigo", label: "Người dùng" } },
+    { id: "gSys", shape: "box", at: RF(-280, 0), hidden: true, name: "System", props: { w: 0.9, d: 0.9, h: 0.4, tone: "ink", label: "System · chỉ đọc" } },
+    { id: "gWc", shape: "box", at: RF(-150, 0), hidden: true, name: "Working context", props: { w: 0.9, d: 0.9, h: 0.4, tone: "violet", label: "Working context" }, info: "Đọc-ghi qua hàm: append, replace." },
+    { id: "gFifo", shape: "box", at: RF(-20, 0), hidden: true, name: "Hàng đợi FIFO", props: { w: 0.9, d: 0.9, h: 0.4, tone: "indigo", label: "Hàng đợi FIFO" }, info: "Tin nhắn vào trước ra trước; tin cũ bị đẩy sang recall storage." },
+    { id: "gWin", shape: "bubble", at: RF(-150, 0), hidden: true, props: { text: "Cửa sổ ngữ cảnh", tone: "paper", z: 2.5, size: 11 } },
     { id: "gFx", shape: "chip", at: RF(140, 0), hidden: true, name: "Bộ thực thi hàm", props: { w: 1.1, tone: "violet", label: "Bộ thực thi hàm" } },
-    { id: "gRc", shape: "cylinder", at: RF(330, -50), hidden: true, name: "Recall storage", props: { r: 0.55, h: 0.6, tone: "slate", label: "Recall storage" }, info: "Toàn bộ lịch sử tin nhắn; tìm theo chuỗi hoặc ngày." },
-    { id: "gAr", shape: "cylinder", at: RF(330, 60), hidden: true, name: "Archival storage", props: { r: 0.55, h: 0.6, tone: "amber", label: "Archival storage" }, info: "Vector database cho tài liệu và ký ức dài hạn." },
-    { id: "gAl", shape: "bubble", at: RF(-190, 0), hidden: true, props: { text: "⚠ Memory Pressure", tone: "red", z: 1.4 } },
-    { id: "gOut", shape: "bubble", at: RF(-500, 0), hidden: true, props: { text: "", tone: "green", z: 2.3 } },
-    { id: "gN", shape: "note", at: RF(600, 75), hidden: true, props: { size: 12, mono: true, tone: "paper", title: "Hàm được gọi", lines: [""] } },
+    { id: "gRc", shape: "cylinder", at: RF(300, -50), hidden: true, name: "Recall storage", props: { r: 0.55, h: 0.6, tone: "slate", label: "Recall storage" }, info: "Toàn bộ lịch sử tin nhắn; tìm theo chuỗi hoặc ngày." },
+    { id: "gAr", shape: "cylinder", at: RF(300, 60), hidden: true, name: "Archival storage", props: { r: 0.55, h: 0.6, tone: "amber", label: "Archival storage" }, info: "Vector database cho tài liệu và ký ức dài hạn." },
+    { id: "gAl", shape: "bubble", at: RF(-150, 0), hidden: true, props: { text: "⚠ Memory Pressure", tone: "red", z: 1.4 } },
+    { id: "gOut", shape: "bubble", at: RF(-410, 0), hidden: true, props: { text: "", tone: "green", z: 2.3 } },
+    { id: "gN", shape: "note", at: RF(-180, 160), hidden: true, props: { size: 12, mono: true, tone: "paper", title: "Hàm được gọi", lines: [""] } },
 
     // --- G: Generative Agents ---
-    { id: "iIs", shape: "person", at: RG(-500, 0), hidden: true, props: { tone: "pink", label: "Isabella" } },
-    { id: "iQ", shape: "bubble", at: RG(-500, 0), hidden: true, props: { text: "Bạn mong chờ điều gì nhất?", tone: "indigo", z: 2.4 } },
-    { id: "iM4", shape: "box", at: RG(-320, 0), hidden: true, props: { w: 0.7, d: 0.7, h: 0.35, tone: "paper", label: "bàn trống" } },
-    { id: "iM1", shape: "box", at: RG(-190, 0), hidden: true, props: { w: 0.7, d: 0.7, h: 0.35, tone: "paper", label: "tiệc Valentine" } },
-    { id: "iM5", shape: "box", at: RG(-60, 0), hidden: true, props: { w: 0.7, d: 0.7, h: 0.35, tone: "paper", label: "viết nhật ký" } },
-    { id: "iM2", shape: "box", at: RG(70, 0), hidden: true, props: { w: 0.7, d: 0.7, h: 0.35, tone: "paper", label: "đồ trang trí" } },
-    { id: "iM3", shape: "box", at: RG(200, 0), hidden: true, props: { w: 0.7, d: 0.7, h: 0.35, tone: "paper", label: "ý tưởng tiệc" } },
-    { id: "iR", shape: "chip", at: RG(390, 0), hidden: true, name: "Truy xuất", props: { w: 1.1, tone: "violet", label: "Truy xuất top-3" } },
-    { id: "iA", shape: "bubble", at: RG(-500, 0), hidden: true, props: { text: "Mình mong bữa tiệc Valentine ở Hobbs Cafe!", tone: "green", z: 2.4 } },
-    { id: "iN", shape: "note", at: RG(-60, 165), hidden: true, props: { size: 12, tone: "paper", title: "điểm = độ mới + độ quan trọng + độ liên quan", lines: ["tiệc Valentine: 0,91 + 0,63 + 0,80 = 2,34", "đồ trang trí: 0,87 + 0,63 + 0,71 = 2,21", "ý tưởng tiệc: 0,85 + 0,73 + 0,62 = 2,20"] } },
+    { id: "iIs", shape: "person", at: RG(-300, -100), hidden: true, props: { tone: "pink", label: "Isabella" } },
+    { id: "iQ", shape: "bubble", at: RG(-300, -100), hidden: true, props: { text: "Bạn mong chờ điều gì nhất?", tone: "indigo", z: 2.4 } },
+    { id: "iM4", shape: "box", at: RG(-260, 30), hidden: true, props: { w: 0.7, d: 0.7, h: 0.35, tone: "paper", label: "bàn trống" } },
+    { id: "iM1", shape: "box", at: RG(-140, 30), hidden: true, props: { w: 0.7, d: 0.7, h: 0.35, tone: "paper", label: "tiệc Valentine" } },
+    { id: "iM5", shape: "box", at: RG(-20, 30), hidden: true, props: { w: 0.7, d: 0.7, h: 0.35, tone: "paper", label: "viết nhật ký" } },
+    { id: "iM2", shape: "box", at: RG(100, 30), hidden: true, props: { w: 0.7, d: 0.7, h: 0.35, tone: "paper", label: "đồ trang trí" } },
+    { id: "iM3", shape: "box", at: RG(220, 30), hidden: true, props: { w: 0.7, d: 0.7, h: 0.35, tone: "paper", label: "ý tưởng tiệc" } },
+    { id: "iR", shape: "chip", at: RG(100, -100), hidden: true, name: "Truy xuất", props: { w: 1.1, tone: "violet", label: "Truy xuất top-3" } },
+    { id: "iA", shape: "bubble", at: RG(-300, -100), hidden: true, props: { text: "Mình mong bữa tiệc Valentine ở Hobbs Cafe!", tone: "green", z: 2.4 } },
+    { id: "iN", shape: "note", at: RG(-20, 170), hidden: true, props: { size: 12, tone: "paper", title: "điểm = độ mới + độ quan trọng + độ liên quan", lines: ["tiệc Valentine: 0,91 + 0,63 + 0,80 = 2,34", "đồ trang trí: 0,87 + 0,63 + 0,71 = 2,21", "ý tưởng tiệc: 0,85 + 0,73 + 0,62 = 2,20"] } },
 
     // --- H: Mem0 ---
-    { id: "hMsg", shape: "doc", at: RH(-520, 0), hidden: true, props: { tone: "paper", label: "" } },
-    { id: "hEx", shape: "chip", at: RH(-320, 0), hidden: true, name: "Pha trích xuất", props: { w: 1.1, tone: "violet", label: "Pha trích xuất" }, info: "LLM đọc tóm tắt, vài tin nhắn gần nhất và tin mới, rút ra ký ức ứng viên." },
-    { id: "hUp", shape: "chip", at: RH(-120, 0), hidden: true, name: "Pha cập nhật", props: { w: 1.1, tone: "indigo", label: "Pha cập nhật" }, info: "Lấy các ký ức giống nhất, rồi gọi công cụ: ADD, UPDATE, DELETE hoặc NOOP." },
-    { id: "hCand", shape: "bubble", at: RH(-320, 0), hidden: true, props: { text: "", tone: "violet", z: 2.3 } },
-    { id: "hOp", shape: "bubble", at: RH(-120, 0), hidden: true, props: { text: "", tone: "paper", z: 1.6 } },
-    { id: "hM1", shape: "box", at: RH(120, -45), hidden: true, props: { w: 0.8, d: 0.8, h: 0.3, tone: "paper", label: "Thích đồ Ý, nhất là pizza" } },
-    { id: "hM2", shape: "box", at: RH(340, -45), hidden: true, props: { w: 0.8, d: 0.8, h: 0.3, tone: "paper", label: "Bạn trai tên James" } },
-    { id: "hM3", shape: "box", at: RH(120, 55), hidden: true, props: { w: 0.8, d: 0.8, h: 0.3, tone: "paper", label: "Sinh nhật 7/2" } },
-    { id: "hM4", shape: "box", at: RH(340, 55), hidden: true, props: { w: 0.8, d: 0.8, h: 0.3, tone: "green", label: "Nuôi một con mèo" } },
-    { id: "hDb", shape: "bubble", at: RH(230, -45), hidden: true, props: { text: "Database ký ức", tone: "paper", z: 2.2, size: 11 } },
+    { id: "hMsg", shape: "doc", at: RH(-395, 0), hidden: true, props: { tone: "paper", label: "" } },
+    { id: "hEx", shape: "chip", at: RH(-205, 0), hidden: true, name: "Pha trích xuất", props: { w: 1.1, tone: "violet", label: "Pha trích xuất" }, info: "LLM đọc tóm tắt, vài tin nhắn gần nhất và tin mới, rút ra ký ức ứng viên." },
+    { id: "hUp", shape: "chip", at: RH(-70, 0), hidden: true, name: "Pha cập nhật", props: { w: 1.1, tone: "indigo", label: "Pha cập nhật" }, info: "Lấy các ký ức giống nhất, rồi gọi công cụ: ADD, UPDATE, DELETE hoặc NOOP." },
+    { id: "hCand", shape: "bubble", at: RH(-205, 0), hidden: true, props: { text: "", tone: "violet", z: 2.3 } },
+    { id: "hOp", shape: "bubble", at: RH(-70, 0), hidden: true, props: { text: "", tone: "paper", z: 1.6 } },
+    { id: "hM1", shape: "box", at: RH(90, -45), hidden: true, props: { w: 0.8, d: 0.8, h: 0.3, tone: "paper", label: "Thích đồ Ý, nhất là pizza" } },
+    { id: "hM2", shape: "box", at: RH(280, -45), hidden: true, props: { w: 0.8, d: 0.8, h: 0.3, tone: "paper", label: "Bạn trai tên James" } },
+    { id: "hM3", shape: "box", at: RH(90, 55), hidden: true, props: { w: 0.8, d: 0.8, h: 0.3, tone: "paper", label: "Sinh nhật 7/2" } },
+    { id: "hM4", shape: "box", at: RH(280, 55), hidden: true, props: { w: 0.8, d: 0.8, h: 0.3, tone: "green", label: "Nuôi một con mèo" } },
+    { id: "hDb", shape: "bubble", at: RH(185, -45), hidden: true, props: { text: "Database ký ức", tone: "paper", z: 2.2, size: 11 } },
 
     // --- I: đánh giá ---
-    { id: "kL1", shape: "box", at: RI(-260, 0), hidden: true, props: { w: 0.9, d: 0.9, h: 0.5, tone: "paper", label: "Thực tế" } },
+    { id: "kL1", shape: "box", at: RI(-250, 0), hidden: true, props: { w: 0.9, d: 0.9, h: 0.5, tone: "paper", label: "Thực tế" } },
     { id: "kL2", shape: "box", at: RI(-110, 0), hidden: true, props: { w: 0.9, d: 0.9, h: 0.5, tone: "paper", label: "Ngữ cảnh dài" } },
-    { id: "kL3", shape: "box", at: RI(40, 0), hidden: true, props: { w: 0.9, d: 0.9, h: 0.5, tone: "paper", label: "Đủ khó" } },
-    { id: "kL4", shape: "box", at: RI(190, 0), hidden: true, props: { w: 0.9, d: 0.9, h: 0.5, tone: "paper", label: "Kiểm chứng được" } },
-    { id: "bH", shape: "box", at: RI(-460, 0), hidden: true, name: "Đống ký ức", props: { w: 1.2, d: 1.2, h: 0.5, tone: "slate", label: "" }, info: "Chiều cao theo thang log, chỉ để so sánh." },
-    { id: "bN", shape: "note", at: RI(460, 70), hidden: true, props: { size: 12, tone: "paper", title: "", lines: [""] } },
+    { id: "kL3", shape: "box", at: RI(30, 0), hidden: true, props: { w: 0.9, d: 0.9, h: 0.5, tone: "paper", label: "Đủ khó" } },
+    { id: "kL4", shape: "box", at: RI(170, 0), hidden: true, props: { w: 0.9, d: 0.9, h: 0.5, tone: "paper", label: "Kiểm chứng được" } },
+    { id: "bH", shape: "box", at: RI(-420, 0), hidden: true, name: "Đống ký ức", props: { w: 1.2, d: 1.2, h: 0.5, tone: "slate", label: "" }, info: "Chiều cao theo thang log, chỉ để so sánh." },
+    { id: "bN", shape: "note", at: RI(-40, 150), hidden: true, props: { size: 12, tone: "paper", title: "", lines: [""] } },
 
     // --- J: thách thức ---
-    { id: "jUs", shape: "person", at: RJ(-520, 0), hidden: true, props: { tone: "indigo", label: "Người dùng" } },
-    { id: "jMem", shape: "cylinder", at: RJ(-330, 70), hidden: true, props: { r: 0.6, h: 0.7, tone: "amber", label: "Bộ nhớ" } },
-    { id: "jAg", shape: "chip", at: RJ(-150, 0), hidden: true, props: { w: 1.2, tone: "violet", label: "Agent" } },
-    { id: "jOut", shape: "box", at: RJ(60, 0), hidden: true, props: { w: 1, d: 1, h: 0.35, tone: "paper", label: "" } },
-    { id: "jB1", shape: "bubble", at: RJ(-330, 70), hidden: true, props: { text: "lịch: họp thứ Năm 10:30 ✓", tone: "green", z: 2.6 } },
-    { id: "jB2", shape: "bubble", at: RJ(-330, 70), hidden: true, props: { text: "câu đùa về bánh ngọt?", tone: "amber", z: 1.6 } },
-    { id: "jRes", shape: "bubble", at: RJ(60, 0), hidden: true, props: { text: "", tone: "red", z: 1.5 } },
-    { id: "jN", shape: "note", at: RJ(380, 70), hidden: true, props: { size: 12, tone: "paper", title: "", lines: [""] } },
+    { id: "jUs", shape: "person", at: RJ(-420, 0), hidden: true, props: { tone: "indigo", label: "Người dùng" } },
+    { id: "jMem", shape: "cylinder", at: RJ(-260, 70), hidden: true, props: { r: 0.6, h: 0.7, tone: "amber", label: "Bộ nhớ" } },
+    { id: "jAg", shape: "chip", at: RJ(-100, 0), hidden: true, props: { w: 1.2, tone: "violet", label: "Agent" } },
+    { id: "jOut", shape: "box", at: RJ(90, 0), hidden: true, props: { w: 1, d: 1, h: 0.35, tone: "paper", label: "" } },
+    { id: "jB1", shape: "bubble", at: RJ(-260, 70), hidden: true, props: { text: "lịch: họp thứ Năm 10:30 ✓", tone: "green", z: 2.6 } },
+    { id: "jB2", shape: "bubble", at: RJ(-260, 70), hidden: true, props: { text: "câu đùa về bánh ngọt?", tone: "amber", z: 1.6 } },
+    { id: "jRes", shape: "bubble", at: RJ(90, 0), hidden: true, props: { text: "", tone: "red", z: 1.5 } },
+    { id: "jN", shape: "note", at: RJ(170, 160), hidden: true, props: { size: 12, tone: "paper", title: "", lines: [""] } },
 
     // --- tóm tắt ---
     { id: "s1", shape: "box", at: RS(-330, 0), hidden: true, props: { w: 1.3, d: 1.3, h: 0.6, tone: "pink", top: "1", label: "Vì sao cần nhớ" } },
@@ -214,7 +214,7 @@
     { id: "s6", shape: "slab", at: RS(360, 0), hidden: true, props: { w: 1.8, d: 1.8, h: 0.3, tone: "paper", label: "Bài 8 · Đa agent →" } },
   ];
   TIER.forEach(function (id, i) {
-    ents.push({ id: id, shape: "box", at: RE(-280 + i * 170, 0), hidden: true, props: { w: 1, d: 1, h: 0.4 + i * 0.4, tone: "paper", label: TIER_NAME[i] } });
+    ents.push({ id: id, shape: "box", at: RE(-270 + i * 170, 0), hidden: true, props: { w: 1, d: 1, h: 0.4 + i * 0.4, tone: "paper", label: TIER_NAME[i] } });
   });
 
   Sim.register("cs329z/bo-nho-agent", {
@@ -550,7 +550,7 @@
           } else if (s.tin === "upd") {
             api.highlight(["hM1"]);
             acts.push({ at: 3300, from: "hUp", to: "hM1", text: "UPDATE", tone: "amber", dur: 800 });
-            acts.push({ at: 4100, set: "hM1", props: { tone: "amber", label: "Dị ứng gluten · thích đồ Địa Trung Hải" } });
+            acts.push({ at: 4100, set: "hM1", props: { tone: "amber", label: "Dị ứng gluten → đồ Địa Trung Hải" } });
           } else if (s.tin === "del") {
             api.highlight(["hM3"]);
             acts.push({ at: 3300, from: "hUp", to: "hM3", text: "DELETE", tone: "red", dur: 800 });
