@@ -29,8 +29,10 @@
   }
 
   // Khung nhìn bao trọn bounds (thêm lề), kéo giãn cho đúng tỉ lệ khung sân khấu, giữ nguyên tâm
-  function fitViewBox(bounds, aspect, pad) {
+  // top: phần chiều cao (0–0.6) phía trên dành cho caption; nội dung được đặt gọn trong phần còn lại
+  function fitViewBox(bounds, aspect, pad, top) {
     if (pad === undefined) pad = 0.12;
+    top = top > 0 && top < 0.6 ? top : 0;
     var w = bounds.maxX - bounds.minX;
     var h = bounds.maxY - bounds.minY;
     var m = Math.max(w, h) * pad;
@@ -39,10 +41,12 @@
     var cx = (bounds.minX + bounds.maxX) / 2;
     var cy = (bounds.minY + bounds.maxY) / 2;
     if (aspect > 0) {
-      if (w / h < aspect) w = h * aspect;
-      else h = w / aspect;
+      var avail = aspect / (1 - top);
+      if (w / h < avail) w = h * avail;
+      else h = w / avail;
     }
-    return { x: cx - w / 2, y: cy - h / 2, w: w, h: h };
+    var full = h / (1 - top);
+    return { x: cx - w / 2, y: cy - h / 2 - (full - h), w: w, h: full };
   }
 
   function lerp(a, b, t) {

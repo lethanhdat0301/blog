@@ -35,6 +35,22 @@ test("fitViewBox pads by pad * max(w, h) before fitting", () => {
   assert.equal(r3(v.x), -10);
 });
 
+test("fitViewBox with a top reserve keeps the content below the reserved band", () => {
+  // 25% trên cùng dành cho caption: nội dung phải nằm gọn trong 75% phía dưới, đúng tỉ lệ khung
+  const v = core.fitViewBox({ minX: 0, minY: 0, maxX: 100, maxY: 100 }, 1, 0, 0.25);
+  assert.equal(r3(v.w / v.h), 1);
+  assert.ok(v.y + 0.25 * v.h <= 0 + 1e-9, "content top is under the band");
+  assert.ok(v.y + v.h >= 100 - 1e-9, "content bottom is inside the box");
+  assert.ok(v.x <= 0 && v.x + v.w >= 100, "content fits horizontally");
+  assert.ok(Math.abs(v.y + 0.25 * v.h) < 1e-9, "band ends exactly at the content top");
+});
+
+test("fitViewBox ignores an out-of-range top reserve", () => {
+  const a = core.fitViewBox({ minX: 0, minY: 0, maxX: 100, maxY: 50 }, 1, 0);
+  assert.deepEqual(core.fitViewBox({ minX: 0, minY: 0, maxX: 100, maxY: 50 }, 1, 0, 0.9), a);
+  assert.deepEqual(core.fitViewBox({ minX: 0, minY: 0, maxX: 100, maxY: 50 }, 1, 0, NaN), a);
+});
+
 test("lerpBox and easeInOutCubic interpolate", () => {
   const m = core.lerpBox({ x: 0, y: 0, w: 10, h: 10 }, { x: 10, y: 20, w: 30, h: 40 }, 0.5);
   assert.deepEqual(m, { x: 5, y: 10, w: 20, h: 25 });

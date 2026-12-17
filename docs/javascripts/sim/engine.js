@@ -436,7 +436,9 @@
       if (!pts.length) pts = [{ x: -300, y: -200 }, { x: 300, y: 200 }];
       var w = svgWrap.clientWidth || 800;
       var hh = svgWrap.clientHeight || 600;
-      var box = C.fitViewBox(C.boundsOf(pts), w / hh, (st && st.camera && st.camera.pad) || 0.1);
+      // chừa dải trên cho caption (lớp phủ góc trên) để nó không che nội dung
+      var top = !caption.hidden && caption.offsetHeight ? (caption.offsetTop + caption.offsetHeight + 8) / hh : 0;
+      var box = C.fitViewBox(C.boundsOf(pts), w / hh, (st && st.camera && st.camera.pad) || 0.1, top);
       var z = (st && st.camera && st.camera.zoom) || 1;
       if (z !== 1) {
         var cx = box.x + box.w / 2,

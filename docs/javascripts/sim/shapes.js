@@ -234,6 +234,29 @@
     return withLabel({ g: g, floor: shadowDiamond(w, 0.4, 0.15) }, p, h + 0.05);
   });
 
+  // Thẻ chữ đứng thẳng theo màn hình (không nghiêng theo mặt iso): đáy thẻ đặt tại điểm neo.
+  // Dùng cho đoạn chữ dài hoặc JSON/mã cần đọc được; props: title, lines[], mono, size, tone, z
+  define("note", function (p) {
+    var t = P(0, 0, p.z || 0);
+    var size = p.size || 11;
+    var rows = (p.title ? [p.title] : []).concat(p.lines || []);
+    var longest = rows.reduce(function (m, l) {
+      return Math.max(m, String(l).length);
+    }, 0);
+    var w = Math.max(90, longest * size * (p.mono ? 0.62 : 0.56) + 24);
+    var lh = size * 1.5;
+    var h = rows.length * lh + 12;
+    var g = el("g", { class: "sh-tag sh-note tone-" + (p.tone || "paper"), transform: "translate(" + r2(t.x - w / 2) + " " + r2(t.y - h) + ")" });
+    g.appendChild(el("rect", { x: 0, y: 0, width: r2(w), height: r2(h), rx: 8 }));
+    rows.forEach(function (l, i) {
+      var isTitle = p.title && i === 0;
+      g.appendChild(
+        el("text", { x: 12, y: r2(6 + lh * (i + 0.5)), "dominant-baseline": "central", "font-size": size, class: isTitle ? "sh-note-title" : p.mono ? "sh-mono" : "" }, [String(l)])
+      );
+    });
+    return { g: el("g"), label: g };
+  });
+
   // ---------- Bộ chủ đề đợt 1 (CS329Z chương 1–2) ----------
 
   define("chip", function (p) {

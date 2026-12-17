@@ -69,6 +69,9 @@
 .sim-svg .sh-tag-soft rect { stroke-dasharray: none; opacity: 0.92; }
 .sim-svg .sh-bubble rect { stroke-width: 1.4; }
 .sim-svg .sh-bubble-tail { fill: var(--sim-tag-bg); stroke: var(--r, var(--sim-ink)); stroke-width: 1.2; }
+.sim-svg .sh-note text { text-anchor: start; font-weight: 500; white-space: pre; }
+.sim-svg .sh-note text.sh-mono { font-family: var(--md-code-font-family, monospace); }
+.sim-svg .sh-note text.sh-note-title { font-weight: 700; }
 
 /* Đường nối */
 .sim-svg .sh-link-base { fill: none; stroke: var(--r); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; opacity: 0.55; }
