@@ -512,7 +512,7 @@
         ent.pos = ent.basePos.slice();
         ent.move = null;
         place(ent);
-        setVisible(ent, ent.visible, true);
+        setVisible(ent, ent.baseVisible === undefined ? ent.visible : ent.baseVisible, true);
       });
       tl.touched = {};
       needSort = true;
@@ -690,10 +690,13 @@
         var ent = ents[id];
         if (!ent) return;
         ent.props = Object.assign({}, ent.props, props || {});
+        ent.baseProps = Object.assign({}, ent.baseProps, props || {});
         render(ent);
       },
       setVisible: function (id, v) {
-        if (ents[id]) setVisible(ents[id], !!v);
+        if (!ents[id]) return;
+        ents[id].baseVisible = !!v;
+        setVisible(ents[id], !!v);
       },
       highlight: function (ids) {
         setHighlight(ids || []);
@@ -724,6 +727,12 @@
       }
     }
 
+    // Người dùng đổi điều khiển: chạy onChange rồi căn lại khung (cảnh có thể to/nhỏ đi)
+    function controlChanged(st) {
+      runOnChange(st);
+      cameraTo(cameraTarget(st), reduced() ? 0 : 500);
+    }
+
     function renderControls(st) {
       while (ctrlBox.firstChild) ctrlBox.removeChild(ctrlBox.firstChild);
       var list = st.controls || [];
@@ -744,7 +753,7 @@
           cb.checked = !!ctrl[c.key];
           cb.addEventListener("change", function () {
             ctrl[c.key] = cb.checked;
-            runOnChange(st);
+            controlChanged(st);
           });
           node = h("label", "sim-ctl sim-ctl-toggle", null, [cb, h("span", "sim-switch"), h("span", null, null, [c.label || c.key])]);
         } else if (c.type === "range") {
@@ -754,7 +763,7 @@
           rg.addEventListener("input", function () {
             ctrl[c.key] = parseFloat(rg.value);
             out.textContent = fmt(ctrl[c.key]);
-            runOnChange(st);
+            controlChanged(st);
           });
           node = h("label", "sim-ctl sim-ctl-range", null, [h("span", "sim-ctl-label", null, [c.label || c.key]), rg, out]);
         } else {
@@ -766,7 +775,7 @@
               btns.forEach(function (x, i) {
                 x.setAttribute("aria-pressed", String(optValue(c.options[i]) === ctrl[c.key]));
               });
-              runOnChange(st);
+              controlChanged(st);
             });
             node.appendChild(b);
             return b;
@@ -812,6 +821,7 @@
         var props = Object.assign({}, ent.def.props || {}, without(sp, "at"));
         ent.baseProps = props;
         ent.basePos = target;
+        ent.baseVisible = vis;
         if (!sameJSON(props, ent.props)) {
           ent.props = Object.assign({}, props);
           render(ent);

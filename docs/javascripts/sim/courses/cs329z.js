@@ -9,7 +9,7 @@ Sim.course("cs329z", {
     {
       title: "Chương 1 · Nền tảng",
       lessons: [
-        { slug: "cs329z/agent-la-gi", title: "Agentic system là gì?", short: "Từ một mô hình đơn lẻ đến hệ thống AI phức hợp; giải phẫu một agent và các thách thức lớn.", icon: "🤖", steps: 1, ready: true, placeholder: true, video: "DGI4vucR71w", slides: "https://web.stanford.edu/class/cs329z/slides/lecture01.pdf" },
+        { slug: "cs329z/agent-la-gi", title: "Agentic system là gì?", short: "Từ một mô hình đơn lẻ đến hệ thống AI phức hợp; giải phẫu một agent và các thách thức lớn.", icon: "🤖", steps: 10, ready: true, video: "DGI4vucR71w", slides: "https://web.stanford.edu/class/cs329z/slides/lecture01.pdf" },
         { slug: "cs329z/llm-cho-nguoi-xay-agent", title: "LLM cho người xây agent", short: "Giải mã token, attention & độ dài ngữ cảnh, huấn luyện, suy luận, đầu ra có cấu trúc, context engineering.", icon: "🧠", steps: 1, ready: true, placeholder: true, video: "Vr1NzH8bT44", slides: "https://web.stanford.edu/class/cs329z/slides/lecture02.pdf" },
       ],
     },
