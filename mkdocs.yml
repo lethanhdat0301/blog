@@ -42,9 +42,13 @@ theme:
 extra_css:
   - stylesheets/extra.css
   - stylesheets/pentest.css
+  - stylesheets/sim.css
 extra_javascript:
   - javascripts/extra.js
   - javascripts/pentest.js
+  - javascripts/sim/core.js
+  - javascripts/sim/shapes.js
+  - javascripts/sim/engine.js
 plugins:
   - search
   - blog:
