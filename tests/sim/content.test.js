@@ -25,6 +25,55 @@ function loadInSim(file) {
   return got;
 }
 
+// Mọi id thực thể mà một cảnh nhắc tới: show/hide/highlight/set/camera, các action timeline
+// (from/via/to dạng chuỗi, move, pulse, set, fade) và id chữ trong mã onChange (api.*, action viết tay).
+function sceneRefs(scene) {
+  const out = [];
+  const add = (step, v) => {
+    if (typeof v === "string") out.push({ step, id: v });
+    else if (Array.isArray(v)) v.forEach((x) => typeof x === "string" && out.push({ step, id: x }));
+  };
+  const fromActions = (step, actions) =>
+    (actions || []).forEach((a) => {
+      if (!a || typeof a !== "object") return;
+      ["from", "move", "pulse", "set", "fade"].forEach((k) => add(step, typeof a[k] === "string" ? a[k] : null));
+      if (typeof a.to === "string") add(step, a.to);
+      (a.via || []).forEach((v) => add(step, typeof v === "string" ? v : null));
+    });
+  (scene.steps || []).forEach((s, i) => {
+    const step = i + 1;
+    [].concat(s.show || [], s.hide || [], s.highlight || [], Object.keys(s.set || {}), (s.camera && s.camera.focus) || []).forEach((id) => add(step, id));
+    fromActions(step, s.timeline);
+    if (typeof s.onChange === "function") {
+      const src = String(s.onChange);
+      for (const m of src.matchAll(/api\.(?:setProps|setVisible)\(\s*"([^"]+)"/g)) add(step, m[1]);
+      for (const m of src.matchAll(/api\.highlight\(\s*\[([^\]]*)\]/g)) for (const q of m[1].matchAll(/"([^"]+)"/g)) add(step, q[1]);
+      for (const m of src.matchAll(/api\.highlight\(\s*"([^"]+)"/g)) add(step, m[1]);
+      for (const m of src.matchAll(/\b(?:from|move|pulse|set|fade|to)\s*:\s*"([^"]+)"/g)) add(step, m[1]);
+    }
+  });
+  return out;
+}
+
+test("sceneRefs finds entity ids in steps, timelines and onChange code", () => {
+  const scene = {
+    steps: [
+      { show: ["a"], hide: ["b"], highlight: ["c"], set: { d: {} }, camera: { focus: ["e"] } },
+      { timeline: [{ at: 0, from: "f", via: ["g", [1, 2, 0]], to: "h" }, { pulse: "i" }, { set: "j" }, { move: "k", to: [0, 0, 0] }, { fade: "l", to: 0.5 }] },
+      {
+        onChange: function (s, api) {
+          api.setProps("m", {});
+          api.setVisible("n", true);
+          api.highlight(["o", "p"]);
+          api.play([{ at: 0, from: "q", to: "r" }]);
+        },
+      },
+    ],
+  };
+  const ids = sceneRefs(scene).map((r) => r.step + ":" + r.id);
+  assert.deepEqual(ids, ["1:a", "1:b", "1:c", "1:d", "1:e", "2:f", "2:h", "2:g", "2:i", "2:j", "2:k", "2:l", "3:m", "3:n", "3:o", "3:p", "3:q", "3:r"]);
+});
+
 const manifest = loadInSim(path.join(SIMJS, "courses/cs329z.js")).courses.cs329z;
 const mkdocs = fs.readFileSync(path.join(ROOT, "mkdocs.yml"), "utf8");
 const lessons = manifest ? manifest.chapters.flatMap((c) => c.lessons) : [];
@@ -84,10 +133,7 @@ for (const l of lessons.filter((x) => x.ready)) {
     assert.equal(l.steps, st.length, "manifest steps vs page steps");
     const ids = new Set(scene.entities.map((e) => e.id));
     assert.equal(ids.size, scene.entities.length, "entity ids unique");
-    scene.steps.forEach((s, i) => {
-      const refs = [].concat(s.show || [], s.hide || [], s.highlight || [], Object.keys(s.set || {}), (s.camera && s.camera.focus) || []);
-      refs.forEach((r) => assert.ok(ids.has(r), "step " + (i + 1) + " references unknown entity " + r));
-    });
+    sceneRefs(scene).forEach((r) => assert.ok(ids.has(r.id), "step " + r.step + " references unknown entity " + r.id));
   });
 
   if (!l.placeholder) {
