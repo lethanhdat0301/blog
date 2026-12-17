@@ -16,7 +16,7 @@ Sim.course("cs329z", {
     {
       title: "Chương 2 · Khối xây dựng",
       lessons: [
-        { slug: "cs329z/rag", title: "RAG — truy xuất để trả lời", short: "Chunking, HNSW, BM25 vs dense vs hybrid, reranking, ColBERT, agentic RAG và các kiểu lỗi.", icon: "📚", steps: 1, ready: true, placeholder: true, video: "psLc-46GqY0", slides: "https://web.stanford.edu/class/cs329z/slides/lecture03.pdf" },
+        { slug: "cs329z/rag", title: "RAG — truy xuất để trả lời", short: "Chunking, HNSW, BM25 vs dense vs hybrid, reranking, ColBERT, agentic RAG và các kiểu lỗi.", icon: "📚", steps: 12, ready: true, video: "psLc-46GqY0", slides: "https://web.stanford.edu/class/cs329z/slides/lecture03.pdf" },
         { slug: "cs329z/tool-use-mcp", title: "Tool use, Function calling & MCP", short: "Vì sao LLM cần công cụ, Toolformer, Gorilla/ToolLLM, từ REST tới MCP, đánh giá và lỗi thường gặp.", icon: "🔧", steps: 1, ready: true, placeholder: true, video: "s0S38lz6O7M", slides: "https://web.stanford.edu/class/cs329z/slides/lecture04.pdf" },
       ],
     },
