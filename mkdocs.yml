@@ -204,5 +204,6 @@ nav:
               - "Bài 5 · Framework & điều phối": mo-phong/cs329z/framework-dieu-phoi.md
               - "Bài 6 · Mẫu thiết kế agent": mo-phong/cs329z/mau-thiet-ke-agent.md
           - "Chương 4 · Bộ nhớ & đa agent":
+              - "Bài 7 · Kiến trúc bộ nhớ": mo-phong/cs329z/bo-nho-agent.md
               - "Bài 8 · Hệ đa agent": mo-phong/cs329z/he-da-agent.md
   - Bài viết: blog/index.md

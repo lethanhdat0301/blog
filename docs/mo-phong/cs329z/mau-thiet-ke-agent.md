@@ -201,7 +201,7 @@ Pi tự nhận là harness tối giản: *"hãy chỉnh Pi theo quy trình của
 - Ngữ cảnh: giữ **tập trung** và **liên tục**; năm mẫu event log, offload, compaction, che observation, cô lập, thường dùng cùng nhau.
 - **Pi**: 4 công cụ mặc định, ngữ cảnh dạng cây, không có lớp an toàn dựng sẵn.
 
-**Tiếp theo:** Bài 7 · Kiến trúc bộ nhớ. Xem [bản đồ khóa học](index.md).
+**Tiếp theo:** [Bài 7 · Kiến trúc bộ nhớ](bo-nho-agent.md): vì sao agent cần nhớ, bốn loại bộ nhớ, và bốn mẫu kiến trúc từ Voyager tới Mem0.
 
 </section>
 
