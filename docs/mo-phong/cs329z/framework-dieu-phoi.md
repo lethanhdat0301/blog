@@ -206,7 +206,7 @@ Kỹ nghệ agent là một vòng lặp: **xây → chạy → đánh giá → c
 - **Harness** quyết định nhiều thứ: cùng một mô hình, đổi harness có thể chênh hơn 16 điểm phần trăm.
 - **Temporal** giữ agent chạy bền: activity được thử lại, workflow tất định chạy lại được từ lịch sử. Trace và đánh giá trên miền của bạn tách "xây agent" khỏi "kỹ nghệ agent".
 
-**Tiếp theo:** Bài 6 · Mẫu thiết kế agent. Xem [bản đồ khóa học](index.md).
+**Tiếp theo:** [Bài 6 · Mẫu thiết kế agent](mau-thiet-ke-agent.md): workflow hay agent, ReAct, CodeAct và các mẫu quản lý ngữ cảnh.
 
 </section>
 
@@ -226,7 +226,7 @@ Kỹ nghệ agent là một vòng lặp: **xây → chạy → đánh giá → c
 - Bài đọc của khóa:
     - Khattab và cộng sự — [DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines](https://arxiv.org/abs/2310.03714) (2023)
     - [Tổng quan LangGraph](https://docs.langchain.com/oss/python/langgraph/overview) (tài liệu chính thức)
-    - Arena — [Coding agents and the harness tax](https://arena.ai/blog/coding-agents-harness-tax)
+    - Arena — [HarnessTax: How Much Does the Harness Matter for Coding Agents?](https://arena.ai/blog/coding-agents-harness-tax)
 
 ## Tự kiểm tra
 

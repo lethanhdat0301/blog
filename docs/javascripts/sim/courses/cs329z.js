@@ -24,7 +24,7 @@ Sim.course("cs329z", {
       title: "Chương 3 · Framework & thiết kế",
       lessons: [
         { slug: "cs329z/framework-dieu-phoi", title: "Framework & điều phối", short: "DSPy, LangGraph, các agent harness mã nguồn mở, điều phối bền vững và quan sát hệ thống.", icon: "🧩", steps: 11, ready: true, video: "q0Q-Hy8TTps", slides: "https://web.stanford.edu/class/cs329z/slides/lecture05.pdf" },
-        { slug: "cs329z/mau-thiet-ke-agent", title: "Mẫu thiết kế agent", short: "Workflow vs agent, ReAct, Reflexion, CodeAct, ReWOO và các mẫu quản lý ngữ cảnh.", icon: "🏗️", steps: 0, ready: false, video: "JC_pLC5EX_w", slides: "https://web.stanford.edu/class/cs329z/slides/lecture06.pdf" },
+        { slug: "cs329z/mau-thiet-ke-agent", title: "Mẫu thiết kế agent", short: "Workflow vs agent, ReAct, Reflexion, CodeAct, ReWOO và các mẫu quản lý ngữ cảnh.", icon: "🏗️", steps: 11, ready: true, video: "JC_pLC5EX_w", slides: "https://web.stanford.edu/class/cs329z/slides/lecture06.pdf" },
       ],
     },
     {
