@@ -13,7 +13,7 @@ hide:
 <span class="pill">🧭 9 chương</span>
 <span class="pill">🧊 16 bài mô phỏng</span>
 <span class="pill">🎙️ 3 buổi khách mời</span>
-<span class="pill">📦 Phát hành theo đợt</span>
+<span class="pill">✅ Trọn khóa · 16/16 bài</span>
 </div>
 </div>
 
@@ -42,7 +42,18 @@ Sinh viên **tự xây các khối cốt lõi từ đầu** (RAG, tool use, vòn
 - [Bài 2 · LLM cho người xây agent](llm-cho-nguoi-xay-agent.md)
 - [Bài 3 · RAG — truy xuất để trả lời](rag.md)
 - [Bài 4 · Tool use, Function calling & MCP](tool-use-mcp.md)
-- Bài 5–16: đang biên soạn.
+- [Bài 5 · Framework & điều phối](framework-dieu-phoi.md)
+- [Bài 6 · Mẫu thiết kế agent](mau-thiet-ke-agent.md)
+- [Bài 7 · Kiến trúc bộ nhớ](bo-nho-agent.md)
+- [Bài 8 · Hệ đa agent](he-da-agent.md)
+- [Bài 9 · Tối ưu prompt & trọng số](toi-uu.md)
+- [Bài 10 · Agent cần dữ liệu gì?](du-lieu-cho-agent.md)
+- [Bài 11 · Chọn lọc & chất lượng dữ liệu](chon-loc-du-lieu.md)
+- [Bài 12 · Nền tảng đánh giá & thiết kế benchmark](thiet-ke-benchmark.md)
+- [Bài 13 · LLM-as-Judge & hạ tầng đánh giá](llm-as-judge.md)
+- [Bài 14 · An toàn & guardrails](an-toan-guardrails.md)
+- [Bài 15 · Coding agent](coding-agent.md)
+- [Bài 16 · Agent chủ động](agent-chu-dong.md)
 
 </div>
 
