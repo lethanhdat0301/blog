@@ -28,7 +28,7 @@ hide:
 
 Ta đã học cách xây agent (framework, bộ nhớ, đa agent) và cách luyện agent (tối ưu, dữ liệu). Bài giảng hỏi tiếp: **làm sao biết các cải tiến đó thật sự có tác dụng?** Công cụ chính là **benchmark**: một bộ prompt (câu hỏi, chỉ dẫn, yêu cầu) cộng một thước đo.
 
-Với các bài toán ngôn ngữ cổ điển, đánh giá viết gọn là `response = LM(prompt)`. SQuAD hỏi "Cầu Golden Gate thông xe năm nào?" và chấm câu trả lời (1937) bằng khớp chính xác và F1 theo token. MultiNLI là bài phân loại 3 lớp, chấm theo độ chính xác. T5 đưa mọi bài toán về dạng chữ vào, chữ ra, rồi các bộ gom nhiều bài toán ra đời: GLUE, SuperGLUE, SQuAD, MMLU, BIG-bench, HELM.
+Với các bài toán ngôn ngữ cổ điển, đánh giá viết gọn là `response = LM(prompt)`. SQuAD hỏi "Cầu Golden Gate thông xe năm nào?" và chấm câu trả lời (1937) bằng khớp chính xác và F1 theo token. MultiNLI là bài phân loại 3 lớp, chấm theo độ chính xác. T5 đưa mọi bài toán về dạng chữ vào, chữ ra. Song song đó là các bộ gom nhiều bài toán để đánh giá toàn diện: SQuAD, GLUE, SuperGLUE, MMLU, BIG-bench, HELM.
 
 Khi LM mạnh lên, các bài đánh giá cũng khó lên:
 
@@ -65,7 +65,7 @@ Cảnh trên chạy đúng ví dụ trên slide. Chuyên gia 1 chọn sai nhưng
 
 ## Benchmark chat và an toàn
 
-Câu hỏi mở không có một đáp án đúng duy nhất, nên **benchmark chat** chấm bằng **tỉ lệ thắng** hoặc **Elo**. **AlpacaEval** để GPT-4 Preview (11/06) vừa làm mô hình gốc vừa làm giám khảo. Vì vậy mô hình gốc được đúng 50,0% khi đấu với chính nó. Giám khảo GPT-4 lại thích câu trả lời dài, nên bảng còn có **tỉ lệ thắng đã kiểm soát độ dài** (LC):
+Câu hỏi mở không có một đáp án đúng duy nhất, nên **benchmark chat** chấm bằng **tỉ lệ thắng** hoặc **Elo**. **AlpacaEval** để GPT-4 Preview (11/06) vừa làm mô hình gốc vừa làm giám khảo. Mô hình gốc đấu với chính nó nên được đúng 50,0%. Giám khảo GPT-4 lại thích câu trả lời dài, nên bảng còn có **tỉ lệ thắng đã kiểm soát độ dài** (LC):
 
 | Mô hình | Tỉ lệ thắng | LC |
 |---|---|---|

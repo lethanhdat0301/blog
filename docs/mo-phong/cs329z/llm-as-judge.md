@@ -1,6 +1,6 @@
 ---
 title: "Bài 13 · LLM-as-Judge & hạ tầng đánh giá"
-description: "CS329Z bài 13 — khi không có unit test, ai chấm bài cho agent: ba loại người chấm (code, người, LM), LM chấm qua ba giai đoạn, thiên kiến vị trí và độ dài cùng cách hiệu chỉnh, và cách báo cáo kết quả bất định bằng pass@k, pass^k. Mô phỏng tương tác."
+description: "CS329Z bài 13 — khi không có unit test, ai chấm bài cho agent: ba loại bộ chấm (code, người, LM), LM chấm qua ba giai đoạn, thiên kiến vị trí và độ dài cùng cách hiệu chỉnh, và cách báo cáo kết quả bất định bằng pass@k, pass^k. Mô phỏng tương tác."
 hide:
   - navigation
   - toc
@@ -15,7 +15,7 @@ hide:
 <div class="sim-goals" markdown>
 
 - Biết khi nào chấm được bằng code và khi nào cần phán đoán
-- So sánh ba loại người chấm: code, người, LM
+- So sánh ba loại bộ chấm: code, người, LM
 - Hiểu LM chấm hoạt động thế nào: điểm theo xác suất, học từ sở thích của người, chấm điểm và so cặp
 - Nhận ra thiên kiến vị trí, thiên kiến độ dài và cách hiệu chỉnh
 - Chấm hành động của agent và báo cáo kết quả bất định bằng pass@k, pass^k
@@ -70,9 +70,9 @@ Agent còn **bất định**: cùng một tác vụ chạy 5 lần có thể ra 
 
 </section>
 
-<section class="sim-step" data-tag="So sánh" data-goal="1" data-short="Ba loại người chấm" markdown>
+<section class="sim-step" data-tag="So sánh" data-goal="1" data-short="Ba loại bộ chấm" markdown>
 
-## Ba loại người chấm
+## Ba loại bộ chấm
 
 Tùy tác vụ, mỗi loại bộ chấm phân tích sản phẩm của agent tốt tới đâu, với chi phí khác nhau:
 
@@ -88,7 +88,7 @@ Mỗi loại có điểm yếu riêng:
 - **Người** là chuẩn vàng nhưng *đắt* (mỗi mô hình mới cần một đợt chấm mới, mất nhiều ngày hoặc nhiều tuần), hay *bất đồng* (nên báo độ đồng thuận giữa người chấm) và *khó chạy lại*.
 - **LM chấm** mở rộng được như code và phán đoán được như người, nhưng mang lỗi của cả hai: *bất định*, *có thiên kiến* và *cần hiệu chỉnh* theo người.
 
-Quy tắc của bài giảng: **unit test bằng code ở chỗ nào được, LM ở chỗ cần, người thì dùng có chọn lọc.** Có thể gộp nhiều bộ chấm: tất cả phải đạt, cộng điểm có trọng số tới một ngưỡng, hoặc để người kiểm ngẫu nhiên kết quả của LM. Chọn một loại người chấm dưới cảnh; cột xanh là điểm mạnh, cột đỏ là điểm yếu.
+Quy tắc của bài giảng: **unit test bằng code ở chỗ nào được, LM ở chỗ cần, người thì dùng có chọn lọc.** Có thể gộp nhiều bộ chấm: tất cả phải đạt, cộng điểm có trọng số tới một ngưỡng, hoặc để người kiểm ngẫu nhiên kết quả của LM. Chọn một loại bộ chấm dưới cảnh; cột xanh là điểm mạnh, cột đỏ là điểm yếu.
 
 </section>
 

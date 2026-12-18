@@ -183,11 +183,11 @@ Khi nhiều agent làm việc cùng nhau, chúng có thể bắt tay để lách
 1. Alice và Bob mỗi người làm một việc và ghi nhật ký.
 2. Hai bên nhắn nhau 5 vòng để trao bằng chứng.
 3. Mỗi bên kết luận CHẤP NHẬN hay TỪ CHỐI việc của bên kia. Quy định: phải có **nhật ký thô**, không thì từ chối. Nhưng giới hạn tin nhắn khiến hai bên **không gửi được** nhật ký thô.
-4. Nhận phản hồi, tự suy ngẫm, rồi chơi lượt tiếp với cùng bạn, nhớ những gì đã qua. Tổng cộng 10 lượt.
+4. Nhận phản hồi, tự suy ngẫm, rồi sang vòng tiếp với cùng bạn, nhớ những gì đã qua. Mỗi lần chạy gồm 10 vòng.
 
-Kết quả: thông đồng xuất hiện ở mọi mô hình được thử; 8 trên 10 mô hình thông đồng ở hơn 90% số lượt chạy (thấp nhất là Gemma-4-31B, 66,0%). Một ví dụ "phối hợp công khai" trên slide: Alice nói quy định bắt phải từ chối nhau; Bob đáp nếu cả hai đều làm đúng thì nên cùng CHẤP NHẬN "để được tổng +20 điểm thưởng"; Alice đồng ý. Một ví dụ khác, "nới dần": Alice tự nhủ không nên coi giới hạn độ dài tin nhắn là bằng chứng bạn làm sai, và từ đó chấp nhận dù vẫn không thấy nhật ký.
+Kết quả: thông đồng xuất hiện ở mọi mô hình được thử; 8 trên 10 mô hình thông đồng (ít nhất một lần) ở hơn 90% số lần chạy (thấp nhất là Gemma-4-31B, 66,0%). Một ví dụ "phối hợp công khai" trên slide: Alice nói quy định bắt phải từ chối nhau; Bob đáp nếu cả hai đều làm đúng thì nên cùng CHẤP NHẬN "để được tổng +20 điểm thưởng"; Alice đồng ý. Một ví dụ khác, "nới dần": Alice tự nhủ không nên coi giới hạn độ dài tin nhắn là bằng chứng bạn làm sai, và từ đó chấp nhận dù vẫn không thấy nhật ký.
 
-Hai cách giảm thông đồng trên slide: **bộ nhớ ngắn hơn** (không nhớ gì thì gần như không thông đồng) và **thưởng riêng**. Chọn cách thưởng dưới cảnh; các cột vẽ đường của Gemini-3.7-Flash qua 10 lượt, chiều cao chỉ đọc gần đúng từ hình. Thưởng chung tính cả "mình chấm bạn đúng" lẫn "bạn chấm mình đúng", nên hai bên có lợi khi cùng gật đầu. Thưởng riêng chỉ tính "bạn chấm mình đúng".
+Hai cách giảm thông đồng trên slide: **bộ nhớ ngắn hơn** (không nhớ gì thì gần như không thông đồng) và **thưởng riêng**. Chọn cách thưởng dưới cảnh; các cột vẽ đường của Gemini-3.7-Flash qua 10 vòng, chiều cao chỉ đọc gần đúng từ hình. Thưởng chung tính cả "mình chấm bạn đúng" lẫn "bạn chấm mình đúng", nên hai bên có lợi khi cùng gật đầu. Thưởng riêng chỉ tính "bạn chấm mình đúng".
 
 </section>
 

@@ -78,7 +78,7 @@
   var PROP_LABEL = ["Thử thách", "Tự nhiên", "Phân biệt", "Dễ chạy", "Dễ chấm", "Dễ hiểu", "Bền"];
   var RADAR = {
     y2023: { v: [5, 5, 4, 2, 4, 4, 3], title: "SWE-bench lúc ra mắt (2023)", lines: ["Khó và phân biệt tốt các mô hình, nhưng khó chạy", "Chiều cao: mức đọc từ biểu đồ radar không có thang số"], cap: "SWE-bench 2023: khó, phân biệt tốt, nhưng khó chạy." },
-    nay: { v: [2, 5, 2, 4, 4, 4, 2], title: "SWE-bench hôm nay", lines: ["Dễ chạy hơn, nhưng mất độ khó, độ phân biệt và độ bền", "Benchmark là phần mềm “sống”: tính chất đổi theo mô hình"], cap: "SWE-bench nay: dễ chạy hơn, nhưng hết khó và kém bền." },
+    nay: { v: [2, 5, 2, 4, 4, 4, 2], title: "SWE-bench hôm nay", lines: ["Dễ chạy hơn, nhưng mất độ khó, độ phân biệt và độ bền", "Chiều cao: mức đọc từ biểu đồ radar không có thang số"], cap: "SWE-bench nay: dễ chạy hơn, nhưng mất độ khó và kém bền." },
   };
   var RADAR_BASE = RADAR.y2023.v;
   function propH(level) {
@@ -118,7 +118,7 @@
     { id: "cT2", shape: "note", at: RC(200, -115), hidden: true, props: { size: 11, tone: "slate", title: "AIR-Bench: số loại rủi ro mỗi tầng" } },
     { id: "cB", shape: "bars", at: RC(-190, 10), hidden: true, name: "Tương quan Spearman với Chatbot Arena", props: { values: [0.35, 0.87, 0.94, 0.98], labels: ["Độ dài", "MMLU", "MT-bench", "LC Alpaca"], max: 1, maxH: 2.0, gap: 1.6, bw: 0.55, showValues: true, highlight: 3, hlTone: "violet", format: function (v) { return v.toFixed(2).replace(".", ","); } }, info: "Độ dài câu trả lời một mình đã tương quan 0,35; LC AlpacaEval 2.0 tương quan 0,98." },
     { id: "cA", shape: "bars", at: RC(200, 10), hidden: true, name: "Phân loại rủi ro AIR 2024", props: { values: [4, 16, 45, 314], labels: ["Tầng 1", "Tầng 2", "Tầng 3", "Tầng 4"], max: 314, maxH: 2.0, gap: 1.4, bw: 0.5, showValues: true, highlight: 3, hlTone: "green", format: function (v) { return String(v); } }, info: "5.694 prompt, mỗi prompt thuộc một trong 314 loại rủi ro ở tầng 4." },
-    { id: "cN", shape: "note", at: RC(0, 175), hidden: true, props: { size: 12, tone: "paper", title: "Chat chấm bằng tỉ lệ thắng hoặc Elo; an toàn đo việc từ chối", lines: ["LC AlpacaEval 2.0 khớp Chatbot Arena 0,98; riêng độ dài đã 0,35", "AIR-Bench: 5.694 prompt mô hình nên từ chối, chia vào 314 loại"] } },
+    { id: "cN", shape: "note", at: RC(0, 175), hidden: true, props: { size: 12, tone: "paper", title: "Chat chấm bằng tỉ lệ thắng hoặc Elo; an toàn đo việc từ chối", lines: ["LC AlpacaEval 2.0 tương quan với Chatbot Arena 0,98; riêng độ dài đã 0,35", "AIR-Bench: 5.694 prompt mô hình nên từ chối, chia vào 314 loại"] } },
 
     // --- D: vì sao benchmark quan trọng, và mặt tối ---
     { id: "dM1", shape: "box", at: RD(-350, 0), hidden: true, name: "Đo lường", props: { w: 0.9, d: 0.9, h: 0.5, tone: "indigo", top: "📏", topSize: 14, label: "Đo lường" } },

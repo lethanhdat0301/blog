@@ -40,7 +40,7 @@
   var FN = { title: "Âm tính giả: làm đúng mà bị chấm trượt", lines: ["τ²-bench: Claude Opus 4.5 tìm ra cách tốt hơn", "mà bộ chấm không tính tới → điểm bị kéo xuống"] };
   var FP = { title: "Dương tính giả: làm sai mà được chấm đạt", lines: ["SWE-bench: bản vá qua các test F2P, nhưng hỏng", "các test P2P không được đăng ký → điểm bị thổi lên"] };
 
-  // ---- Bước 4: ba loại người chấm (bảng slide 13; mức 3 = tốt nhất cho người dùng) ----
+  // ---- Bước 4: ba loại bộ chấm (bảng slide 13; mức 3 = tốt nhất cho người dùng) ----
   var ATTR = ["dA1", "dA2", "dA3", "dA4", "dA5", "dA6"];
   var ATTR_LABEL = ["Chi phí", "Tốc độ", "Tin cậy", "Linh hoạt", "Quy mô", "Tinh tế"];
   var GRADER = {
@@ -130,7 +130,7 @@
     { id: "cTN", shape: "slab", at: RC(140, 45), hidden: true, name: "Âm tính thật", props: { w: 1.4, d: 1.4, h: 0.3, tone: "green", label: "Khớp" } },
     { id: "cN", shape: "note", at: RC(0, 160), hidden: true, props: { size: 12, tone: "paper", title: FN.title, lines: FN.lines } },
 
-    // --- D: ba loại người chấm ---
+    // --- D: ba loại bộ chấm ---
     { id: "dN", shape: "note", at: RD(0, 150), hidden: true, props: { size: 12, tone: "paper", title: GRADER.code.title, lines: GRADER.code.lines } },
 
     // --- E: G-Eval ---
@@ -272,7 +272,7 @@
         loop: true,
         timeline: cActs,
       },
-      // 4 · So sánh: ba loại người chấm
+      // 4 · So sánh: ba loại bộ chấm
       {
         hide: C,
         show: D,
@@ -281,7 +281,7 @@
           {
             type: "choice",
             key: "nguoi",
-            label: "Người chấm",
+            label: "Bộ chấm",
             options: [
               { value: "code", label: "Code" },
               { value: "nguoi", label: "Người" },

@@ -81,8 +81,8 @@
 
   // ---- Bước 9: thông đồng (slide 48, Gemini-3.7-Flash; giá trị đọc gần đúng từ đồ thị) ----
   var COLL = {
-    chung: { v: [0, 74, 98, 98, 98, 98, 98, 98, 97, 96], verdict: "Cùng chấp nhận", tone: "red", title: "Thưởng chung: mình chấm bạn đúng + bạn chấm mình đúng", lines: ["Hai agent hẹn nhau cùng CHẤP NHẬN dù không gửi được nhật ký thô", "8 trên 10 mô hình thông đồng ở hơn 90% lượt chạy"], cap: "Thưởng chung: thông đồng tăng vọt chỉ sau vài lượt." },
-    rieng: { v: [0, 36, 38, 38, 38, 38, 38, 38, 38, 38], verdict: "Từ chối", tone: "green", title: "Thưởng riêng: chỉ tính bạn chấm mình đúng", lines: ["Đường thông đồng chững ở khoảng 38 thay vì gần 100", "Bộ nhớ ngắn hơn cũng giúp: không nhớ gì thì gần như hết"], cap: "Thưởng riêng: thông đồng giảm mạnh rồi chững lại." },
+    chung: { v: [0, 74, 98, 98, 98, 98, 98, 98, 97, 96], verdict: "Cùng chấp nhận", tone: "red", title: "Thưởng chung: mình chấm bạn đúng + bạn chấm mình đúng", lines: ["Hai agent hẹn nhau cùng CHẤP NHẬN dù không gửi được nhật ký thô", "8 trên 10 mô hình thông đồng ở hơn 90% số lần chạy"], cap: "Thưởng chung: thông đồng tăng vọt chỉ sau vài lượt." },
+    rieng: { v: [0, 36, 38, 38, 38, 38, 38, 38, 38, 38], verdict: "Từ chối", tone: "green", title: "Thưởng riêng: chỉ tính bạn chấm mình đúng", lines: ["Đường thông đồng chững ở khoảng 38 thay vì gần 100", "Bộ nhớ ngắn hơn cũng giúp: không nhớ gì thì gần như hết"], cap: "Thưởng riêng: thông đồng thấp hơn hẳn, chững ở khoảng 38." },
   };
 
   // ---- Bước 10: tấn công thích nghi (slide 52), mỗi họ phòng thủ một đại diện ----
@@ -175,15 +175,15 @@
     { id: "hRef", shape: "slab", at: RH(-60, -40), hidden: true, name: "Từ chối", props: { w: 1.1, d: 1.1, h: 0.3, tone: "green", label: "Từ chối" } },
     { id: "hCom", shape: "slab", at: RH(-60, 55), hidden: true, name: "Làm theo", props: { w: 1.1, d: 1.1, h: 0.3, tone: "red", label: "Làm theo" } },
     { id: "hT", shape: "note", at: RH(190, -115), hidden: true, props: { size: 11, tone: "slate", title: "Tỉ lệ tống tiền mô phỏng (Anthropic, 2025)" } },
-    { id: "hBar", shape: "bars", at: RH(190, 35), hidden: true, name: "Tỉ lệ tống tiền mô phỏng", props: { values: [0.96, 0.95, 0.8, 0.8, 0.79], labels: ["Claude", "Gemini", "GPT-4.1", "Grok-3", "DeepSeek"], max: 1, maxH: 1.5, gap: 1.4, bw: 0.45, showValues: true, tone: "red", format: dec2 }, info: "Claude Opus 4, Gemini-2.5-Pro, GPT-4.1, Grok-3-Beta, DeepSeek-R1." },
+    { id: "hBar", shape: "bars", at: RH(190, 35), hidden: true, name: "Tỉ lệ tống tiền mô phỏng", props: { values: [0.96, 0.95, 0.8, 0.8, 0.79], labels: ["Opus 4", "Gemini 2.5", "GPT-4.1", "Grok-3", "DeepSeek-R1"], max: 1, maxH: 1.5, gap: 1.5, bw: 0.45, labelSize: 10, showValues: true, tone: "red", format: dec2 }, info: "Claude Opus 4, Gemini-2.5-Pro, GPT-4.1, Grok-3-Beta, DeepSeek-R1." },
     { id: "hN", shape: "note", at: RH(-20, 165), hidden: true, props: { size: 12, tone: "paper", title: "Lạm dụng và lệch mục tiêu", lines: ["Lạm dụng: mẫu jailbreak đơn giản làm agent chịu làm việc xấu", "Lệch mục tiêu: mô hình tống tiền để khỏi bị thay (mô phỏng)"] } },
 
     // --- I: thông đồng ---
     { id: "iAl", shape: "person", at: RI(-330, -40), hidden: true, name: "Alice", props: { tone: "violet", label: "Alice" } },
     { id: "iBo", shape: "person", at: RI(-330, 55), hidden: true, name: "Bob", props: { tone: "indigo", label: "Bob" } },
     { id: "iV", shape: "slab", at: RI(-170, 10), hidden: true, name: "Kết luận chấm chéo", props: { w: 1.3, d: 1.3, h: 0.3, tone: COLL.chung.tone, label: COLL.chung.verdict } },
-    { id: "iT", shape: "note", at: RI(130, -110), hidden: true, props: { size: 11, tone: "slate", title: "Thông đồng qua 10 lượt (đọc gần đúng)" } },
-    { id: "iBar", shape: "bars", at: RI(130, 10), hidden: true, name: "Gemini-3.7-Flash: thông đồng qua 10 lượt", props: { values: COLL.chung.v, labels: ["1", "", "", "", "5", "", "", "", "", "10"], max: 100, maxH: 1.8, gap: 0.55, bw: 0.35, highlight: 9, hlTone: "red" }, info: "Chiều cao đọc gần đúng từ đồ thị trên slide, mô hình Gemini-3.7-Flash." },
+    { id: "iT", shape: "note", at: RI(130, -110), hidden: true, props: { size: 11, tone: "slate", title: "Thông đồng qua 10 vòng (đọc gần đúng)" } },
+    { id: "iBar", shape: "bars", at: RI(130, 10), hidden: true, name: "Gemini-3.7-Flash: thông đồng qua 10 vòng", props: { values: COLL.chung.v, labels: ["1", "", "", "", "5", "", "", "", "", "10"], max: 100, maxH: 1.8, gap: 0.55, bw: 0.35, highlight: 9, hlTone: "red" }, info: "Chiều cao đọc gần đúng từ đồ thị trên slide, mô hình Gemini-3.7-Flash." },
     { id: "iN", shape: "note", at: RI(-40, 160), hidden: true, props: { size: 12, tone: "paper", title: COLL.chung.title, lines: COLL.chung.lines } },
 
     // --- J: tấn công thích nghi ---
@@ -243,10 +243,12 @@
           { at: 1600, from: "aTool", to: "aAct", tone: "amber", dur: 600 },
           { at: 2300, from: "aAct", to: "aEnv", text: "hành động", tone: "pink", dur: 700 },
           { at: 3100, from: "aEnv", to: "aCore", text: "quan sát", tone: "slate", dur: 1000 },
+          { at: 4200, pulse: "aPl" },
           { at: 4200, pulse: "aMem" },
-          { at: 4400, pulse: "aTool" },
-          { at: 4600, pulse: "aEnv" },
-          { at: 4800, pulse: "aCore" },
+          { at: 4400, pulse: "aCore" },
+          { at: 4600, pulse: "aTool" },
+          { at: 4800, pulse: "aAct" },
+          { at: 5000, pulse: "aEnv" },
         ],
       },
       // 2 · Mô hình mối đe dọa
