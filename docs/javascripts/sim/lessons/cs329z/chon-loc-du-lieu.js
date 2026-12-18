@@ -190,7 +190,7 @@
     { id: "s3", shape: "box", at: RS(-50, 0), hidden: true, props: { w: 1.3, d: 1.3, h: 0.6, tone: "violet", top: "3", label: "Soát lượt đạt" } },
     { id: "s4", shape: "box", at: RS(80, 0), hidden: true, props: { w: 1.3, d: 1.3, h: 0.6, tone: "slate", top: "4", label: "Giữ lượt trượt" } },
     { id: "s5", shape: "box", at: RS(215, 0), hidden: true, props: { w: 1.3, d: 1.3, h: 0.6, tone: "green", top: "5", label: "Nguồn đa dạng" } },
-    { id: "s6", shape: "slab", at: RS(370, 0), hidden: true, props: { w: 1.8, d: 1.8, h: 0.3, tone: "paper", label: "Chương 7 · sắp có →" } },
+    { id: "s6", shape: "slab", at: RS(370, 0), hidden: true, props: { w: 1.8, d: 1.8, h: 0.3, tone: "paper", label: "Bài 12 · Đánh giá →" } },
   ];
 
   FUN.forEach(function (id, i) {

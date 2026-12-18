@@ -50,7 +50,7 @@ Sim.course("cs329z", {
     {
       title: "Chương 7 · Đánh giá",
       lessons: [
-        { slug: "cs329z/thiet-ke-benchmark", title: "Nền tảng đánh giá & thiết kế benchmark", short: "Vì sao đánh giá agent khó, khung 4 thành phần (yêu cầu, môi trường, điểm dừng, chấm điểm).", icon: "📏", steps: 0, ready: false, video: "_iVIugwpiUI", slides: "https://web.stanford.edu/class/cs329z/slides/lecture13.pdf" },
+        { slug: "cs329z/thiet-ke-benchmark", title: "Nền tảng đánh giá & thiết kế benchmark", short: "Benchmark cho LM và cho agent; đề bài, môi trường, cách chấm, giao thức; bảy tính chất; điểm số đáng tin.", icon: "📏", steps: 12, ready: true, video: "_iVIugwpiUI", slides: "https://web.stanford.edu/class/cs329z/slides/lecture13.pdf" },
         { slug: "cs329z/llm-as-judge", title: "LLM-as-Judge & hạ tầng đánh giá", short: "Ba loại grader, thiết kế prompt chấm điểm, thiên lệch, pass@k vs pass^k, thiết kế harness đánh giá.", icon: "⚖️", steps: 0, ready: false, video: "J61-q-mk9y0", slides: "https://web.stanford.edu/class/cs329z/slides/lecture15.pdf" },
       ],
     },

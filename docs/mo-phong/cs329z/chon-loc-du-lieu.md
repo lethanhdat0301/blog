@@ -229,7 +229,7 @@ Danh sách kiểm của bài giảng khi chọn dữ liệu cho agent:
 
 Tạo dữ liệu agent thì rẻ; việc thật sự là quyết định giữ lại cái gì.
 
-**Tiếp theo:** Chương 7 · Đánh giá sẽ có ở đợt sau: làm sao biết agent thật sự tiến bộ? Xem [bản đồ khóa học](index.md).
+**Tiếp theo:** [Bài 12 · Nền tảng đánh giá & thiết kế benchmark](thiet-ke-benchmark.md): làm sao biết agent thật sự tiến bộ?
 
 </section>
 
