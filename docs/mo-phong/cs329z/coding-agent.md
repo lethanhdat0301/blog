@@ -32,7 +32,7 @@ Biển quảng cáo coding agent ở khắp nơi: OpenHands, Claude Code, Codex,
 
 Mỗi bước, agent viết một lệnh, nhận lại **đầu ra chuẩn** (stdout) khi lệnh chạy trong terminal. Lệnh cũng có thể đổi trạng thái môi trường, ví dụ tạo hay sửa file. Coding agent được chấm trên những việc làm được trong terminal, như sửa một issue GitHub hay viết cả một kho code từ đầu.
 
-Cảnh phát lại ba bước đầu của một lượt chạy thật mà slide chiếu, từ benchmark ProgramBench:
+Cảnh phát lại ba bước đầu của một lần chạy thật mà slide chiếu, từ benchmark ProgramBench:
 
 | Bước | Lệnh | Agent thấy gì |
 |---|---|---|
@@ -149,9 +149,9 @@ Mốc đầu của SWE-bench là một hệ **RAG**: bộ truy xuất chọn fil
 |---|---|
 | Lệnh sửa (`sed -i`) không in gì | Không biết lệnh đã chạy được chưa |
 | `cat` cả file dài | Tràn cửa sổ ngữ cảnh |
-| Tự nhớ số dòng, bản trước/sau khi sửa | Sửa sai rồi không gỡ lại được |
+| Tự nhớ số dòng, bản trước/sau khi sửa | Phải tự theo dõi nhiều trạng thái; sửa hỏng thì khó gỡ |
 | `ls`, `cd` lặp đi lặp lại | Mất lượt mà không tới đâu |
-| `grep`, `find` ra quá nhiều kết quả | Ngợp, bỏ sót chỗ cần sửa |
+| `grep`, `find` ra quá nhiều kết quả | Ngợp vì quá nhiều kết quả |
 
 Slide còn nêu **lỗi dây chuyền** ở Claude 3 Opus và GPT-4 Turbo: một bước sai kéo các bước sau sai theo. Một cách chữa sớm là **quản lý ngữ cảnh**: thu gọn quan sát cũ, bỏ các lần gõ sai định dạng khỏi lịch sử, và báo rõ cho mô hình khi lệnh không in gì.
 
@@ -176,7 +176,7 @@ Với GPT-4 Turbo, SWE-agent giải 12,47% SWE-bench đầy đủ (18,00% bản 
 | Xem cả file thay vì 100 dòng | 12,7% (30 dòng: 14,3%) |
 | Giữ toàn bộ lịch sử thay vì 5 quan sát gần nhất | 15,0% |
 
-Phân tích các lượt chưa giải được, lỗi lớn nhất là **cài đặt sai** (39,9%), rồi tới **không gỡ lại được sau khi sửa** (23,4%).
+Với SWE-agent dùng GPT-4 Turbo, trên các bài chưa giải được (một mô hình ngôn ngữ tự gán nhãn lỗi), lỗi lớn nhất là **cài đặt sai** (39,9%), rồi tới **không gỡ lại được sau khi sửa** (23,4%).
 
 </section>
 
@@ -192,7 +192,7 @@ Từ 2024, scaffold mới ra liên tục: điểm cao hơn, rẻ hơn, công c�
 | AutoCodeRover (Zhang và cộng sự, 2024) | Vẫn thiên về RAG, nhưng bó hẹp cách tìm |
 | **Agentless** (Xia và cộng sự, 2024) | Bỏ hẳn quyết định: định vị → sửa → kiểm chứng; vẫn cạnh tranh với chi phí chỉ bằng một phần nhỏ |
 | **SWE-agent** | Mô hình quyết từng bước qua giao diện riêng |
-| OpenHands (Wang và cộng sự, 2024) | Giống SWE-agent, bộ công cụ rộng hơn, thử trên nhiều benchmark hơn: coding agent cũng là agent đa năng? |
+| OpenHands (Wang và cộng sự, 2025) | Giống SWE-agent, bộ công cụ rộng hơn, thử trên nhiều benchmark hơn: coding agent cũng là agent đa năng? |
 | SWE-Search (Antoniades và cộng sự, 2024) | Thử nhiều nhánh bằng tìm kiếm cây, quay lui khi bế tắc; trung bình +23% trên SWE-bench Lite |
 | **mini-SWE-agent** (Lieret và cộng sự, 2025) | Khoảng 100 dòng, chỉ dùng bash; README trên slide ghi trên 74% ở SWE-bench Verified |
 | live-SWE-agent (Xia và cộng sự, 2025) | Dựng trên mini-SWE-agent; mô hình tự viết công cụ mới khi đang chạy |
@@ -215,7 +215,7 @@ Slide gọi quan hệ này là **cộng sinh**:
 3. Hậu huấn luyện mô hình trên các tác vụ đó.
 4. Lặp lại.
 
-Điểm SWE-bench tăng song song với năng lực mô hình, và nhiều công ty ra đời chỉ để dựng scaffold mạnh. Ví dụ, bài ra mắt Devin ghi giải được 13,86% SWE-bench không cần trợ giúp, so với mức tốt nhất trước đó là 1,96% (4,80% khi có trợ giúp).
+Điểm SWE-bench tăng song song với năng lực mô hình, và nhiều công ty ra đời, tập trung dựng scaffold mạnh. Ví dụ, bài ra mắt Devin ghi giải được 13,86% SWE-bench không cần trợ giúp, so với mức tốt nhất trước đó là 1,96% (4,80% khi có trợ giúp).
 
 Kết luận phần agent: năm 2024, hệ còn thiên về quy trình (RAG). Năm 2025, hệ theo kiểu ReAct, **mô hình cầm lái**. Mô hình càng giỏi thì càng cần ít "trông nom" (prompt, công cụ). Scaffold mới ra, mô hình được huấn luyện trên chính các scaffold đó, rồi giỏi với nhiều loại scaffold khác nhau.
 
@@ -232,7 +232,7 @@ Slide nói các đánh giá mới tìm tới những việc phần mềm "chưa 
 | Sửa issue | SWE-bench Verified, Pro, Multilingual, PolyBench… | Issue và kho code, với nhiều ngôn ngữ và loại việc hơn |
 | Terminal | Terminal-Bench: mỗi bộ 70–100 tác vụ người chọn và duyệt tay | Lời dặn, Dockerfile; chấm bằng test chạy trong container |
 | Viết từ đầu | Commit0, NL2Repo, ProgramBench | Đặc tả và test, hoặc một chương trình cần dựng lại |
-| Tự tìm lỗi | SWE-sweep, SWEeper-bench | Chỉ có kho code, không gợi ý lỗi ở đâu; chấm bằng test ẩn |
+| Tự tìm lỗi | SWE-sweep, SWEeper-bench | Chỉ có kho code, không gợi ý lỗi ở đâu; chấm bằng test ẩn (SWE-sweep) |
 
 Slide còn nêu hai hướng nữa. **Huấn luyện mô hình:** MLE-bench (cuộc thi Kaggle chạy offline), PaperBench (tái hiện một bài báo), PostTrainBench (hậu huấn luyện một mô hình nền trong 10 giờ trên một GPU H100). **Bảo mật:** CyBench (bài capture-the-flag) và CyberGym (1.507 bài từ lỗ hổng thật trong 188 dự án; benchmark duy nhất trong bảng so sánh của nó tìm ra lỗ hổng zero-day).
 

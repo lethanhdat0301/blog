@@ -28,7 +28,7 @@
     RK = region(-2000, 2800),
     RS = region(2000, 2800);
 
-  // ---- Bước 1: một lượt chạy thật của ProgramBench (slide 9–11) ----
+  // ---- Bước 1: một lần chạy thật của ProgramBench (slide 9–11) ----
   var TRAJ = [
     { title: "Bước #1 · ls -la", lines: ["Agent: “Bắt đầu bằng xem qua thư mục làm việc”", "Thấy README.md, assets/ và file executable chỉ được chạy"] },
     { title: "Bước #2 · cat README.md", lines: ["Đọc README: một công cụ dòng lệnh làm việc với file ZIP", "Đọc tài liệu trước, rồi mới chạy thử chương trình"] },
@@ -43,7 +43,7 @@
     { top: "1960s", label: "Tổng hợp", title: "1960s · Tổng hợp chương trình", lines: ["Nhánh của ngôn ngữ lập trình: sinh chương trình", "từ một bản đặc tả"] },
     { top: "'77", label: "Quy nạp", title: "Quy nạp: lập trình từ ví dụ", lines: ["Cho các cặp vào/ra, tìm chương trình khớp hết", "Dễ đưa ví dụ, nhưng có thể khớp quá sát ví dụ"] },
     { top: "1980s", label: "Suy diễn", title: "1980s · Suy diễn từ đặc tả hình thức", lines: ["Suy ra chương trình bằng chứng minh từng bước", "Đúng ngay khi dựng, nhưng đặc tả rất khó viết"] },
-    { top: "2012", label: "Ngôn ngữ", title: "2010s · Ngôn ngữ tự nhiên làm đặc tả", lines: ["Hindle và cộng sự (2012): code cũng “tự nhiên”,", "lặp lại, dễ đoán như ngôn ngữ của người"] },
+    { top: "2012", label: "Ngôn ngữ tự nhiên", title: "2010s · Ngôn ngữ tự nhiên làm đặc tả", lines: ["Hindle và cộng sự (2012): code cũng “tự nhiên”,", "lặp lại, dễ đoán như ngôn ngữ của người"] },
     { top: "2018+", label: "Neural", title: "2018–2020 · Mô hình neural cho code", lines: ["code2vec, NL2Bash, CodeBERT: biểu diễn và sinh code", "CodeBLEU: chấm bằng độ giống với đáp án mẫu"] },
   ];
 
@@ -86,7 +86,7 @@
     macdinh: { i: 0, mod: null, title: "Bản mặc định: 18,0% bài Lite", lines: ["Sửa file có lint, tìm kiếm gom gọn, xem 100 dòng,", "giữ 5 quan sát gần nhất"], cap: "SWE-agent mặc định giải 18,0% bài SWE-bench Lite." },
     khongedit: { i: 1, mod: "hEd", title: "Bỏ lệnh edit: còn 10,3%", lines: ["Agent phải sửa file bằng lệnh bash thô", "Mức giảm lớn nhất trong bảng (giảm 7,7)"], cap: "Không có lệnh edit, điểm tụt từ 18,0 xuống 10,3." },
     timlap: { i: 2, mod: "hSe", title: "Tìm lần lượt từng kết quả: còn 12,0%", lines: ["Thấp hơn cả khi không có lệnh tìm (15,7%)", "Agent bấm “next” mãi qua từng kết quả"], cap: "Tìm kiếm kiểu lần lượt còn tệ hơn không tìm." },
-    cafile: { i: 3, mod: "hVi", title: "Xem cả file một lúc: còn 12,7%", lines: ["Cửa sổ 100 dòng tốt hơn cả 30 dòng (14,3%)", "lẫn cả file: quá ít thì thiếu, quá nhiều thì ngợp"], cap: "Xem cả file làm ngợp ngữ cảnh: 12,7%." },
+    cafile: { i: 3, mod: "hVi", title: "Xem cả file một lúc: còn 12,7%", lines: ["Cửa sổ 100 dòng tốt hơn cả 30 dòng (14,3%)", "lẫn cả file (12,7%)"], cap: "Xem cả file một lúc: còn 12,7%." },
   };
   var MODS = ["hEd", "hSe", "hVi", "hCx"];
 
@@ -104,7 +104,7 @@
     issue: { given: "Issue + repo", out: "Bản vá", grade: "Test ẩn", title: "Sửa issue: các bản nối tiếp SWE-bench", lines: ["Verified, Pro, Multilingual, PolyBench…", "Mở rộng ngôn ngữ, kho code và loại chức năng"], cap: "Họ SWE-bench mở rộng ngôn ngữ, kho code, chức năng." },
     terminal: { given: "Lời dặn + Docker", out: "Trạng thái máy", grade: "Test trong container", title: "Terminal-Bench: tác vụ terminal “thập cẩm”", lines: ["Mỗi bộ 70–100 tác vụ, người chọn và duyệt tay", "Tác vụ = lời dặn + Dockerfile + test + lời giải mẫu"], cap: "Terminal-Bench: tác vụ đủ loại, chạy trong container." },
     tudau: { given: "Đặc tả + test", out: "Cả kho code", grade: "Test, hành vi giống", title: "Viết từ đầu: Commit0, NL2Repo, ProgramBench", lines: ["Commit0: repo khung, hàm rỗng, đặc tả và unit test", "ProgramBench: dựng lại chương trình từ file chạy + tài liệu"], cap: "Viết cả một kho code từ đầu, không chỉ sửa." },
-    timloi: { given: "Chỉ có repo", out: "Bản vá nhiều lỗi", grade: "Test ẩn", title: "Tự tìm lỗi: SWE-sweep, SWEeper-bench", lines: ["Không gợi ý loại lỗi hay chỗ lỗi", "Agent tự dò, tự sửa, rồi chấm bằng test ẩn"], cap: "Agent phải tự tìm lỗi trước khi có ai báo." },
+    timloi: { given: "Chỉ có repo", out: "Vá mọi lỗi tìm được", grade: "Test ẩn", title: "Tự tìm lỗi: SWE-sweep, SWEeper-bench", lines: ["Không gợi ý loại lỗi hay chỗ lỗi; agent tự dò và tự sửa", "SWE-sweep chấm bằng test ẩn"], cap: "Agent phải tự tìm lỗi trước khi có ai báo." },
   };
 
   var A = ["aL", "aT", "aFS", "aS", "aN"];
@@ -198,7 +198,7 @@
     { id: "s1", shape: "box", at: RS(-330, 0), hidden: true, props: { w: 1.3, d: 1.3, h: 0.6, tone: "violet", top: "1", label: "ReAct + bash" } },
     { id: "s2", shape: "box", at: RS(-200, 0), hidden: true, props: { w: 1.3, d: 1.3, h: 0.6, tone: "slate", top: "2", label: "Lịch sử" } },
     { id: "s3", shape: "box", at: RS(-70, 0), hidden: true, props: { w: 1.3, d: 1.3, h: 0.6, tone: "green", top: "3", label: "Chấm bằng test" } },
-    { id: "s4", shape: "box", at: RS(60, 0), hidden: true, props: { w: 1.3, d: 1.3, h: 0.6, tone: "indigo", top: "4", label: "Giao diện" } },
+    { id: "s4", shape: "box", at: RS(60, 0), hidden: true, props: { w: 1.3, d: 1.3, h: 0.6, tone: "indigo", top: "4", label: "ACI" } },
     { id: "s5", shape: "box", at: RS(195, 0), hidden: true, props: { w: 1.3, d: 1.3, h: 0.6, tone: "amber", top: "5", label: "Cùng tiến" } },
     { id: "s6", shape: "slab", at: RS(360, 0), hidden: true, props: { w: 1.8, d: 1.8, h: 0.3, tone: "paper", label: "Bài 16 · Chủ động →" } },
   ];
@@ -219,7 +219,7 @@
     ents.push({ id: id, shape: "box", at: RI(-170 + i * 135, 10), hidden: true, name: "Bước " + (i + 1) + " của scaffold", props: { w: 0.9, d: 0.9, h: 0.45, tone: "indigo", label: SCAF.rag.boxes[i] || "" } });
   });
 
-  // Bước 1: ba bước của lượt chạy; khung đầu trùng nội dung gốc (TRAJ[0])
+  // Bước 1: ba bước của lần chạy; khung đầu trùng nội dung gốc (TRAJ[0])
   var aActs = [];
   TRAJ.forEach(function (t, i) {
     var t0 = i * 3000;

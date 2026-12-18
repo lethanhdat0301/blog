@@ -37,20 +37,20 @@
   // ---- Bước 2: mô hình người dùng qua các thời kỳ (slide 4, 9–13) ----
   var ERA_ID = ["b1", "b2", "b3", "b4", "b5", "b6"];
   var ERA = [
-    { top: "1970", label: "Mô hình", title: "1970 · Định lý Good Regulator (Conant & Ashby)", lines: ["Hệ nào điều khiển một hệ khác thì phải chứa mô hình của hệ đó", "Slide xếp nó vào mục “mô hình người dùng” những năm 1970"] },
+    { top: "1970", label: "Good Regulator", title: "1970 · Định lý Good Regulator (Conant & Ashby)", lines: ["Hệ nào điều khiển một hệ khác thì phải chứa mô hình của hệ đó", "Slide xếp nó vào mục “mô hình người dùng” những năm 1970"] },
     { top: "1979", label: "GUMS", title: "1979 · GUMS của Finin", lines: ["Cây công dụng của mô hình người dùng: hỏi gì, hỏi thế nào,", "khi nào tự đưa thông tin, nói gì và nói thế nào"] },
     { top: "1983", label: "GOMS, KLM", title: "1983 · GOMS và KLM (Card, Moran, Newell)", lines: ["Mô hình cách chuyên gia đi tới mục tiêu: phương pháp, thao tác", "KLM đếm phím bấm để đoán một việc mất bao lâu"] },
     { top: "1993", label: "Agent giao diện", title: "1993 · Agent giao diện (Maes & Kozierok)", lines: ["Học từ các hành động cũ của người dùng", "Dùng độ tin cậy để quyết khi nào gợi ý, khi nào tự làm"] },
-    { top: "1999", label: "Horvitz", title: "1999 · Hệ sáng kiến hỗn hợp (Horvitz)", lines: ["So lợi ích kỳ vọng của hành động và không hành động", "→ ngưỡng p*: chỉ ra tay khi p(G | E) vượt p*"] },
+    { top: "1999", label: "Horvitz", title: "1999 · Hệ chủ động đan xen (Horvitz)", lines: ["So lợi ích kỳ vọng của hành động và không hành động", "→ ngưỡng p*: chỉ ra tay khi p(G | E) vượt p*"] },
     { top: "2026", label: "Sản phẩm", title: "2026 · Agent cá nhân, chủ động", lines: ["Slide liệt kê OpenClaw, Computer, Gemini Spark, Siri AI,", "Grok Bot, Muse, dots, Claude Duet"] },
   ];
 
   // ---- Bước 3: bốn chặng, ba thành phần mới (slide 15–16) ----
   var PIPE = [
-    { title: "Kích hoạt: sự kiện hoặc lịch hẹn đánh thức agent", lines: ["Thành phần mới thứ nhất mà tính chủ động thêm vào", "Không có kích hoạt thì agent chỉ chờ lệnh"] },
+    { title: "Kích hoạt: sự kiện hoặc hẹn giờ đánh thức agent", lines: ["Thành phần được tô nổi thứ nhất (1/3)", "Không có kích hoạt thì agent chỉ chờ lệnh"] },
     { title: "Quan sát → Mô hình hóa → Dự đoán", lines: ["Quan sát người dùng; suy ra sở thích, mục tiêu, thói quen…", "rồi đoán việc người dùng sắp làm và sắp cần"] },
-    { title: "Cổng lên tiếng: có nên nói, và nói lúc nào", lines: ["Thành phần mới thứ hai: đứng trước bước Hành động", "Hành động = quyết có giúp không, khi nào, giúp thế nào"] },
-    { title: "Phản hồi: gợi ý được nhận hay bị từ chối", lines: ["Thành phần mới thứ ba: cập nhật bộ nhớ về người dùng", "Lần sau mô hình về bạn đã khác"] },
+    { title: "Cổng lên tiếng: có nên nói, và nói lúc nào", lines: ["Thành phần được tô nổi thứ hai (2/3), đứng trước Hành động", "Hành động = quyết có giúp không, khi nào, giúp thế nào"] },
+    { title: "Phản hồi: gợi ý được nhận hay bị từ chối", lines: ["Thành phần được tô nổi thứ ba (3/3): cập nhật bộ nhớ", "Lần sau mô hình về bạn đã khác"] },
   ];
 
   // ---- Bước 4: vòng luôn bật (slide 19–20) ----
@@ -65,7 +65,7 @@
 
   // ---- Bước 5: ba thiết kế agent luôn bật (slide 22) ----
   var TK = {
-    openclaw: { v: ["Tin nhắn, lịch", "File Markdown", "Skill, MCP"], title: "OpenClaw (mã nguồn mở)", lines: ["Thức dậy khi có tin nhắn hoặc tự động hóa theo lịch", "Nhớ trong file Markdown; làm việc qua skill và máy chủ MCP"], cap: "OpenClaw: dậy vì tin nhắn, nhớ bằng Markdown." },
+    openclaw: { v: ["Tin nhắn, hẹn giờ", "File Markdown", "Skill, MCP"], title: "OpenClaw (mã nguồn mở)", lines: ["Thức dậy khi có tin nhắn hoặc tự động hóa hẹn giờ", "Nhớ trong file Markdown; làm việc qua skill và máy chủ MCP"], cap: "OpenClaw: dậy vì tin nhắn, nhớ bằng Markdown." },
     anthropic: { v: ["Sự kiện, hẹn giờ", "File bộ nhớ", "Công cụ có quyền"], title: "Anthropic (agent luôn bật)", lines: ["Thức dậy khi có sự kiện hoặc hẹn giờ", "Nhớ trong file bộ nhớ; dùng công cụ trong phạm vi được cấp"], cap: "Anthropic: dậy vì sự kiện, dùng công cụ có kiểm quyền." },
     gum: { v: ["Việc trên màn hình", "Mệnh đề + độ tin", "Gợi ý"], title: "General User Model (GUM)", lines: ["Thức dậy theo việc người dùng làm trên màn hình", "Nhớ thành mệnh đề kèm độ tin cậy; hành động bằng gợi ý"], cap: "GUM: nhìn màn hình, nhớ thành mệnh đề, đưa gợi ý." },
   };
@@ -114,9 +114,9 @@
   var Q_ID = ["j1", "j2", "j3", "j4"];
   var TINH = {
     tumo: { q: "j1", title: "Người dùng tự mở chat: Bỏ lỡ", lines: ["Người dùng cần giúp, nhưng agent đã im lặng", "Slide nối thao tác mở chat với ô này"], cap: "Cần giúp mà agent im lặng: bỏ lỡ." },
-    nhan: { q: "j2", title: "Người dùng nhận gợi ý: Phát hiện đúng", lines: ["Người dùng cần giúp, và agent đã lên tiếng", "Bấm thích, dùng gợi ý là tín hiệu tốt"], cap: "Cần giúp và agent lên tiếng: đúng." },
-    on: { q: "j3", title: "Người dùng đang ổn: Không lên tiếng", lines: ["Không cần giúp, và agent cũng không làm phiền", "Ô này đúng, dù trông như không có gì xảy ra"], cap: "Không cần giúp, agent im lặng: đúng." },
-    gat: { q: "j4", title: "Người dùng gạt gợi ý đi: Phát hiện sai", lines: ["Không cần giúp, nhưng agent vẫn chen vào", "Slide nối nút không thích và nút đóng với ô này"], cap: "Không cần mà agent chen vào: sai." },
+    nhan: { q: "j2", title: "Người dùng nhận gợi ý: Phát hiện đúng", lines: ["Cần giúp, và agent đã lên tiếng: bấm thích, dùng gợi ý", "Ví dụ minh họa: slide không nối tình huống này với ô nào"], cap: "Cần giúp và agent lên tiếng: đúng." },
+    on: { q: "j3", title: "Người dùng đang ổn: Không lên tiếng", lines: ["Không cần giúp, và agent cũng không làm phiền", "Ví dụ minh họa: ô này đúng dù trông như không có gì"], cap: "Không cần giúp, agent im lặng: đúng." },
+    gat: { q: "j4", title: "Người dùng gạt gợi ý đi: Phát hiện sai", lines: ["Không cần giúp, nhưng agent vẫn lên tiếng", "Slide nối nút không thích và nút đóng với ô này"], cap: "Không cần mà agent lên tiếng: sai." },
   };
 
   // ---- Bước 11: quyền riêng tư (slide 52–54) ----
@@ -124,7 +124,7 @@
     { title: "Riêng tư theo ngữ cảnh → kiểm tra toàn vẹn ngữ cảnh", lines: ["Thông tin chỉ nên chảy theo đúng chuẩn mực của ngữ cảnh", "GUM soát từng quan sát trước khi ghi nhớ"] },
     { title: "Quan sát liên tục → thu tối thiểu, trên máy", lines: ["Màn hình, tin nhắn, lịch, vị trí đều bị nhìn", "Ghi ít nhất có thể, xử lý ngay trên máy của người dùng"] },
     { title: "Dữ liệu người ngoài → che thông tin bên thứ ba", lines: ["Tin nhắn, email của người khác cũng lọt vào", "Che phần thuộc về họ"] },
-    { title: "Suy luận nhạy cảm → chủ đề nhạy cảm phải tự bật", lines: ["Sức khỏe, tài chính… agent có thể tự suy ra", "Chỉ dùng khi người dùng đồng ý"] },
+    { title: "Suy luận nhạy cảm → người dùng tự bật chủ đề nhạy cảm", lines: ["Sức khỏe, tài chính… agent có thể tự suy ra", "Chỉ dùng khi người dùng đồng ý"] },
     { title: "Tiết lộ không được hỏi → xác nhận trước khi chia sẻ", lines: ["Làm sai việc, gửi sai người", "Hỏi lại trước khi gửi gì ra ngoài"] },
     { title: "Prompt injection → cách ly nội dung không tin cậy", lines: ["Slide chỉ nêu tên rủi ro này, không mô tả thêm", "Xem lại cách tấn công này ở Bài 14"] },
   ];
@@ -190,7 +190,7 @@
     // --- G: cổng GUMBO ---
     { id: "gGate", shape: "box", at: RG(-60, 10), hidden: true, name: "Cổng lên tiếng", props: { w: 1.0, d: 1.0, h: 0.5, tone: "amber", top: "> 0,33", topSize: 12, label: "Cổng lên tiếng" } },
     { id: "gU", shape: "person", at: RG(150, 10), hidden: true, name: "Người dùng", props: { tone: "indigo", label: "Người dùng" } },
-    { id: "gTi", shape: "note", at: RG(250, -110), hidden: true, props: { size: 11, tone: "slate", title: "Gợi ý khi P(τ) > C_FP ÷ (B + C_FP + C_FN)" } },
+    { id: "gTi", shape: "note", at: RG(250, -110), hidden: true, props: { size: 11, tone: "slate", title: "Ngưỡng tự suy ra: P(τ) > C_FP ÷ (B + C_FP + C_FN)" } },
     { id: "gN", shape: "note", at: RG(-20, 165), hidden: true, props: { size: 12, tone: "paper", title: "", lines: [] } },
 
     // --- H: LongNAP ---
@@ -539,7 +539,7 @@
           api.setProps("iTi", { title: "ProactiveBench (%): " + m.name });
           api.setProps("iN", {
             title: m.name + ": F1 " + dec(m.v[3], 2) + "%",
-            lines: ["Recall " + dec(m.v[0], 2) + "%: gần như lúc nào cũng lên tiếng", "Nhưng " + dec(m.v[2], 2) + "% số lần lên tiếng là báo nhầm"],
+            lines: ["Recall " + dec(m.v[0], 2) + "%: gần như mọi lúc cần giúp đều lên tiếng", "Nhưng " + dec(m.v[2], 2) + "% số lần lên tiếng là báo nhầm"],
           });
           api.caption(s.mh === "pro" ? "Bản 8B tinh chỉnh: F1 cao hơn cả GPT-4o." : "Recall gần 100%, nhưng báo nhầm rất nhiều.");
           api.play(

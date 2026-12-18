@@ -62,7 +62,7 @@ Nhưng ý tưởng thì đã cũ. Cảnh đi qua các mốc trên slide:
 | 1979 · GUMS (Finin) | Mô hình người dùng giúp quyết hỏi gì, khi nào tự đưa thông tin, nói gì và nói thế nào |
 | 1983 · GOMS và KLM (Card, Moran, Newell) | Mô hình cách chuyên gia đạt mục tiêu; KLM đếm thao tác để đoán một việc mất bao lâu |
 | 1993 · Agent giao diện (Maes & Kozierok) | Học từ hành động cũ, dùng độ tin cậy để quyết khi nào gợi ý, khi nào tự làm |
-| 1999 · Sáng kiến hỗn hợp (Horvitz) | So lợi ích kỳ vọng của hành động và không hành động, ra một ngưỡng xác suất p* |
+| 1999 · Chủ động đan xen (mixed-initiative, Horvitz) | So lợi ích kỳ vọng của hành động và không hành động, ra một ngưỡng xác suất p* |
 
 !!! tip "Insight"
     Ngưỡng của Horvitz: gọi G là "người dùng thật sự có mục tiêu đó" và E là bằng chứng agent thấy được. Khi p(G | E) vượt p*, hành động có lợi kỳ vọng cao hơn đứng yên. Cổng GUMBO ở bước 7 cũng so lợi ích kỳ vọng theo cách tương tự. Đừng nhầm GUMS (1979) với GUM ở bước 6: đó là hai hệ khác nhau.
@@ -80,11 +80,11 @@ Slide chia agent chủ động thành bốn chặng:
 - **Dự đoán** (Predict): đoán người dùng sắp làm gì và sắp cần gì.
 - **Hành động** (Act): quyết có giúp không, giúp lúc nào và giúp ra sao.
 
-Slide tiếp theo vẽ chín thành phần. Sáu thành phần quen thuộc: môi trường, bộ nhớ, lập kế hoạch và suy luận, lõi LLM, công cụ, hành động của agent. Ba thành phần được tô nổi là phần tính chủ động thêm vào:
+Slide tiếp theo vẽ chín thành phần. Sáu thành phần quen thuộc: môi trường, bộ nhớ, lập kế hoạch và suy luận, lõi LLM, công cụ, hành động của agent. Slide tô nổi ba thành phần còn lại; có thể đọc đây là phần tính chủ động thêm vào:
 
-| Thành phần mới | Việc của nó |
+| Thành phần được tô nổi | Việc của nó |
 |---|---|
-| **Kích hoạt** | Sự kiện hoặc lịch hẹn đánh thức agent |
+| **Kích hoạt** | Sự kiện hoặc hẹn giờ đánh thức agent |
 | **Cổng lên tiếng** | Quyết có nên nói không, và nói lúc nào |
 | **Phản hồi** | Gợi ý được nhận hay bị từ chối sẽ cập nhật bộ nhớ |
 
@@ -116,11 +116,11 @@ Slide so ba thiết kế theo ba câu hỏi: agent thức dậy khi nào, nhớ 
 
 | | OpenClaw | Anthropic | General User Model |
 |---|---|---|---|
-| Thức dậy khi | Có tin nhắn, hoặc tự động hóa theo lịch | Có sự kiện, hoặc hẹn giờ | Người dùng làm gì đó trên màn hình |
+| Thức dậy khi | Có tin nhắn, hoặc tự động hóa hẹn giờ | Có sự kiện, hoặc hẹn giờ | Người dùng làm gì đó trên màn hình |
 | Nhớ ở | File Markdown | File bộ nhớ | Mệnh đề về người dùng, kèm độ tin cậy |
 | Hành động qua | Skill, máy chủ MCP | Công cụ, trong phạm vi quyền | Gợi ý |
 
-OpenClaw còn chia việc thành bốn phần: **chỉ dẫn** (việc là gì, dừng ở đâu), **skill** (các bước làm mỗi lần), **plugin và MCP** (công cụ dùng chung giữa các agent), **tự động hóa** (chạy mà không cần ai nhờ, ví dụ theo lịch).
+OpenClaw còn chia việc thành bốn phần: **chỉ dẫn** (việc là gì, dừng ở đâu), **skill** (các bước làm mỗi lần), **plugin và MCP** (công cụ dùng chung giữa các agent), **tự động hóa** (chạy mà không cần ai nhờ, ví dụ hẹn giờ).
 
 </section>
 
@@ -172,7 +172,7 @@ Người dùng thật thấy sao? Trên thang Likert 1–7, 10% gợi ý của G
 
 ## Dự đoán hành động tiếp theo
 
-**NAP** (Next Action Prediction, Shaikh và cộng sự, 2026) coi việc dùng máy tính là một chuỗi sự kiện, mỗi sự kiện gồm một hành động và một ảnh chụp màn hình. Cho các sự kiện gần đây, mô hình đoán các sự kiện sắp tới. Ví dụ trên slide: bấm báo thức lại ba lần liền, thì việc tiếp theo có thể là bấm lại lần nữa, tắt hẳn, hoặc mở điện thoại.
+**NAP** (Next Action Prediction, Shaikh và cộng sự, 2026) coi việc dùng máy tính là một chuỗi sự kiện, mỗi sự kiện gồm một hành động và một ảnh chụp màn hình. Cho các sự kiện gần đây, mô hình đoán các sự kiện sắp tới. Ví dụ trên slide: bấm báo thức lại ba lần liền, thì mô hình đoán chuỗi sự kiện sắp tới: bấm lại lần nữa, rồi tắt hẳn, rồi mở điện thoại.
 
 - **NAPsack** gán nhãn dữ liệu tương tác ở quy mô lớn: thu ảnh màn hình và thao tác phím, chuột; nén lại; rồi một mô hình thị giác–ngôn ngữ viết mô tả. Kết quả có **1800 giờ** dùng máy, **1,9 triệu** ảnh chụp màn hình, **360 nghìn** hành động có nhãn.
 - **LongNAP** suy luận hai lần: lần đầu để **truy xuất** ký ức liên quan trong quá khứ dài, lần sau để **dự đoán**. Thưởng khi huấn luyện có được chỉ nhờ "xem và chờ": đợi xem người dùng thật sự làm gì rồi so với dự đoán.
@@ -194,7 +194,7 @@ Slide cũng chỉ ra: có người dùng dễ đoán hơn người khác.
 
 ## Chấm một agent chủ động
 
-Slide nêu bốn chiều để chấm tính chủ động: **thời điểm** (khi nào chen vào, khi nào im), **ranh giới** (điều gì không được gợi ý), **mức liên quan** (gợi ý gì cho hợp bối cảnh), **kết quả** (việc có xong không, người dùng có thích không).
+Slide nêu bốn chiều để chấm tính chủ động: **thời điểm** (khi nào lên tiếng, khi nào im), **ranh giới** (điều gì không được gợi ý), **mức liên quan** (gợi ý gì cho hợp bối cảnh), **kết quả** (việc có xong không, người dùng có thích không).
 
 Lu và cộng sự (2024) chấm bằng **tỉ lệ được nhận**: một môi trường mô phỏng sinh sự kiện, agent đoán việc cần làm, một người dùng giả lập nhận hoặc từ chối. Họ huấn luyện một mô hình thưởng trên nhãn nhận/từ chối của người thật (đạt 91,8% F1), rồi dùng nó chấm agent tự động. Dữ liệu tổng hợp có 136 kịch bản về lập trình, viết lách và đời sống hằng ngày.
 
@@ -264,7 +264,7 @@ Xử lý trên máy là hướng slide nhấn mạnh. Mô hình Qwen3.5-35B-A3B-
 5. **Hành động:** phần khó là chọn thời điểm; chấm bằng tỉ lệ được nhận, recall, precision, báo nhầm.
 6. **Quyền riêng tư:** càng nhiều bối cảnh, giúp càng tốt và lộ càng nhiều.
 
-Câu hỏi còn mở trên slide: Khi nào là lúc đúng để chen vào? Làm sao biết gợi ý có ích? Agent nên giữ gì, quên gì, và không bao giờ dùng gì? Hành động thế nào cho an toàn? Agent luôn bật có đủ rẻ không, và rẻ cho ai? Agent là của ai, khi agent của một nền tảng có thể mang động cơ riêng như tăng tương tác hay bán hàng? Và những người xuất hiện trong chat, lịch, màn hình của người dùng cũng bị quan sát theo.
+Câu hỏi còn mở trên slide: Khi nào là lúc đúng để lên tiếng? Làm sao biết gợi ý có ích? Agent nên giữ gì, quên gì, và không bao giờ dùng gì? Hành động thế nào cho an toàn? Agent luôn bật có đủ rẻ không, và rẻ cho ai? Agent là của ai, khi agent của một nền tảng có thể mang động cơ riêng như tăng tương tác hay bán hàng? Và những người xuất hiện trong chat, lịch, màn hình của người dùng cũng bị quan sát theo.
 
 **Hết khóa:** đây là bài cuối của CS329Z. Mở lại [bản đồ khóa học](index.md) để ôn từ Bài 1, hoặc làm phần tự kiểm tra bên dưới.
 
@@ -306,7 +306,7 @@ Câu hỏi còn mở trên slide: Khi nào là lúc đúng để chen vào? Làm
 </div>
 
 <div class="mcq-item" data-correct="3">
-<p class="mcq-q">2. Ba thành phần nào được slide tô nổi là phần tính chủ động thêm vào kiến trúc agent?</p>
+<p class="mcq-q">2. Trong sơ đồ chín thành phần của agent chủ động, slide tô nổi ba thành phần nào?</p>
 <label class="mcq-opt"><input type="radio"><span>Lõi LLM, công cụ, bộ nhớ</span></label>
 <label class="mcq-opt"><input type="radio"><span>Môi trường, lập kế hoạch, hành động</span></label>
 <label class="mcq-opt"><input type="radio"><span>Prompt hệ thống, RAG, bộ chấm</span></label>
