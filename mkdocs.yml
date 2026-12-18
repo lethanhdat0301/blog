@@ -218,4 +218,5 @@ nav:
               - "Bài 14 · An toàn & guardrails": mo-phong/cs329z/an-toan-guardrails.md
           - "Chương 9 · Coding & agent chủ động":
               - "Bài 15 · Coding agent": mo-phong/cs329z/coding-agent.md
+              - "Bài 16 · Agent chủ động": mo-phong/cs329z/agent-chu-dong.md
   - Bài viết: blog/index.md

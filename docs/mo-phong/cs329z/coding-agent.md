@@ -248,7 +248,7 @@ Slide còn nêu hai hướng nữa. **Huấn luyện mô hình:** MLE-bench (cu�
 4. **Giao diện agent–máy tính** quyết định kết quả: sửa file có lint, tìm kiếm gom gọn, quản lý ngữ cảnh. Mô hình càng mạnh thì scaffold càng gọn, tới mức chỉ cần bash.
 5. Đánh giá và mô hình **cùng tiến**: đánh giá khó hơn tạo ra agent tốt hơn, agent tốt hơn đòi đánh giá khó hơn.
 
-**Tiếp theo:** Bài 16 · Agent chủ động (đang biên soạn): agent không chờ bạn ra lệnh mà tự đoán khi nào nên giúp.
+**Tiếp theo:** [Bài 16 · Agent chủ động](agent-chu-dong.md): agent không chờ bạn ra lệnh mà tự đoán khi nào nên giúp.
 
 </section>
 
@@ -273,7 +273,7 @@ Slide còn nêu hai hướng nữa. **Huấn luyện mô hình:** MLE-bench (cu�
 - Đọc thêm do khóa gợi ý:
     - Anthropic — [Claude Code: Best Practices for Agentic Coding](https://www.anthropic.com/engineering/claude-code-best-practices) (2025)
     - Young — [Effective Harnesses for Long-Running Agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) (Anthropic, 2025)
-- Liên quan trong khóa: [Bài 6 · Mẫu thiết kế agent](mau-thiet-ke-agent.md) (ReAct), [Bài 12 · Thiết kế benchmark](thiet-ke-benchmark.md) (SWE-bench, Terminal-Bench).
+- Liên quan trong khóa: [Bài 6 · Mẫu thiết kế agent](mau-thiet-ke-agent.md) (ReAct), [Bài 12 · Nền tảng đánh giá & thiết kế benchmark](thiet-ke-benchmark.md) (SWE-bench, Terminal-Bench).
 
 ## Tự kiểm tra
 
