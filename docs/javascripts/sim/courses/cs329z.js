@@ -63,7 +63,7 @@ Sim.course("cs329z", {
     {
       title: "Chương 9 · Coding & agent chủ động",
       lessons: [
-        { slug: "cs329z/coding-agent", title: "Coding agent", short: "Kiến trúc SWE-agent, Claude Code, OpenHands; scaffold là quyết định thiết kế; SWE-bench trong thực tế.", icon: "💻", steps: 0, ready: false, video: "kx6314HoVPI", slides: "https://web.stanford.edu/class/cs329z/slides/lecture18.pdf" },
+        { slug: "cs329z/coding-agent", title: "Coding agent", short: "Coding agent = ReAct trong terminal; từ trình biên dịch tới LM; chấm bằng test; SWE-bench; giao diện agent–máy tính; phổ scaffold; benchmark mới.", icon: "💻", steps: 12, ready: true, video: "kx6314HoVPI", slides: "https://web.stanford.edu/class/cs329z/slides/lecture18.pdf" },
         { slug: "cs329z/agent-chu-dong", title: "Agent chủ động", short: "Từ phản ứng sang chủ động: mô hình người dùng tổng quát, dự đoán hành động tiếp theo, khi nào nên tự làm.", icon: "🔔", steps: 0, ready: false, video: "qGPH0rxoBwE", slides: "https://web.stanford.edu/class/cs329z/slides/lecture19.pdf" },
       ],
     },

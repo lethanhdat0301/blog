@@ -251,7 +251,7 @@ Ngoài thiết kế, slide còn hai việc nên làm:
 
 Slide khép lại bằng các bài toán còn mở: giám sát ở quy mô lớn (người duyệt hành động của agent thế nào, hay chỉ đóng dấu cho qua; dùng AI canh AI ra sao), rủi ro đa agent và rủi ro hệ thống, khoảng cách giữa benchmark và hành vi khi triển khai (kể cả việc mô hình nhận ra mình đang bị đánh giá), và nguy cơ con người mất dần kỹ năng.
 
-**Tiếp theo:** Chương 9 · Coding & agent chủ động sẽ có trong một đợt sau. Xem [bản đồ khóa học](index.md).
+**Tiếp theo:** [Bài 15 · Coding agent](coding-agent.md): agent sống trong terminal, viết và sửa code thật.
 
 </section>
 

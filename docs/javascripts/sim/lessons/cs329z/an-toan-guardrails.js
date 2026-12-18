@@ -211,7 +211,7 @@
     { id: "s3", shape: "box", at: RS(-70, 0), hidden: true, props: { w: 1.3, d: 1.3, h: 0.6, tone: "red", top: "3", label: "Injection" } },
     { id: "s4", shape: "box", at: RS(60, 0), hidden: true, props: { w: 1.3, d: 1.3, h: 0.6, tone: "violet", top: "4", label: "Lạm dụng" } },
     { id: "s5", shape: "box", at: RS(195, 0), hidden: true, props: { w: 1.3, d: 1.3, h: 0.6, tone: "green", top: "5", label: "Phòng thủ" } },
-    { id: "s6", shape: "slab", at: RS(360, 0), hidden: true, props: { w: 1.8, d: 1.8, h: 0.3, tone: "paper", label: "Chương 9 · sắp có →" } },
+    { id: "s6", shape: "slab", at: RS(360, 0), hidden: true, props: { w: 1.8, d: 1.8, h: 0.3, tone: "paper", label: "Bài 15 · Coding agent →" } },
   ];
 
   FILE_ID.forEach(function (id, i) {
