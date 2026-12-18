@@ -192,7 +192,7 @@
     { id: "s3", shape: "box", at: RS(-70, 0), hidden: true, props: { w: 1.3, d: 1.3, h: 0.6, tone: "amber", top: "3", label: "Cách chấm" } },
     { id: "s4", shape: "box", at: RS(60, 0), hidden: true, props: { w: 1.3, d: 1.3, h: 0.6, tone: "violet", top: "4", label: "Giao thức" } },
     { id: "s5", shape: "box", at: RS(195, 0), hidden: true, props: { w: 1.3, d: 1.3, h: 0.6, tone: "green", top: "5", label: "Nhiều benchmark" } },
-    { id: "s6", shape: "slab", at: RS(360, 0), hidden: true, props: { w: 1.8, d: 1.8, h: 0.3, tone: "paper", label: "Bài 13 · sắp có →" } },
+    { id: "s6", shape: "slab", at: RS(360, 0), hidden: true, props: { w: 1.8, d: 1.8, h: 0.3, tone: "paper", label: "Bài 13 · LLM-as-Judge →" } },
   ];
 
   KIND.forEach(function (id, i) {

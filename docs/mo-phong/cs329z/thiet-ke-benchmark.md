@@ -256,7 +256,7 @@ Nhìn thoáng qua thì 70% > 67%, nhưng chênh 3 điểm nằm trong sai số, 
 
 Benchmark tốt thì thử thách, tự nhiên, phân biệt, dễ chạy, dễ chấm, dễ hiểu và bền. Điểm số đáng tin thì công bằng, tái lập, minh bạch và trung thực.
 
-**Tiếp theo:** Bài 13 · LLM-as-Judge & hạ tầng đánh giá sẽ có trong đợt này: khi không có unit test, ai chấm bài cho agent? Xem [bản đồ khóa học](index.md).
+**Tiếp theo:** [Bài 13 · LLM-as-Judge & hạ tầng đánh giá](llm-as-judge.md): khi không có unit test, ai chấm bài cho agent?
 
 </section>
 

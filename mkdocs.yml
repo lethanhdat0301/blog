@@ -213,4 +213,5 @@ nav:
               - "Bài 11 · Chọn lọc & chất lượng dữ liệu": mo-phong/cs329z/chon-loc-du-lieu.md
           - "Chương 7 · Đánh giá":
               - "Bài 12 · Nền tảng đánh giá & thiết kế benchmark": mo-phong/cs329z/thiet-ke-benchmark.md
+              - "Bài 13 · LLM-as-Judge & hạ tầng đánh giá": mo-phong/cs329z/llm-as-judge.md
   - Bài viết: blog/index.md
