@@ -29,8 +29,8 @@ test("course map no-JS list links every lesson in the manifest", () => {
   lessons.forEach((l, i) => {
     if (!l.ready) return;
     const file = l.slug.split("/")[1] + ".md";
-    assert.ok(list.includes("](" + file + ")"), "no-JS list is missing a link to " + file);
-    assert.ok(list.includes("Bài " + (i + 1) + " · "), "no-JS list is missing the label Bài " + (i + 1));
+    const line = "[Bài " + (i + 1) + " · " + l.title + "](" + file + ")";
+    assert.ok(list.includes(line), "no-JS list is missing the line " + line);
   });
   if (allReady) assert.doesNotMatch(list, /đang biên soạn/, "no-JS list still says lessons are being written");
 });
@@ -57,4 +57,23 @@ test("course map hero no longer says the course ships in batches", { skip: !allR
   const pills = (index.match(/<div class="hero-pills">([\s\S]*?)<\/div>/) || [])[1] || "";
   assert.doesNotMatch(pills, /Phát hành theo đợt/);
   assert.match(pills, /Trọn khóa/);
+});
+
+test("every ready lesson's “Tiếp theo” links the next lesson; the last one links back to the map", () => {
+  const fileOf = (l) => l.slug.split("/")[1] + ".md";
+  lessons.forEach((l, i) => {
+    if (!l.ready) return;
+    const md = fs.readFileSync(path.join(PAGES, fileOf(l)), "utf8");
+    const next = lessons[i + 1];
+    if (next && next.ready) {
+      const want = "[Bài " + (i + 2) + " · " + next.title + "](" + fileOf(next) + ")";
+      const line = md.split(/\r?\n/).find((x) => x.startsWith("**Tiếp theo:**"));
+      assert.ok(line, fileOf(l) + " has no “Tiếp theo” line");
+      assert.ok(line.includes(want), fileOf(l) + " “Tiếp theo” should link " + want);
+    } else if (!next) {
+      const line = md.split(/\r?\n/).find((x) => x.startsWith("**Hết khóa:**"));
+      assert.ok(line, "the last lesson needs a “Hết khóa” line");
+      assert.ok(line.includes("](index.md)"), "the last lesson should link back to the course map");
+    }
+  });
 });

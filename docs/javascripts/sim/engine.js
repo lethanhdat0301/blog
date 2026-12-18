@@ -1216,7 +1216,7 @@
       var head = h("div", "sim-map-head");
       head.appendChild(
         h("div", "sim-map-progress", null, [
-          h("span", null, null, ["Đã hoàn thành " + doneCount + "/" + ready.length + " bài đã phát hành · " + flat.length + " bài cả khóa"]),
+          h("span", null, null, [C.progressText(doneCount, ready.length, flat.length)]),
           h("span", "sim-bar-track", null, [h("i", null, { style: "width:" + (ready.length ? Math.round((doneCount / ready.length) * 100) : 0) + "%" })]),
         ])
       );

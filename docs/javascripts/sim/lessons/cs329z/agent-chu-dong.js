@@ -31,7 +31,7 @@
   // ---- Bước 1: bị động hay chủ động (slide 6–7) ----
   var KIEU = {
     bidong: { title: "Agent bị động: giải việc sau khi nhận lệnh", lines: ["Chờ một lệnh rõ ràng; người dùng phải nói hết mọi thứ", "Mô hình về bạn rất hạn chế"], cap: "Bị động: người dùng phải tự ra lệnh." },
-    chudong: { title: "Agent chủ động: tự khởi động trước khi được nhờ", lines: ["Đoán bạn cần gì, ra tay trước khi bạn hỏi", "Tự điền mục tiêu, bối cảnh, sở thích chưa nói ra"], cap: "Chủ động: agent đọc email rồi hỏi trước." },
+    chudong: { title: "Agent chủ động: tự bắt đầu, không chờ lệnh", lines: ["Đoán bạn cần gì, ra tay trước khi bạn hỏi", "Tự điền mục tiêu, bối cảnh, sở thích chưa nói ra"], cap: "Chủ động: agent đọc email rồi hỏi trước." },
   };
 
   // ---- Bước 2: mô hình người dùng qua các thời kỳ (slide 4, 9–13) ----

@@ -146,3 +146,26 @@ test("Nhãn ngắn không mang nghĩa thứ hai", () => {
   assert.notEqual(entity(scene15, "s4").props.label, "Giao diện", "Bài 15: dễ đọc thành giao diện đồ họa");
   assert.notEqual(entity(scene16, "b1").props.label, "Mô hình", "Bài 16: dễ đọc thành mô hình máy học");
 });
+
+// ---- Điểm nhỏ còn lại sau khi merge ----
+
+test("Bài 16 bước 10: “F1 proxy” không dịch thành “F1 ước lượng”", () => {
+  assert.doesNotMatch(md16, /F1 ước lượng/);
+  assert.match(md16, /F1 proxy/);
+});
+
+test("Bài 16 bước 1: agent chủ động không “tự khởi động” (đọc thành bật máy)", () => {
+  assert.doesNotMatch(js16, /tự khởi động/);
+  assert.doesNotMatch(md16, /tự khởi động/);
+});
+
+test("Bài 15 bước 2: viết code là viết ra cách làm, “nói” dành cho ngôn ngữ tự nhiên", () => {
+  assert.doesNotMatch(md15, /nói \*cách làm\*/);
+});
+
+test("Bài 15 bước 6: SWE-bench chỉ nêu điều hình trên slide cho thấy, không thêm “phải”", () => {
+  assert.doesNotMatch(md15, /phải vẫn qua/);
+  assert.doesNotMatch(js15, /phải vẫn qua/);
+  assert.doesNotMatch(md15, /test đang hỏng phải chuyển/);
+  assert.doesNotMatch(js15, /hỏng phải chuyển/);
+});

@@ -58,7 +58,7 @@ Slide gọi đây là "AI viết code từ trước khi người ta gọi nó l�
 | 2018–2020 · Neural | code2vec, NL2Bash, CodeBERT học biểu diễn và sinh code; CodeBLEU chấm bằng độ giống với đáp án mẫu |
 
 !!! tip "Insight"
-    Bốn cách "nói cho máy biết cần gì" trên dòng thời gian của slide: viết code (nói *cách làm*), đặc tả hình thức (*chứng minh* cái cần), ví dụ và test (*cho xem* cái cần), ngôn ngữ tự nhiên (*nói* cái cần). Mô hình ngôn ngữ thuộc nhánh cuối.
+    Bốn cách "nói cho máy biết cần gì" trên dòng thời gian của slide: viết code (*viết ra* cách làm), đặc tả hình thức (*chứng minh* cái cần), ví dụ và test (*cho xem* cái cần), ngôn ngữ tự nhiên (*nói* cái cần). Mô hình ngôn ngữ thuộc nhánh cuối.
 
 </section>
 
@@ -125,7 +125,7 @@ Số trong bảng là tỉ lệ thành công trên InterCode-Bash, gộp cả b�
 
 Quan sát thứ ba: bài kiểu HumanEval chỉ giống **vòng phỏng vấn**. Phần mềm thật có rất nhiều tính năng, đồ thị phụ thuộc phức tạp, tài liệu dày, nhiều người bảo trì. Phải đọc ngữ cảnh rất dài, tìm đúng chỗ lỗi, hiểu quan hệ giữa các hàm, theo đúng cấu trúc và phong cách code.
 
-**SWE-bench** (Jimenez và cộng sự) biến các cặp **issue → pull request đã merge** trên GitHub thành bài toán. Mô hình nhận nội dung issue và mã nguồn tại thời điểm đó, sinh ra một bản vá. Bản vá được chấm bằng **test thật** của kho code: các test đang hỏng phải chuyển sang qua, các test đang qua phải vẫn qua. Cảnh vẽ lại ví dụ trên slide.
+**SWE-bench** (Jimenez và cộng sự) biến các cặp **issue → pull request đã merge** trên GitHub thành bài toán. Mô hình nhận nội dung issue và mã nguồn tại thời điểm đó, sinh ra một bản vá. Bản vá được chấm bằng **test thật** của kho code. Trong ví dụ trên slide, sau bản vá các test đang hỏng chuyển sang qua, còn các test đang qua vẫn qua; cảnh vẽ lại ví dụ này.
 
 | Bài SWE-bench trung bình | |
 |---|---|
@@ -312,7 +312,7 @@ Slide còn nêu hai hướng nữa. **Huấn luyện mô hình:** MLE-bench (cu�
 <label class="mcq-opt"><input type="radio"><span>Cặp issue và pull request đã merge trên GitHub, chấm bằng test thật của kho code</span></label>
 <label class="mcq-opt"><input type="radio"><span>Bài thi Kaggle, chấm bằng bảng xếp hạng</span></label>
 <label class="mcq-opt"><input type="radio"><span>Người dùng tự chấm bản vá theo thang 1–7</span></label>
-<p class="mcq-explain">Mô hình nhận issue và mã nguồn, sinh bản vá; test đang hỏng phải chuyển sang qua, test đang qua phải vẫn qua.</p>
+<p class="mcq-explain">Mô hình nhận issue và mã nguồn, sinh bản vá, rồi bản vá được chấm bằng test thật của kho code. Trong ví dụ trên slide, test đang hỏng chuyển sang qua, test đang qua vẫn qua.</p>
 </div>
 
 <div class="mcq-item" data-correct="2">

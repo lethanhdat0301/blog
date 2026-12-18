@@ -228,7 +228,7 @@ Tín hiệu học thứ nhất là **phản ứng của người dùng**. Mỗi 
 
 Slide nối thao tác người dùng tự mở chat với ô "bỏ lỡ", và nút không thích hoặc nút đóng gợi ý với ô "phát hiện sai". Hai tình huống còn lại dưới cảnh ("nhận gợi ý", "đang ổn") là ví dụ minh họa. Tín hiệu thứ hai là **phân tích quy trình làm việc**: dấu hiệu cần giúp, như lặp đi lặp lại một thao tác hay bị kẹt.
 
-Trong một nghiên cứu một tuần với 10 người dùng, cá nhân hóa sâu nâng chỉ số F1 ước lượng (trung bình macro) cho độ hợp thời điểm từ 0,199 lên 0,515, tức gấp 2,59 lần.
+Trong một nghiên cứu một tuần với 10 người dùng, cá nhân hóa sâu nâng chỉ số thay thế cho F1 (F1 proxy, trung bình macro) cho độ hợp thời điểm từ 0,199 lên 0,515, tức gấp 2,59 lần.
 
 </section>
 

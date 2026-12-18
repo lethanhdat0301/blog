@@ -156,7 +156,7 @@
     { id: "fC", shape: "server", at: RF(-330, 60), hidden: true, name: "Mã nguồn tại thời điểm issue", props: { units: 2, w: 0.9, tone: "slate", label: "Kho code" } },
     { id: "fL", shape: "chip", at: RF(-180, 10), hidden: true, name: "Mô hình", props: { w: 1.0, tone: "violet", top: "LM", topSize: 13, label: "Mô hình" } },
     { id: "fP", shape: "doc", at: RF(-40, 10), hidden: true, name: "Bản vá sinh ra", props: { tone: "green", label: "Bản vá" } },
-    { id: "fN", shape: "note", at: RF(0, 165), hidden: true, props: { size: 12, tone: "paper", title: "SWE-bench: issue thật + PR đã merge → bài toán", lines: ["Chấm bằng test thật: test hỏng phải chuyển sang qua,", "test đang qua phải vẫn qua"] } },
+    { id: "fN", shape: "note", at: RF(0, 165), hidden: true, props: { size: 12, tone: "paper", title: "SWE-bench: issue thật + PR đã merge → bài toán", lines: ["Chấm bằng test thật. Ví dụ trên slide: sau bản vá,", "test hỏng chuyển sang qua, test đang qua vẫn qua"] } },
 
     // --- G: cắm thẳng LM vào terminal ---
     { id: "gL", shape: "chip", at: RG(-280, 10), hidden: true, name: "Mô hình", props: { w: 1.0, tone: "violet", top: "LM", topSize: 13, label: "Mô hình" } },

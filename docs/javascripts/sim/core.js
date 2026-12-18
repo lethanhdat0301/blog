@@ -235,6 +235,13 @@
     return null;
   }
 
+  // Dòng tiến độ trên bản đồ khóa học. Khi còn bài chưa phát hành thì nói rõ "đã phát hành" và tổng
+  // số bài cả khóa; khi đã phát hành đủ thì hai số trùng nhau, chỉ cần "X/N bài".
+  function progressText(done, released, total) {
+    if (released < total) return "Đã hoàn thành " + done + "/" + released + " bài đã phát hành · " + total + " bài cả khóa";
+    return "Đã hoàn thành " + done + "/" + total + " bài";
+  }
+
   // Chiều cao khung bài học trên desktop (px). Ưu tiên vừa trọn màn hình bên dưới tiêu đề trang
   // (viewH − top − margin); nếu chỗ đó thấp hơn opts.min thì cao bằng một màn hình dưới header dính
   // (người đọc cuộn qua tiêu đề một lần là thấy trọn). Luôn ≤ opts.max. Dữ liệu vô nghĩa → null.
@@ -249,6 +256,7 @@
   return {
     S: S,
     appHeight: appHeight,
+    progressText: progressText,
     continueTarget: continueTarget,
     iso: iso,
     boundsOf: boundsOf,

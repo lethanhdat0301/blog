@@ -213,3 +213,15 @@ test("appHeight ignores nonsense input and falls back to null", () => {
   assert.equal(core.appHeight(0, 250, 48, { min: 440, max: 1080, margin: 16 }), null);
   assert.equal(core.appHeight(NaN, 250, 48, { min: 440, max: 1080, margin: 16 }), null);
 });
+
+test("progressText names released lessons only while some are still unreleased", () => {
+  assert.equal(core.progressText(3, 14, 16), "Đã hoàn thành 3/14 bài đã phát hành · 16 bài cả khóa");
+  assert.equal(core.progressText(5, 16, 16), "Đã hoàn thành 5/16 bài");
+  assert.equal(core.progressText(0, 16, 16), "Đã hoàn thành 0/16 bài");
+});
+
+test("the course map uses progressText for its progress line", () => {
+  const src = require("node:fs").readFileSync(path.join(__dirname, "../../docs/javascripts/sim/engine.js"), "utf8");
+  assert.match(src, /C\.progressText\(/);
+  assert.doesNotMatch(src, /" bài đã phát hành · "/);
+});
