@@ -57,7 +57,7 @@ Sim.course("cs329z", {
     {
       title: "Chương 8 · An toàn",
       lessons: [
-        { slug: "cs329z/an-toan-guardrails", title: "An toàn & guardrails", short: "Rủi ro quyền riêng tư, prompt injection gián tiếp, red-teaming, sandbox, phân quyền, human-in-the-loop.", icon: "🛡️", steps: 0, ready: false, video: "svGRZtwuUs4", slides: "https://web.stanford.edu/class/cs329z/slides/lecture17.pdf" },
+        { slug: "cs329z/an-toan-guardrails", title: "An toàn & guardrails", short: "Mô hình đe dọa; bốn cách agent tự hỏng; prompt injection gián tiếp; lạm dụng và thông đồng; tấn công thích nghi; Hai LLM và CaMeL.", icon: "🛡️", steps: 12, ready: true, video: "svGRZtwuUs4", slides: "https://web.stanford.edu/class/cs329z/slides/lecture17.pdf" },
       ],
     },
     {

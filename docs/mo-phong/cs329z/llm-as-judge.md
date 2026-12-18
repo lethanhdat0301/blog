@@ -230,7 +230,7 @@ Dù dùng chỉ số nào, hãy báo cả *k* và số lần chạy *n*. Thiếu
 4. Giám khảo LM có thiên kiến **vị trí**, **độ dài** và **tự ưu ái**. Hãy đổi chỗ, kiểm soát độ dài, và kiểm tra giám khảo với một ít nhãn của người.
 5. Agent bất định: báo **pass@k** hay **pass^k** tùy cách dùng, và luôn báo *k* cùng *n*.
 
-**Tiếp theo:** Bài 14 · An toàn & guardrails sẽ có trong đợt này: agent làm việc thật thì rủi ro đổi thế nào, và phòng thủ ra sao? Xem [bản đồ khóa học](index.md).
+**Tiếp theo:** [Bài 14 · An toàn & guardrails](an-toan-guardrails.md): agent làm việc thật thì rủi ro đổi thế nào, và phòng thủ ra sao?
 
 </section>
 

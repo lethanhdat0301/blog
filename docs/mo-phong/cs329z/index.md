@@ -58,7 +58,7 @@ Sinh viên **tự xây các khối cốt lõi từ đầu** (RAG, tool use, vòn
 
     Cho sẵn một agent, thiết kế **bộ đánh giá toàn diện**: grader bằng code, ít nhất một bài đánh giá kiểu *LLM-as-judge*, các tác vụ benchmark dựng theo **khung 4 thành phần** (yêu cầu, môi trường, điều kiện dừng, bộ chấm điểm) và phân tích lỗi.
 
-    Liên quan: Chương 7 · Đánh giá (sắp có).
+    Liên quan: [Bài 12 · Thiết kế benchmark](thiet-ke-benchmark.md), [Bài 13 · LLM-as-Judge](llm-as-judge.md).
 
 Sau mỗi bài tập có một **buổi vấn đáp 15 phút** về bài đã nộp — sinh viên phải giải thích quyết định thiết kế và đánh đổi của chính mình.
 
